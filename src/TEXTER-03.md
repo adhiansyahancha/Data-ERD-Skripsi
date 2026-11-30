@@ -8,37 +8,34 @@ A keyboard model is described by a model name, internal code, and release year. 
 @startchen
 
 entity KeyboardModel {
-  Code <<key>>
-  Name
-  Year
-  Material
-  MountingStyle
-  Sound
+Code <<key>>
+Name
+Year
+Material
+MountingStyle
+Sound
 }
-
 entity Size {
-  Name <<key>>
-  Layout
-  IntendedUse
+Name <<key>>
+Layout
+IntendedUse
 }
-
 entity Switch {
-  Name <<key>>
-  ActuationForce
-  TactileBehavior
+Name
+ActuationForce
+TactileBehavior
 }
 
 relationship has_size {
 }
-
 relationship uses_switch {
 }
 
-KeyboardModel =N= has_size
-has_size -1- Size
+KeyboardModel -(1,1)- has_size
+has_size -(0,N)- Size
 
-KeyboardModel =N= uses_switch
-uses_switch -1- Switch
+KeyboardModel -(1,1)- uses_switch
+uses_switch -(0,N)- Switch
 
 @endchen
 ```
