@@ -1,39 +1,39 @@
 # Teks deskripsi
 
-Toko Y memiliki banyak tenaga penjualan (salesperson) yang bertugas menjual berbagai komoditasnya di berbagai wilayah di dunia. Kebijakan toko menetapkan bahwa setiap wilayah hanya dilayani oleh satu tenaga penjualan, yang bertugas menjual seluruh komoditas toko secara eksklusif di wilayah tersebut. Seorang tenaga penjualan diperbolehkan mendistribusikan komoditas di banyak wilayah. Harga setiap komoditas ditetapkan secara berbeda di setiap wilayah.
+Store Y has a lot of salespersons to sell their several commodities around the world. The store’s policy states that each region has only one salesperson who sells all the store’s commodities exclusively. A salesperson is permitted to distribute in many regions. The price of each commodity is set differently for each region.
 
 # ERD Acuan
 
 ```uml
 @startchen
 
-entity Komoditas {
-Nomor
-Nama
+entity Commodity {
+CMNo <<key>>
+Name
 }
 
 entity Salesperson {
-Nomor
-Nama
+SPNo <<key>>
+Name
 }
 
-entity Wilayah {
-Nomor
-Nama
+entity Region {
+RNo <<key>>
+Name
 }
 
-relationship jual {
+relationship sell {
 }
 
-relationship Komwil {
-Harga
+relationship Commodity_Region {
+Price
 }
 
-Salesperson -1- jual
-jual -N- Wilayah
+Salesperson -1- sell
+sell -N- Region
 
-Komoditas -N- Komwil 
-Komwil -N- Wilayah
+Commodity -N- Commodity_Region 
+Commodity_Region -N- Region
 
 @endchen
 ```
