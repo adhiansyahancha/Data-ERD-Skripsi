@@ -27,17 +27,17 @@ relationship reply_to {
 relationship publish {
 }
 
-Comment =N= write
-write -1- User
+Comment -(1,1)- write
+write -(0,N)- User
 
-Comment =N= under
-under -1- Post
+Comment -(1,1)- under
+under -(0,N)- Post
 
-Comment -N- reply_to
-reply_to -1- Comment
+Comment -(0,1)- reply_to
+reply_to -(0,N)- Comment
 
-Post =N= publish
-publish -1- User
+Post -(1,1)- publish
+publish -(0,N)- User
 
 @endchen
 ```
