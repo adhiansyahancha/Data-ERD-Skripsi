@@ -5,7 +5,6 @@ A scientific conference publishes a program containing between five and fifty se
 # ERD Acuan
 
 ```uml
-
 @startchen
 
 entity Conference {
