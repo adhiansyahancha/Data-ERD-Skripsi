@@ -1,46 +1,44 @@
 # Teks deskripsi
 
-Sebuah model kibor (papan ketik komputer) dideskripsikan dengan nama model, kode internal, dan tahun dirilis. Model-model kibor memiliki ukuran yang beragam yang mencerminkan tata letak (layout) dan tujuan penggunaannya yang berbeda-beda. Model kibor dilengkapi dengan satu jenis switch yang menentukan suara dan rasa mengetik. Sebuah switch dideskripsikan dengan nama, gaya aktuasi, dan rasa menekan. Ciri-ciri lain seperti bahan casing, tipe pemasangan, dan profil suara bisa dicatat untuk menggambarkan model kibor lebih lanjut.
-
-(Catatan: Deksripsi ketiga tidak dimasukkan karena tidak diindasikan pada model referensinya. "mounting style" diterjemahkan jadi tipe pemasangan)
+A keyboard model is described by a model name, internal code, and release year. Keyboard models vary in size, reflecting different layouts and intended use. A size description includes a label and general characteristics such as key count range and layout style. Keyboard models are equipped with one type of switches that define typing feel and sound. A switch is described by its name, actuation force, and tactile behavior. Additional characteristics such as case material, mounting style, and sound profile may be documented to further describe a keyboard model.
 
 # ERD Acuan
 
 ```uml
 @startchen
 
-entity ModelKibor {
-  Kode <<key>>
-  Nama
-  TahunPembuatan
-  Bahan
+entity KeyboardModel {
+  Code <<key>>
+  Name
+  Year
+  Material
   MountingStyle
-  Suara
+  Sound
 }
 
-entity Ukuran {
-  Nama <<key>>
-  TataLetak
-  TujuanPenggunaan
+entity Size {
+  Name <<key>>
+  Layout
+  IntendedUse
 }
 
 entity Switch {
-  Nama <<key>>
-  Aktuasi
-  RasaTekanan
+  Name <<key>>
+  ActuationForce
+  TactileBehavior
 }
 
-relationship memiliki_ukuran {
+relationship has_size {
 }
 
-relationship pakai_switch {
+relationship uses_switch {
 }
 
-ModelKibor =N= memiliki_ukuran
-memiliki_ukuran -1- Ukuran
+KeyboardModel =N= has_size
+has_size -1- Size
 
-ModelKibor =N= pakai_switch
-pakai_switch -1- Switch
+KeyboardModel =N= uses_switch
+uses_switch -1- Switch
 
 @endchen
 ```
