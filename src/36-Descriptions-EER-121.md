@@ -9,43 +9,32 @@ A scientific conference publishes a program containing between five and fifty se
 
 entity Conference {
 }
-
 entity Session {
   Title
   StartTime
 }
-
 entity Room {
   Size
 }
-
 entity Venue {
 }
-
 entity Speaker {
 }
-
 entity Participant {
 }
-
 entity Sponsor {
 }
 
 relationship contain {
 }
-
 relationship shown_in {
 }
-
 relationship presented_by {
 }
-
 relationship select {
 }
-
 relationship support {
 }
-
 relationship provide {
 }
 
