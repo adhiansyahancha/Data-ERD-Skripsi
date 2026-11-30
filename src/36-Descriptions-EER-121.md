@@ -10,11 +10,11 @@ A scientific conference publishes a program containing between five and fifty se
 entity Conference {
 }
 entity Session {
-  Title
-  StartTime
+Title
+StartTime
 }
 entity Room {
-  Size
+Size
 }
 entity Venue {
 }
