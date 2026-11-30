@@ -1,34 +1,34 @@
 # Teks deskripsi
 
-Toko X memiliki banyak tenaga penjualan (salesperson) yang bertugas menjual berbagai komoditasnya di berbagai wilayah di dunia. Kebijakan toko menetapkan bahwa setiap tenaga penjualan diperbolehkan menjual komoditas toko di setiap wilayah. Selain itu, beberapa tenaga penjualan diperbolehkan menjual komoditas yang sama di wilayah yang sama. Dalam kasus ini, setiap tenaga penjualan dapat menetapkan harga yang berbeda untuk setiap jenis komoditas.
+Store X has a lot of salespersons to sell their several commodities around the world. The store’s policy states that each salesperson is allowed to sell the store’s commodities in each region. Moreover, multiple salespersons are allowed to sell commodities in the same region. In this case, each salesperson can set a different price for each commodity type.
 
 # ERD Acuan
 
 ```uml
 @startchen
 
-entity Komoditas {
-ID
-Nama
+entity Commodity {
+CMID <<key>>
+Name
 }
 
 entity Salesperson {
-ID
-Nama
+SPID <<key>>
+Name
 }
 
-entity Wilayah {
-ID
-Nama
+entity Region {
+RID <<key>>
+Name
 }
 
-relationship jual {
-Harga
+relationship sell {
+Price
 }
 
-jual -N- Komoditas
-jual -N- Salesperson
-jual -N- Wilayah
+sell -N- Commodity 
+sell -N- Salesperson
+sell -N- Region
 
 @endchen
 ```
