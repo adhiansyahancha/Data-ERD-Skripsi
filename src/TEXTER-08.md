@@ -20,11 +20,11 @@ relationship has {
 relationship made_by  {
 }
 
-Album -1- has
-has -N- Song
+Album -(0,N)- has
+has -(1,1)- Song
 
-Album -N- made_by
-made_by -N- Performer
+Album -(0,N)- made_by
+made_by -(0,N)- Performer
 
 @endchen
 ```
