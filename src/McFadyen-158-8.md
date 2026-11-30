@@ -1,36 +1,34 @@
 # Teks deskripsi
 
-Departemen Transportasi ingin menyimpan data pengemudi dan kendarannya. Departemen ini hanya berfokus pada pengemudi kendaraan saat ini dan juga hanya berfokus pada kendaraan yang sedang dioperasikan oleh pengemudi tersebut. Seorag pengemudi mengoperasikan paling banyak satu kendaraan dan satu kendaraan dioperasikan oleh paling banyak satu pengemudi. Pengemudi harus memiliki lisensi pengemudi, nama (yang terdiri dari nama pertama dan nama terakhir), sedangkan kendaraan harus memiliki nomor plat, VIN, tahun pembuatan, warna, pembuat, dan model. VIN adalah nomor identifikasi kendaraan dan bersifat unik untuk setiap kendaraan.
-
-(Catatan: Ini merupakan modifikasi dari pertanyaan 8 yang menggunakan hubungan 1-1, pertanyaan aslinya sebenarnya merupakan modifikasi juga dari contoh pada subbab "One-to-One")
+A driver operates at most one vehicle, and a vehicle is operated by at most one driver. Drivers have driver license, name (which comprises first name and last name), and vehicles have license plate number, VIN, year, colour, make and model. Note that VIN stands for vehicle identification number and this is unique for each vehicle. Assume that each driver must be assigned to a vehicle.
 
 # ERD Acuan
 
 ```uml
 @startchen
 
-entity Pengemudi {
-  Nama {
-    Pertama
-    Akhir
+entity Driver {
+Name {
+  First
+  Last
 }
-  SIM <<key>>
-}
-
-entity Kendaraan {
-  VIN <<key>>
-  NomorPlat <<key>>
-  TahunPembuatan
-  Pembuat
-  Warna
-  Model
+DriversLicense <<key>>
 }
 
-relationship mengoperasikan {
+entity Vehicle {
+VIN <<key>>
+LicensePlate <<key>>
+Year
+Make
+Color
+Model
 }
 
-Pengemudi =1- mengoperasikan
-mengoperasikan -1- Kendaraan
+relationship operates {
+}
+
+Driver -(1,1)- operates
+operates -(0,1)- Vehicle
 
 @endchen
 ```
