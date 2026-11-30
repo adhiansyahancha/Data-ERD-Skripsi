@@ -50,23 +50,22 @@ relationship provide {
 }
 
 Conference -(5,50)- contain
-Session =1= contain
+contain -(1,1)- Session
 
 Room -(0,8)- shown_in
-Session =1= shown_in
+shown_in -(1,1)- Session
 
 Session -(1,3)- presented_by
-Speaker -(0,4)- presented_by
+presented_by -(0,4)- Speaker
 
 Participant -(0,10)- select
-Session -(0,200)- select
+select -(0,200)- Session
 
 Conference -(0,20)- support
-Sponsor -(0,N)- support
+support -(0,N)- Sponsor
 
-Room =1= provide
-Venue =N= provide
-
+Room -(1,1)- provide
+provide -(1,N)- Venue
 @endchen
 ```
 
