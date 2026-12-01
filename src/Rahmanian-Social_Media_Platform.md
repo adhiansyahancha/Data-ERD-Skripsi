@@ -36,6 +36,8 @@ Name
 PhotoURL
 Language
 ScreenName
+FollowerCount <<derived>>
+FriendCount <<derived>>
 }
 
 relationship tweet_hash {
