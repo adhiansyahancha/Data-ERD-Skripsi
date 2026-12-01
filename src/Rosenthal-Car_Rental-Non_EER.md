@@ -74,5 +74,8 @@ supervises -(0,1)- Employee
 ```
 
 # Lisensi
-
 [Kristina Rosenthal, Stefan Strecker, dan Monique Snoeck](https://doi.org/10.1007/s10270-022-01051-8) mengizinkan di bawah [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
+
+# Catatan
+Terdapat bagian EER yang dihilangkan dalam pasangan data ini, khususnya bagian ini:
+> Car rentals can be made by individual customers and corporate customers. Customers of the car rental must be natural persons. When registering as customer, the first name, last name, date of birth as well as the date of regis- tration are entered and a unique alphanumeric customer name is assigned. For individual customers, the Interna- tional Bank Account Number (IBAN) for delayed returns of cars is recorded, which is not considered necessary for corporate customers. For corporate customers, the name of their organization is recorded.
