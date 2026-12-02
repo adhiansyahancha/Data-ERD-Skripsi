@@ -8,13 +8,13 @@ An employee has a name. A project has a name, a start, an end and a budget. An e
 @startchen
 
 entity Employee {
-Name
+  Name
 }
 entity Project {
-Name
-Beginning
-End
-Budget
+  Name
+  Beginning
+  End
+  Budget
 }
 
 relationship leads {
