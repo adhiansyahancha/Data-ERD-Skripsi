@@ -8,25 +8,22 @@ Store Y has a lot of salespersons to sell their several commodities around the w
 @startchen
 
 entity Commodity {
-CMNo <<key>>
-Name
+  CMNo <<key>>
+  Name
 }
-
 entity Salesperson {
-SPNo <<key>>
-Name
+  SPNo <<key>>
+  Name
 }
-
 entity Region {
-RNo <<key>>
-Name
+  RNo <<key>>
+  Name
 }
 
 relationship sell {
 }
-
 relationship Commodity_Region {
-Price
+  Price
 }
 
 Salesperson -1- sell
