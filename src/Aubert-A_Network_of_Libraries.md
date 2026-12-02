@@ -10,9 +10,9 @@ You are asked to design a database for a network of libraries. Each library has 
 entity Library {
   Name <<key>>
   Address {
-  	Number
-  	Street
-  	Zip
+    Number
+    Street
+    Zip
   }
 }
 entity Copy {
