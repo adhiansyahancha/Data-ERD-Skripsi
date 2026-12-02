@@ -8,36 +8,36 @@ You are asked to design a database for a network of libraries. Each library has 
 @startchen
 
 entity Library {
-Name <<key>>
-Address {
- Number
- Street
- Zip
-}
+  Name <<key>>
+  Address {
+  	Number
+  	Street
+  	Zip
+  }
 }
 entity Copy {
-Code <<key>>
+  Code <<key>>
 }
 entity Document {
-Kind
-Title
-CatalogNumber <<key>>
+  Kind
+  Title
+  CatalogNumber <<key>>
 }
 entity Patron {
-Email
-Name
-CardNumber <<key>>
+  Email
+  Name
+  CardNumber <<key>>
 }
 
 relationship possesses {
 }
 relationship borrowed_by {
-ReturnDate
+  ReturnDate
 }
 relationship of {
 }
 relationship hold_by {
-ExpirationDate
+  ExpirationDate
 }
 
 Library -1- possesses
