@@ -1,6 +1,6 @@
 # Teks deskripsi
 
-The company is organized into DEPARTMENTs. Each department has a unique name, phone (each department may has more than one phone number), and an employee who manages the department. We keep track of the start date of the department manager. Each department controls a number of PROJECTs. Each project has a name, Duedate to be finished. Projects may have same names but in different locations. There are suppliers that supply specific parts for each project. The price of each part supplied for specific project by specific supplier should be stored.  Each PART has name and identified by its no.. SUPPLIERs have Ids, names and speciallity.  We store each EMPLOYEE’s social security number, name, address, salary, and birthdate. Employee address should specify city, street & building. Each employee works for one department but may work on several projects. We keep track of the number of hours per week that an employee currently works on each project. We also keep track of the direct supervisor of each employee.
+The company is organized into DEPARTMENTs. Each department has a unique name, phone (each department may has more than one phone number), and an employee who manages the department. We keep track of the start date of the department manager. Each department controls a number of PROJECTs. Each project has a name, Duedate to be finished. Projects may have same names but in different locations. There are suppliers that supply specific parts for each project. The price of each part supplied for specific project by specific supplier should be stored.  Each PART has name and identified by its no.. SUPPLIERs have Ids, names and speciallity.  We store each EMPLOYEE’s social security number, name, address, salary, and birthdate. Employee address should specify city, street & building. Each employee works for one department but may work on several projects. We keep track of the number of hours per week that an employee currently works on each project. We also keep track of the direct supervisor of each employee. Each employee may have a number of children. For each child, we keep track of their name, sex, age, and relationship to employee.
 
 # ERD Acuan
 
@@ -36,6 +36,11 @@ entity Part {
 No <<key>>
 Name
 }
+entity Child <<weak>> {
+Naem
+Age
+Sex
+}
 
 relationship manage {
 }
@@ -49,6 +54,8 @@ relationship control {
 }
 relationship supply {
 Price
+}
+relationship has <<identifying>> {
 }
 
 Employee =1= manage
@@ -70,11 +77,14 @@ Supplier -N- supply
 Part -N- supply
 Project -N- supply
 
+Employee -1- has
+has -N- Child
+
 @endchen
 ```
 
 # Catatan
-(Konteks verbatim di bawah. Perlu diketahui bahwa deskripsi di atas menghilangkan pemodelan Children berupa entitas lemah).
+(Konteks verbatim di bawah).
 
 How to Draw ER Diagrams ? Follow the below points to know how to go about creating an ER.
 * Identify all the entities in the system.
