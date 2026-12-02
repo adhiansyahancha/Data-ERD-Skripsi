@@ -31,7 +31,7 @@ relationship parked_in {
 }
 
 Person -(0,N)- owns
-owns =(1,N)= Car
+owns -(1,N)- Car
 
 Car -(0,1)- parked_in
 parked_in -(0,N)- Garage
