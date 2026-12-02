@@ -20,11 +20,11 @@ relationship has {
 relationship books {
 }
 
-Hotel =N= has
-has =1= Room
+Hotel -(1,N)- has
+has -(1,1)- Room
 
-Guest -N- books
-books -N- Room
+Guest -(0,N)- books
+books -(0,N)- Room
 
 @endchen
 ```
