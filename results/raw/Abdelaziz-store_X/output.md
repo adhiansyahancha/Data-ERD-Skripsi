@@ -10,16 +10,18 @@ entity Commodity {
 entity Region {
 }
 
-relationship has_salesperson {
+relationship employs {
 }
 relationship sells {
 }
 
-Store -(1,N)- has_salesperson
-has_salesperson -(1,1)- Salesperson
+Store -(1,1)- employs
+employs -(1,N)- Salesperson
 
 Salesperson -(1,N)- sells
 sells -(1,N)- Commodity
+
+Commodity -(1,N)- sells
 sells -(1,N)- Region
 
 @endchen
