@@ -8,36 +8,36 @@ Salah satu jawaban "yang mungkin"
 @startchen
 
 entity Contact {
-ID <<key>>
-Email
-PhoneNumber
-Name
+  ID <<key>>
+  Email
+  PhoneNumber
+  Name
 }
 entity SIMCard {
-ICCID <<key>>
-Format
-IMSI
+  ICCID <<key>>
+  Format
+  IMSI
 }
 entity Phone {
-ID <<key>>
-IMEI <<multi>>
+  ID <<key>>
+  IMEI <<multi>>
 }
 entity CellularNetwork {
-ID <<key>>
-Band
-ITURegion
+  ID <<key>>
+  Band
+  ITURegion
 }
 entity OS {
-ID <<key>>
-Name
-Licence
-Version
+  ID <<key>>
+  Name
+  Licence
+  Version
 }
 entity Application {
-ID <<key>>
-Name
-URL
-Version
+  ID <<key>>
+  Name
+  URL
+  Version
 }
 
 relationship "stored_in" as stored_in_simcard {
