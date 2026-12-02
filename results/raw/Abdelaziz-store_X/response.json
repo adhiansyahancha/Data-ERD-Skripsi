@@ -5,32 +5,32 @@
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": "```uml\n@startchen\n\nentity Store {\n}\nentity Salesperson {\n}\nentity Commodity {\n}\nentity Region {\n}\n\nrelationship has_salesperson {\n}\nrelationship sells {\n}\n\nStore -(1,N)- has_salesperson\nhas_salesperson -(1,1)- Salesperson\n\nSalesperson -(1,N)- sells\nsells -(1,N)- Commodity\nsells -(1,N)- Region\n\n@endchen\n```"
+                "content": "```uml\n@startchen\n\nentity Store {\n}\nentity Salesperson {\n}\nentity Commodity {\n}\nentity Region {\n}\n\nrelationship employs {\n}\nrelationship sells {\n}\n\nStore -(1,1)- employs\nemploys -(1,N)- Salesperson\n\nSalesperson -(1,N)- sells\nsells -(1,N)- Commodity\n\nCommodity -(1,N)- sells\nsells -(1,N)- Region\n\n@endchen\n```"
             }
         }
     ],
-    "created": 1796198618,
+    "created": 1796199216,
     "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
     "system_fingerprint": "b12774-171527522",
     "object": "chat.completion",
     "usage": {
-        "completion_tokens": 103,
-        "prompt_tokens": 454,
-        "total_tokens": 557,
+        "completion_tokens": 104,
+        "prompt_tokens": 449,
+        "total_tokens": 553,
         "prompt_tokens_details": {
-            "cached_tokens": 449
+            "cached_tokens": 1
         }
     },
-    "id": "chatcmpl-lxA9L3SUTgX0Qqd5vJfVLeiLRvf3KV1e",
+    "id": "chatcmpl-XBT2mhVcUmyxSlau71r6b5pXCc1Rnk0R",
     "timings": {
-        "cache_n": 449,
-        "prompt_n": 5,
-        "prompt_ms": 213.648,
-        "prompt_per_token_ms": 42.7296,
-        "prompt_per_second": 23.402980603609677,
-        "predicted_n": 103,
-        "predicted_ms": 3230.703,
-        "predicted_per_token_ms": 31.67355882352941,
-        "predicted_per_second": 31.572075798982453
+        "cache_n": 1,
+        "prompt_n": 448,
+        "prompt_ms": 318.463,
+        "prompt_per_token_ms": 0.7108549107142857,
+        "prompt_per_second": 1406.7568288937805,
+        "predicted_n": 104,
+        "predicted_ms": 3259.041,
+        "predicted_per_token_ms": 31.641174757281554,
+        "predicted_per_second": 31.604389143923008
     }
 }
