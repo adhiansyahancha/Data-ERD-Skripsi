@@ -8,22 +8,20 @@ Store X has a lot of salespersons to sell their several commodities around the w
 @startchen
 
 entity Commodity {
-CMID <<key>>
-Name
+  CMID <<key>>
+  Name
 }
-
 entity Salesperson {
-SPID <<key>>
-Name
+  SPID <<key>>
+  Name
 }
-
 entity Region {
-RID <<key>>
-Name
+  RID <<key>>
+  Name
 }
 
 relationship sell {
-Price
+  Price
 }
 
 sell -N- Commodity 
