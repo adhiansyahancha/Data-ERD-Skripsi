@@ -8,27 +8,27 @@ A driver operates at most one vehicle, and a vehicle is operated by at most one 
 @startchen
 
 entity Driver {
-Name {
-  First
-  Last
-}
-DriversLicense <<key>>
+  Name {
+    First
+    Last
+  }
+  DriversLicense <<key>>
 }
 
 entity Vehicle {
-VIN <<key>>
-LicensePlate <<key>>
-Year
-Make
-Color
-Model
+  VIN <<key>>
+  LicensePlate <<key>>
+  Year
+  Make
+  Color
+  Model
 }
 
 relationship operates {
 }
 
-Driver -(1,1)- operates
-operates -(0,1)- Vehicle
+Driver =1= operates
+operates -1- Vehicle
 
 @endchen
 ```
