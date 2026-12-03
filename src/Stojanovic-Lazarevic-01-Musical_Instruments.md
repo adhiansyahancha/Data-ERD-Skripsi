@@ -8,26 +8,23 @@ Manufacturers are responsible for creating instruments. Information about a manu
 @startchen
 
 entity Instrument {
-SerialNumber <<key>>
-ModelDesignation
-YearOfProduction
+  SerialNumber <<key>>
+  ModelDesignation
+  YearOfProduction
 }
-
 entity Manufacturer {
-Name
-Location
-History
+  Name
+  Location
+  History
 }
-
 entity Category {
-Name
-ShortExplanation
+  Name
+  ShortExplanation
 }
-
 entity Maintenance {
-Date
-Description
-Cost
+  Date
+  Description
+  Cost
 }
 
 relationship produce {
