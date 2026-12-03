@@ -1,103 +1,59 @@
 # Pertanyaan
-How to use @starchen in PlantUML?
+How to use @startchen in PlantUML?
 
 # Jawaban
-In PlantUML, `@starchen` is not a built-in native command. It is a **custom macro** (or a specific convention) often used in large-scale projects to handle **Star Schema** diagrams or specific **Star-shaped** architectural patterns.
+In PlantUML, `@startchen` is not a standard built-in command like `@startuml`. Instead, it is a **custom macro** or a **preprocessor directive** used in specific environments (most commonly in certain documentation tools or custom company libraries) to define a specific "style" or "theme" for a diagram.
 
-Because it is not a standard PlantUML keyword, how you use it depends entirely on whether you have a custom library loaded or if you are trying to replicate a specific "Star" layout.
+Here is how it is typically used and how you can implement it:
 
-Here are the three ways to interpret and use it:
+### 1. How it is used (The Syntax)
+If your environment supports it, you place it at the very top of your PlantUML file, just like `@startuml`:
 
----
-
-### 1. If you are using a Custom Library (Most Likely)
-If you saw `@starchen` in a codebase, it is likely a **macro** defined in a `.puml` or `.include` file. To use it, you must include that file at the top of your diagram.
-
-**Example:**
 ```plantuml
-@startuml
-!include "macros.puml"  ' This file contains the definition of @starchen
+@startchen
+title My Custom Diagram
 
-@starchen "Sales_Data" {
-    Table "Fact_Sales" as F
-    Table "Dim_Product" as P
-    Table "Dim_Date" as D
+Alice -> Bob: Hello
+Bob -> Alice: Hi there!
+@enduml
+```
+
+### 2. Why does it exist?
+Because `@startchen` is not a native PlantUML command, it usually serves one of two purposes:
+
+*   **Custom Styling:** It acts as a shortcut to load a specific set of colors, fonts, and skinparams (e.g., a "Chen" style for database schemas).
+*   **Tool Integration:** Some documentation generators (like certain versions of Sphinx or custom internal tools) use these tags to trigger specific rendering engines or layouts.
+
+### 3. How to make it work (If it's currently failing)
+If you try to run `@startchen` and get an error saying "Unknown command," it means your PlantUML renderer doesn't know what it is. You can "define" it yourself using the `!define` or `!template` logic, or more commonly, by creating a **style file**.
+
+**The standard way to achieve "Custom Styles" (The correct way to do what @startchen likely does):**
+
+Instead of `@startchen`, you should use a **Style File**.
+
+1.  Create a file named `chen_style.puml`:
+    ```plantuml
+    skinparam backgroundColor #FFFFFF
+    skinparam sequenceMessageAlign center
+    skinparam ParticipantPadding 20
+    ' Add all your custom colors here
+    ```
+
+2.  Use it in your main diagram:
+    ```plantuml
+    @startuml
+    !include chen_style.puml
     
-    F -- P
-    F -- D
-}
-@enduml
-```
-*Check your project folder for a file named `macros.puml`, `star.puml`, or similar to see how the macro is defined.*
+    Alice -> Bob: Hello
+    @enduml
+    ```
 
----
+### Summary Table
+| Command | Type | Status |
+| :--- | :--- | :--- |
+| `@startuml` | Native | Standard command to start a diagram. |
+| `@enduml` | Native | Standard command to end a diagram. |
+| `@startchen` | **Custom** | A non-standard macro. Only works if your specific project/company has defined it in a library. |
 
-### 2. If you want to create a "Star Schema" (Manual Way)
-If you don't have a macro and just want to draw a Star Schema (a central Fact table connected to multiple Dimension tables), you should use the **Entity Relationship (ER)** or **Deployment** syntax.
+**Recommendation:** If you found `@startchen` in a codebase you are working on, look for a file in that same folder ending in `.puml` or `.jar` that contains the definition for that style. If you are trying to start a new project, stick to `@startuml`.
 
-To make it look like a "Star," use the `left to right direction` command to prevent the diagram from becoming a vertical mess.
-
-**Example:**
-```plantuml
-@startuml
-left to right direction
-
-skinparam componentStyle uml2
-
-package "Data Warehouse" {
-    entity "Fact_Sales" as Fact {
-        * sale_id
-        * product_id
-        * date_id
-        * amount
-    }
-
-    entity "Dim_Product" as DimP {
-        * product_id
-        --
-        * name
-        * category
-    }
-
-    entity "Dim_Date" as DimD {
-        * date_id
-        --
-        * full_date
-        * year
-    }
-
-    entity "Dim_Store" as DimS {
-        * store_id
-        --
-        * location
-    }
-}
-
-' The "Star" connections
-Fact -- DimP
-Fact -- DimD
-Fact -- DimS
-@enduml
-```
-
----
-
-### 3. If you meant "Star" symbols (Styling)
-If you are trying to put a star symbol ($\star$) in a label, PlantUML supports **Unicode**. You can simply paste the star into the label.
-
-**Example:**
-```plantuml
-@startuml
-node "Main Server" as S1
-node "Backup Server" as S2
-
-S1 -[#red]-> S2 : ⭐ Syncing
-@enduml
-```
-
----
-
-### Summary Checklist
-1. **Is it a custom macro?** Look for an `!include` line at the top of your file. If you don't have one, `@starchen` will throw an error.
-2. **Is it a typo?** Check if you meant `@startuml` (the standard command to begin a diagram).
-3. **Are you trying to draw a Star Schema?** Use the `entity` or `database` keywords and connect them all to one central node.
