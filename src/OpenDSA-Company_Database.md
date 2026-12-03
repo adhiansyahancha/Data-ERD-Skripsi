@@ -8,38 +8,38 @@ The company is organized into DEPARTMENTs. Each department has a unique name, ph
 @startchen
 
 entity Employee {
-Name
-SSN <<key>>
-Salary
-Address {
- City
- Street
- Building
-}
+  Name
+  SSN <<key>>
+  Salary
+  Address {
+  City
+  Street
+  Building
+  }
 }
 entity Department {
-Name
-Phone <<multi>>
-NumberOfEmployee <<derived>>
+  Name
+  Phone <<multi>>
+  NumberOfEmployee <<derived>>
 }
 entity Project {
-Name <<key>>
-Location <<key>>
-DueTime
+  Name <<key>>
+  Location <<key>>
+  DueTime
 }
 entity Supplier {
-ID <<key>>
-Name
-Speciality
+  ID <<key>>
+  Name
+  Speciality
 }
 entity Part {
-No <<key>>
-Name
+  No <<key>>
+  Name
 }
 entity Child <<weak>> {
-Naem
-Age
-Sex
+  Name
+  Age
+  Sex
 }
 
 relationship manage {
@@ -53,7 +53,7 @@ relationship supervise {
 relationship control {
 }
 relationship supply {
-Price
+  Price
 }
 relationship has <<identifying>> {
 }
@@ -100,8 +100,6 @@ How to Draw ER Diagrams ? Follow the below points to know how to go about creati
 Sounds simple right? In a complex system, it can be a nightmare to identify relationships. This is something you’ll perfect only with practice.
 
 Try solving the given example following the above steps for ERD creation. Try to find the corresponding relational schema by appling ERD/RDD mapping rules. Finally compare your answer with the below solution to know its pros and cons.
-
-Tip: Don’t try to see the given solution before trying to solve the problem alone.
 
 Company Databaes Example: Requirements are oversimplified for illustrative purposes
 
