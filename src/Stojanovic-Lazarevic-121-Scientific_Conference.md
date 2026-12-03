@@ -10,11 +10,11 @@ A scientific conference publishes a program containing between five and fifty se
 entity Conference {
 }
 entity Session {
-Title
-StartTime
+  Title
+  StartTime
 }
 entity Room {
-Size
+  Size
 }
 entity Venue {
 }
@@ -50,11 +50,11 @@ presented_by -(0,4)- Speaker
 Participant -(0,10)- select
 select -(0,200)- Session
 
-Conference -(0,20)- support
-support -(0,N)- Sponsor
+Sponsor -(0,N)- support
+support -(0,20)- Conference
 
-Room -(1,1)- provide
-provide -(1,N)- Venue
+Venua -(1,N)- provide
+provide -(1,1)- Room
 @endchen
 ```
 
