@@ -27,11 +27,17 @@ entity Vehicle {
 relationship operates {
 }
 
-Driver =1= operates
-operates -1- Vehicle
+Driver -(1,1)- operates
+operates -(0,1)- Vehicle
 
 @endchen
 ```
+
+# Catatan
+Diagram aslinya menggunakan notasi Elmasri dan Navathe, yang menggunakan _Look Across_ untuk pembacaan kardinalitas tetapi _Look Here_ untuk pembacaan partisipasi. Penulisan ulang disini diseragamnkan menggunakan _Look Here_.
+
+Konteks verbatim:
+> A driver must participate in the operates relationship. Operates is mandatory for a driver entity
 
 # Lisensi
 
