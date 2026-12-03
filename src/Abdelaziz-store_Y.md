@@ -26,14 +26,17 @@ relationship Commodity_Region {
   Price
 }
 
-Salesperson -1- sell
-sell -N- Region
+Salesperson -(0,N)- sells
+sells -(1,1)- Region
 
-Commodity -N- Commodity_Region 
-Commodity_Region -N- Region
+Commodity -(0,N)- Commodity_Region
+Commodity_Region  -(0,N)- Region
 
 @endchen
 ```
+
+# Catatan
+Diagram aslinya menggunakan notasi Elmasri dan Navathe, yang menggunakan _Look Across_ untuk pembacaan kardinalitas tetapi _Look Here_ untuk pembacaan partisipasi. Penulisan ulang disini diseragamnkan menggunakan _Look Here_.
 
 # Lisensi
 
