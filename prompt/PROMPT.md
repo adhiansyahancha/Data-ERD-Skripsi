@@ -26,5 +26,6 @@ parked_in -(0,N)- Garage
 
 @endchen
 ```
+The example uses Look Here convention, where (for instance) Persons own no or several cars is specified by placing (0,N) across the relationship owns from Person entity.
 
 Create a new ER diagram using this syntax for the following scenario and do not add any information that is not described here and do not add any explanations:
