@@ -38,6 +38,11 @@ Commodity_Region  -(0,N)- Region
 # Catatan
 Diagram aslinya menggunakan notasi Elmasri dan Navathe, yang menggunakan _Look Across_ untuk pembacaan kardinalitas tetapi _Look Here_ untuk pembacaan partisipasi. Penulisan ulang disini diseragamnkan menggunakan _Look Here_.
 
+Konteks verbatim:
+> Wrong answer: Alternative 1: Using 1:M:N ternary relation between REGION, SALESPERSON, and COMMODITY. Alternative 2: Using three binary relations. Alternative 3: Using only two binary relations, one is a N:M relation linking the SALESPERSON to the COMMODITY containing the price attribute and the other is a 1:M relation between the SALESPERSON and REGION.
+
+> Right answer: Using two binary relations, the first is a 1:M relation between SALESPERSON and REGION entities, and the second is an N:M relation between COMMODITY and REGION relations with price as a relational attribute as the price of the COMMODITY is set different for each REGION
+
 # Lisensi
 
 [Noha Abdelaziz, Mohammed Farghally, Mostafa Mohammed, Taysir Soliman](https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2025.1554089/full) mengizinkan di bawah [Creative Commons Attribution 4.0 International License](http://creativecommons.org/licenses/by/4.0/)
