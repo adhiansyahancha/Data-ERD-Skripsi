@@ -1,6 +1,6 @@
 # Teks deskripsi
 
-Store X has a lot of salespersons to sell their several commodities around the world. The store’s policy states that each salesperson is allowed to sell the store’s commodities in each region. Moreover, multiple salespersons are allowed to sell commodities in the same region. In this case, each salesperson can set a different price for each commodity type.
+Store X has a lot of salespersons to sell their several commodities around the world. The store’s policy states that each salesperson is allowed to sell the store’s commodities in each region. Moreover, multiple salespersons are allowed to sell commodities in the same region. In this case, each salesperson can set a different price for each commodity type. Assuming each entity has two attributes (name and ID), where ID is the primary key.
 
 # ERD Acuan
 
@@ -24,12 +24,20 @@ relationship sell {
   Price
 }
 
-sell -N- Commodity 
-sell -N- Salesperson
-sell -N- Region
+sell -(0,N)- Commodity
+sell -(0,N)- Salesperson
+sell -(0,N)- Region
 
 @endchen
 ```
+
+# Catatan
+Diagram aslinya menggunakan notasi Elmasri dan Navathe, yang menggunakan _Look Across_ untuk pembacaan kardinalitas tetapi _Look Here_ untuk pembacaan partisipasi. Penulisan ulang disini diseragamnkan menggunakan _Look Here_.
+
+Konteks verbatim:
+> Wrong answer: Using three or two N:M binary relations between REGION, SALESPERSON, and COMMODITY entities instead of one ternary relationship.
+
+> Right answer: Using only one N:M:P ternary relationship with price as a relationship attribute
 
 # Lisensi
 
