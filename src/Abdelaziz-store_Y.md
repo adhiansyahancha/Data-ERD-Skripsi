@@ -1,6 +1,6 @@
 # Teks deskripsi
 
-Store Y has a lot of salespersons to sell their several commodities around the world. The store’s policy states that each region has only one salesperson who sells all the store’s commodities exclusively. A salesperson is permitted to distribute in many regions. The price of each commodity is set differently for each region.
+Store Y has a lot of salespersons to sell their several commodities around the world. The store’s policy states that each region has only one salesperson who sells all the store’s commodities exclusively. A salesperson is permitted to distribute in many regions. The price of each commodity is set differently for each region. Assuming each entity has two attributes (name and ID), where ID is the primary key.
 
 # ERD Acuan
 
