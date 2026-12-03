@@ -8,37 +8,41 @@ A keyboard model is described by a model name, internal code, and release year. 
 @startchen
 
 entity KeyboardModel {
-Code <<key>>
-Name
-Year
-Material
-MountingStyle
-Sound
+  InternalCode <<key>>
+  Name
+  Year
+  CaseMaterial
+  MountingStyle
+  SoundProfile
 }
 entity Size {
-Name <<key>>
-Layout
-IntendedUse
+  Label
+  Layout
+  KeyCountRange
+  IntendedUse
 }
 entity Switch {
-Name
-ActuationForce
-TactileBehavior
+  Name
+  ActuationForce
+  TactileBehavior
 }
 
-relationship has_size {
+relationship have {
 }
-relationship uses_switch {
+relationship use {
 }
 
-KeyboardModel -(1,1)- has_size
-has_size -(0,N)- Size
+KeyboardModel -(1,1)- have
+have -(0,N)- Size
 
-KeyboardModel -(1,1)- uses_switch
-uses_switch -(0,N)- Switch
+KeyboardModel -(1,1)- use
+use -(0,N)- Switch
 
 @endchen
 ```
+
+# Catatan
+Kasus ini terdapat di dua korpus dari pengarang yang sama, yaitu TEXTER dan [sebuah korpus yang terdiri dari 36 deskripsi](https://zenodo.org/records/23089130) (dinamakan "Stojanovic-Lazarevic" di sini).
 
 # Lisensi
 
