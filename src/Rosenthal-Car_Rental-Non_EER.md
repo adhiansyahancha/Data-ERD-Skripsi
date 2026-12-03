@@ -8,51 +8,43 @@ The current fleet of the car rental consists of cars, with a unique vehicle numb
 @startchen
 
 entity Car {
-VehicleNumber
-AcquisitionDate
-AcquisitionPrice
-Color
-TypeDesignation
-Range
+  VehicleNumber
+  AcquisitionDate
+  AcquisitionPrice
+  Color
+  TypeDesignation
+  Range
 }
-
 entity RentalLocation {
-Name
+  Name
 }
-
 entity Employee {
-PersonnelNumber
-FirstName
-LastName
-DateOfBirth
-HireDate
+  PersonnelNumber
+  FirstName
+  LastName
+  DateOfBirth
+  HireDate
 }
-
 entity Customer {
-FirstName
-LastName
-DateOfBirth
-RegistrationDate
-CustomerName
+  FirstName
+  LastName
+  DateOfBirth
+  RegistrationDate
+  CustomerName
 }
-
 entity Rental {
-RentDate
-DueDate
+  RentDate
+  DueDate
 }
 
 relationship makes {
 }
-
 relationship refers_to {
 }
-
 relationship located_in {
 }
-
 relationship assigned_to {
 }
-
 relationship supervises {
 }
 
