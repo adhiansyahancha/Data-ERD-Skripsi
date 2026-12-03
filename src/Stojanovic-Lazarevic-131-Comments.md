@@ -6,16 +6,15 @@ A discussion platform allows registered users to publish posts and leave comment
 
 ```uml
 @startchen
-left to right direction
 
 entity User {
 }
 entity Post {
 }
 entity Comment {
-Identifier <<key>>
-Content
-PublicationTime
+  Identifier <<key>>
+  Content
+  PublicationTime
 }
 
 relationship write {
@@ -27,8 +26,8 @@ relationship reply_to {
 relationship publish {
 }
 
-Comment -(1,1)- write
-write -(0,N)- User
+User -(0,N)- write
+write -(1,1)- Comment
 
 Comment -(1,1)- under
 under -(0,N)- Post
@@ -36,8 +35,8 @@ under -(0,N)- Post
 Comment -(0,1)- reply_to
 reply_to -(0,N)- Comment
 
-Post -(1,1)- publish
-publish -(0,N)- User
+User -(0,N)- publish
+publish -(1,1)- Post
 
 @endchen
 ```
