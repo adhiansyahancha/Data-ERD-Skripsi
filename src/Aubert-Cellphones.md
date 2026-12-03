@@ -54,34 +54,34 @@ relationship uses {
 relationship is_compatible_with {
 }
 
-Contact -M- stored_in_simcard
-stored_in_simcard -1- SIMCard
+Contact -(0,1)- stored_in_simcard
+stored_in_simcard -(0,N)- SIMCard
 
-Contact -M- stored_in_phone
-stored_in_phone -1- Phone
+Contact -(0,1)- stored_in_phone
+stored_in_phone -(0,N)- Phone
 
-SIMCard -M- held_by
-held_by -1- Phone
+SIMCard -(0,1)- held_by
+held_by -(0,N)- Phone
 
-CellularNetwork -N- accessible_to
-accessible_to =N= Phone
+CellularNetwork -(0,N)- accessible_to
+accessible_to -(1,N)- Phone
 
-Phone =N= uses
-uses -N- OS
+Phone -(1,N)- uses
+uses -(0,N)- OS
 
-Phone -N- is_compatible_with
-is_compatible_with -N- OS
-is_compatible_with -N- Application
+Phone -(0,N)- is_compatible_with
+is_compatible_with -(0,N)- OS
+is_compatible_with -(0,N)- Application
 
 @endchen
 ```
 
+# Catatan
+Diagram aslinya menggunakan notasi Elmasri dan Navathe, yang menggunakan _Look Across_ untuk pembacaan kardinalitas tetapi _Look Here_ untuk pembacaan partisipasi. Penulisan ulang disini diseragamkan menggunakan _Look Here_.
+
+Konteks tambahan dari pengarang asli:
+> Note that we sometimes introduced ID attributes, but could have done without as well (typically, by taking the name and version attributes and gathering them in the same attribute that could be used as a key, for the OS and APPLICATION entities)
+
 # Lisensi
 
 [Clément Aubert dari School of Computer and Cyber Sciences, Augusta University](https://web.archive.org/web/20251112200039/https://spots.augusta.edu/caubert/db/ln/CSCI_3410_lecture_notes.pdf) mengizinkan di bawah [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
-
-# Catatan
-Konteks tambahan dari pengarang asli:
-* Note that we sometimes introduced ID attributes, but could have done without as well (typically, by taking the name and version attributes and gathering them in the same attribute that could be used as a key, for the OS and APPLICATION entities).
-* POSSESS is total on the COPY side because the statement reads “A copy of a document always ‘belongs’ to a particular library.”
-* HOLD_BY could be 𝑁 ∶ 𝑀, since nothing in the statement says that a document can be put on hold by only one patron.
