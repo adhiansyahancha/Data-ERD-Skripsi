@@ -20,14 +20,14 @@ entity Project {
 relationship leads {
 }
 
-Employee -1- leads
-leads -N- Project
+Employee -(0,N)- leads
+leads -(1,1)- Project
 
 @endchen
 ```
 
 # Catatan
-Pengarang sebenarnya menyajikan ERD terlebih dahulu, kemudian memverbalkannya.
+Pengarang sebenarnya menyajikan ERD terlebih dahulu, kemudian memverbalkannya. Diagram aslinya menggunakan notasi Elmasri dan Navathe, yang menggunakan _Look Across_ untuk pembacaan kardinalitas tetapi _Look Here_ untuk pembacaan partisipasi. Penulisan ulang disini diseragamnkan menggunakan _Look Here_.
 
 # Lisensi
 
