@@ -31,4 +31,4 @@ books -(0,N)- Room
 
 # Lisensi
 
-[EMISAJ - International Journal of Conceptual Modeling](https://emisa-journal.org/emisa/article/view/318) mengizinkan di bawah [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/ )
+[Hans-Georg Fill, Peter Fettkeb, Julius Köpke](https://emisa-journal.org/emisa/article/view/318) mengizinkan di bawah [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/ )
