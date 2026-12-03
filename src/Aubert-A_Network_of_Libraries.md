@@ -40,30 +40,32 @@ relationship hold_by {
   ExpirationDate
 }
 
-Library -1- possesses
-possesses =N= Copy
+Library -(0, N)- possesses
+possesses  -(1,1)- Copy
 
-Copy =N= of
-of -1- Document
+Copy -(1,1)- of
+of -(0,N)- Document
 
-Copy -N- borrowed_by
-borrowed_by -1- Patron
+Copy -(0,1)- borrowed_by
+borrowed_by -(0,N)- Patron
 
-Copy -M- hold_by
-hold_by -N- Patron
+Copy -(0,N)- hold_by
+hold_by -(0,N)- Patron
 
 @endchen
 ```
 
-# Lisensi
-
-[Clément Aubert dari School of Computer and Cyber Sciences, Augusta University](https://web.archive.org/web/20251112200039/https://spots.augusta.edu/caubert/db/ln/CSCI_3410_lecture_notes.pdf) mengizinkan di bawah [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
-
 # Catatan
-Konteks tambahan dari pengarang asli:
+Diagram aslinya menggunakan notasi Elmasri dan Navathe, yang menggunakan _Look Across_ untuk pembacaan kardinalitas tetapi _Look Here_ untuk pembacaan partisipasi. Penulisan ulang disini diseragamkan menggunakan _Look Here_.
+
+Konteks verbatim:
 * We want to represent the fact that a single document can have multiple copies, which suggests that DOCUMENT and COPY are two separate entities.
 * COPY could be made into a weak entity, OF being the identifying relation.
 * Nothing in the statement forces a relationship between the patron and the library to exist, so, by simplicity, we do not add it. However, adding it would not have been a mistake.
 * The fact that a COPY has to be of a particular kind does not force the kind attribute to be multi-valued or composite: it just means that if we were representing the domains as well, this attribute would have a particular domain that restricts the values to three possibilities (book, video or disk).
 * POSSESS is total on the COPY side because the statement reads “A copy of a document always ‘belongs’ to a particular library.”
 * HOLD_BY could be 𝑁 ∶ 𝑀, since nothing in the statement says that a document can be put on hold by only one patron.
+
+# Lisensi
+
+[Clément Aubert dari School of Computer and Cyber Sciences, Augusta University](https://web.archive.org/web/20251112200039/https://spots.augusta.edu/caubert/db/ln/CSCI_3410_lecture_notes.pdf) mengizinkan di bawah [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
