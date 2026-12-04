@@ -65,6 +65,8 @@ CUSTOMER -(0,N)- RENT
 RENT -(0,1)- MOVIE
 ```
 
+---
+
 Here is an example of an ERD, which expresses that Persons own no or several cars and that cars may be parked in one garage. Further that cars always have to be owned by at least one person:
 
 ```uml
