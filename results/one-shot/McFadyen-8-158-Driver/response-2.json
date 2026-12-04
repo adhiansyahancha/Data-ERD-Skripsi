@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Driver {\n  License\n  Name {\n    First\n    Last\n  }\n}\n\nentity Vehicle {\n  LicensePlate\n  VIN <<key>>\n  Year\n  Colour\n  Make\n  Model\n}\n\nrelationship operates {\n}\n\nDriver -(1,1)- operates\noperates -(1,1)- Vehicle\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796357994,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 734,
+        "total_tokens": 820,
+        "prompt_tokens_details": {
+            "cached_tokens": 729
+        }
+    },
+    "id": "chatcmpl-eFrS5uyEU7HRzTO3us5YQgJbbhWASBKo",
+    "timings": {
+        "cache_n": 729,
+        "prompt_n": 5,
+        "prompt_ms": 311.245,
+        "prompt_per_token_ms": 62.249,
+        "prompt_per_second": 16.064515092611927,
+        "predicted_n": 86,
+        "predicted_ms": 2736.276,
+        "predicted_per_token_ms": 32.19148235294117,
+        "predicted_per_second": 31.064117800982064
+    }
+}
