@@ -1,4 +1,6 @@
-# Stojanovic, Jovanović, and Lazarević's EER heuristics
+# Stojanovic, Jovanović, and Lazarević's heuristics
+
+Editor's note: These heuristics are orignally intended to build EER models. Some EER-specific heuristics has been removed, but some heuristics might still exist.
 
 ## Entities
 
