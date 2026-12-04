@@ -15,7 +15,7 @@ entity Customer {
 }
 ```
 
-Write rule 3: An attribute must be written inside entity block and intended by two spaces. Attributes can be written inside an attribute block. An attribute can be keys (`<<key>>`), derived (`<<derived>>`), or multivalued (`<<multi>>`).
+Write rule 3: An attribute must be written inside entity block and intended by two spaces. Attributes can be written inside an attribute block. An attribute can be keys (`<<key>>`), derived (`<<derived>>`), or multivalued (`<<multi>>`), but they cannot be written without its attributes first.
 
 ```uml
 entity Customer {
@@ -42,13 +42,13 @@ Customer -(0,N)- rent
 rent -(0,1)- Movie
 ```
 
-Write rule 6: A weak entity can be denoted with ``<<weak>>``, and an identifying relatiosnhip can be denoted with ``<<identifying>>``.
+Write rule 6: A weak entity can be denoted with ``<<weak>>``, and an identifying relatiosnhip can be denoted with ``<<identifying>>``, but it must be written after the name and before the braces.
 
 ```uml
-entity Entity <<weak>> {
+entity Entity1 <<weak>> {
 }
 
-relationship relationship <<identifying>> {
+relationship relation1 <<identifying>> {
 }
 ```
 
