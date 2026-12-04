@@ -17,10 +17,10 @@ entity Driver {
 
 entity Vehicle {
   VIN <<key>>
-  LicensePlate <<key>>
+  LicenseNumber <<key>>
   Year
   Make
-  Color
+  Colour
   Model
 }
 
