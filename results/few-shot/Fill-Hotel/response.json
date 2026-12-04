@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Hotel {\n}\nentity Room {\n  RoomNumber\n}\nentity Guest {\n}\n\nrelationship has_room {\n}\nrelationship stay_in {\n}\nrelationship book {\n}\n\nHotel -(1,N)- has_room\nhas_room -(1,1)- Room\n\nGuest -(0,N)- stay_in\nstay_in -(0,N)- Hotel\n\nGuest -(0,N)- book\nbook -(0,N)- Room\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796355607,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 710,
+        "total_tokens": 823,
+        "prompt_tokens_details": {
+            "cached_tokens": 1
+        }
+    },
+    "id": "chatcmpl-0QZSCUTmungYT2fk9q8zemy04hhzu0GG",
+    "timings": {
+        "cache_n": 1,
+        "prompt_n": 709,
+        "prompt_ms": 526.338,
+        "prompt_per_token_ms": 0.7423667136812412,
+        "prompt_per_second": 1347.0431547788685,
+        "predicted_n": 113,
+        "predicted_ms": 3613.057,
+        "predicted_per_token_ms": 32.2594375,
+        "predicted_per_second": 30.998680618656174
+    }
+}
