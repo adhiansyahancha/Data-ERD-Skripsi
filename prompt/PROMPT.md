@@ -8,7 +8,7 @@ Write rule 1: An ER diagram must be opened with `@startchen` and closed with `@e
 @endchen
 ```
 
-Write rule 2: An entity must be written with `entity NAME` followed with curly braces. The braces must be opened as block (newline). Entity names are capitalised.
+Write rule 2: An entity must be written with `entity NAME` followed with curly braces. The braces must be opened as block (newline). Entity names are capitalised as PascalCase.
 
 ```uml
 entity Customer {
@@ -42,7 +42,7 @@ Customer -(0,N)- rent
 rent -(0,1)- Movie
 ```
 
-Write rule 6: A weak entity can be denoted with ``<<weak>>``, and an identifying relatiosnhip can be denoted with ``<<identifying>>``, but it must be written after the name and before the braces.
+Write rule 6: A weak entity can be denoted with ``<<weak>>`` and an identifying relatiosnhip can be denoted with ``<<identifying>>``, but they must be written after the name and before the braces.
 
 ```uml
 entity Entity1 <<weak>> {
