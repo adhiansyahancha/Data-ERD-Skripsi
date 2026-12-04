@@ -1,4 +1,4 @@
-# Visual Narrator's conceptual model heuristics
+# Visual Narrator's heuristics
 
 To extract meaningful models from natural language requirements, researchers have been proposing heuristic rules for the identification of entities and relationships whenever the text matches certain patterns of the given language (usually English). The purpose of this section is to select NLP heuristics that can be effectively employed to derive conceptual models from user stories. Our literature study on conceptual model generation identified the 23 heuristics.
 
