@@ -2,37 +2,37 @@
 
 To extract meaningful models from natural language requirements, researchers have been proposing heuristic rules for the identification of entities and relationships whenever the text matches certain patterns of the given language (usually English). The purpose of this section is to select NLP heuristics that can be effectively employed to derive conceptual models from user stories. Our literature study on conceptual model generation identified the 23 heuristics.
 
-### Entities
+## Entities
 
 | ID | Rule head (if)   | Rule tail (then)                      |
-| -| ---------------| ------------------------------------|
+| -  | ---------------- | ------------------------------------- |
 | E1 | Noun             | Potential entity                      |
 | E2 | Common noun      | Entity                                |
 | E3 | Sentence subject | Entity                                |
 | E4 | Compound noun    | Take compound together to form entity |
 | E5 | Gerund           | Entity                                |
 
-### Non-hierarchical relationships
+## Non-hierarchical relationships
 
 | ID | Rule head (if)                                  | Rule tail (then)                                          |
-| -| ----------------------------------------------| --------------------------------------------------------|
+| -  | ----------------------------------------------- | --------------------------------------------------------- |
 | R1 | Verb                                            | Potential relationship                                    |
 | R2 | Transitive verb                                 | Relationship                                              |
 | R3 | Verb (phrase) linking the subject and an object | Relationship                                              |
 | R4 | Verb followed by preposition                    | Relationship including preposition                        |
 | R5 | Noun–noun compound                              | Non-hierarchical relationship between prefix and compound |
 
-### Hierarchical relationships
+## Hierarchical relationships
 
 | ID | Rule head (if)             | Rule tail (then)                            |
 | -| -------------------------| ------------------------------------------|
 | H1 | Verb “to be”               | Subjects are children of parent object      |
 | H2 | Head of noun–noun compound | IS-A relationship between compound and head |
 
-### Attributes
+## Attributes
 
 | ID | Rule head (if)                                            | Rule tail (then)              |
-| -| --------------------------------------------------------| ----------------------------|
+| -- | --------------------------------------------------------- | ----------------------------- |
 | A1 | Adjective                                                 | Attribute of noun phrase main |
 | A2 | Adverb modifying a verb                                   | Relationship attribute        |
 | A3 | Possessive apostrophe                                     | Entity attribute              |
@@ -41,10 +41,10 @@ To extract meaningful models from natural language requirements, researchers hav
 | A6 | Specific indicators (e.g., “number”, “date”, “type”, ...) | Entity attribute              |
 | A7 | Object of numeric/algebraic operation                     | Entity attribute              |
 
-### Cardinality
+## Cardinality
 
 | ID  | Rule head (if)                               | Rule tail (then) |
-| --| -------------------------------------------| ---------------|
+| --- | -------------------------------------------- | ---------------- |
 | CA1 | Singular noun (+definite article)            | Exactly 1        |
 | CA2 | Indefinite article                           | Exactly 1        |
 | CA3 | Part in the form “More than X”               | X...*            |
