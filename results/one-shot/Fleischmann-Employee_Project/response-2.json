@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Employee {\n  Name\n}\n\nentity Project {\n  Name\n  Start\n  End\n  Budget\n}\n\nrelationship leads {\n}\n\nEmployee -(1,N)- leads\nleads -(1,1)- Project\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796357023,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 696,
+        "total_tokens": 758,
+        "prompt_tokens_details": {
+            "cached_tokens": 691
+        }
+    },
+    "id": "chatcmpl-8ud8JIPwkwGPHPqWvlFIPuIpTlzUg8Jf",
+    "timings": {
+        "cache_n": 691,
+        "prompt_n": 5,
+        "prompt_ms": 288.463,
+        "prompt_per_token_ms": 57.692600000000006,
+        "prompt_per_second": 17.333245511556072,
+        "predicted_n": 62,
+        "predicted_ms": 1936.373,
+        "predicted_per_token_ms": 31.74381967213115,
+        "predicted_per_second": 31.50219508328199
+    }
+}
