@@ -1,19 +1,14 @@
-# LTO.owl.rdf Semantic Reference
+# LTO's onotologies
+## Classes
+### N274e003cc1244bf79f0a06ea6d9bfc08
 
-# Classes
+URI: N274e003cc1244bf79f0a06ea6d9bfc08
 
+### Nca55022c1aa146b190b7c82253b3702a
 
-## N65a80e9d36094f4b929ea9a67fe10bb1
+URI: Nca55022c1aa146b190b7c82253b3702a
 
-URI: N65a80e9d36094f4b929ea9a67fe10bb1
-
-
-## N8740df4ea37041b0885e43fdd85f9d07
-
-URI: N8740df4ea37041b0885e43fdd85f9d07
-
-
-## Archival controlled
+### Archival controlled
 
 URI: http://id.loc.gov/ontologies/bibframe/Archival
 
@@ -21,8 +16,7 @@ Definition: Resources organically created, accumulated, and/or used by a person,
 
 Subclass of: Instance
 
-
-## Arrangement
+### Arrangement
 
 URI: http://id.loc.gov/ontologies/bibframe/Arrangement
 
@@ -30,8 +24,7 @@ Definition: Resource that represents an arrangement of another resource
 
 Subclass of: Work
 
-
-## Audio
+### Audio
 
 URI: http://id.loc.gov/ontologies/bibframe/Audio
 
@@ -39,8 +32,7 @@ Definition: Resources expressed in an audible form, including music or other sou
 
 Subclass of: Work
 
-
-## Cartography
+### Cartography
 
 URI: http://id.loc.gov/ontologies/bibframe/Cartography
 
@@ -48,8 +40,7 @@ Definition: Resource that shows spatial information, including maps, atlases, gl
 
 Subclass of: Work
 
-
-## Collection
+### Collection
 
 URI: http://id.loc.gov/ontologies/bibframe/Collection
 
@@ -57,8 +48,7 @@ Definition: Aggregation of resources, generally gathered together artificially
 
 Subclass of: Work
 
-
-## Dataset
+### Dataset
 
 URI: http://id.loc.gov/ontologies/bibframe/Dataset
 
@@ -66,8 +56,7 @@ Definition: Data encoded in a defined structure, including numeric data, environ
 
 Subclass of: Work
 
-
-## Electronic
+### Electronic
 
 URI: http://id.loc.gov/ontologies/bibframe/Electronic
 
@@ -75,22 +64,19 @@ Definition: Resource that is intended for manipulation by a computer, accessed e
 
 Subclass of: Instance
 
-
-## Event
+### Event
 
 URI: http://id.loc.gov/ontologies/bibframe/Event
 
 Definition: Something that happens at a certain time and location, such as a performance, speech, or athletic event (By BIBFRAME).
 
-
-## Instance
+### Instance
 
 URI: http://id.loc.gov/ontologies/bibframe/Instance
 
 Definition: Resource reflecting an individual, material embodiment of a Work.
 
-
-## Integrating resource
+### Integrating resource
 
 URI: http://id.loc.gov/ontologies/bibframe/Integrating
 
@@ -98,15 +84,13 @@ Definition: Resource that is added to or changed by updates that do not remain d
 
 Subclass of: Work
 
-
-## Item
+### Item
 
 URI: http://id.loc.gov/ontologies/bibframe/Item
 
 Definition: Single example of an Instance
 
-
-## Kit
+### Kit
 
 URI: http://id.loc.gov/ontologies/bibframe/Kit
 
@@ -114,8 +98,7 @@ Definition: Resource that contains a mixture of various components issued as a u
 
 Subclass of: MixedMaterial
 
-
-## Manuscript
+### Manuscript
 
 URI: http://id.loc.gov/ontologies/bibframe/Manuscript
 
@@ -123,8 +106,7 @@ Definition: Resource which is written in handwriting or typescript
 
 Subclass of: Work
 
-
-## Microform
+### Microform
 
 URI: http://id.loc.gov/ontologies/bibframe/Microform
 
@@ -132,8 +114,7 @@ Definition: Resource that contains microimages, either transparent or opaque, th
 
 Subclass of: Instance
 
-
-## Mixed material
+### Mixed material
 
 URI: http://id.loc.gov/ontologies/bibframe/MixedMaterial
 
@@ -141,8 +122,7 @@ Definition: Resource comprised of multiple types which is not driven by software
 
 Subclass of: Work
 
-
-## Monograph
+### Monograph
 
 URI: http://id.loc.gov/ontologies/bibframe/Monograph
 
@@ -150,8 +130,7 @@ Definition: Resource that is issued as a single physical unit or intangible sing
 
 Subclass of: Work
 
-
-## Moving image
+### Moving image
 
 URI: http://id.loc.gov/ontologies/bibframe/MovingImage
 
@@ -159,8 +138,7 @@ Definition: Images intended to be perceived as moving, including motion pictures
 
 Subclass of: Work
 
-
-## Music audio
+### Music audio
 
 URI: http://id.loc.gov/ontologies/bibframe/MusicAudio
 
@@ -168,8 +146,7 @@ Definition: Music resource expressed in an audible form
 
 Subclass of: Audio
 
-
-## Non-music audio
+### Non-music audio
 
 URI: http://id.loc.gov/ontologies/bibframe/NonMusicAudio
 
@@ -177,8 +154,7 @@ Definition: Resource expressed in an audible form, including spoken word and oth
 
 Subclass of: Audio
 
-
-## Notated movement
+### Notated movement
 
 URI: http://id.loc.gov/ontologies/bibframe/NotatedMovement
 
@@ -186,8 +162,7 @@ Definition: Graphic, non-realized representations of movement intended to be per
 
 Subclass of: Work
 
-
-## Notated music
+### Notated music
 
 URI: http://id.loc.gov/ontologies/bibframe/NotatedMusic
 
@@ -195,8 +170,7 @@ Definition: Graphic, non-realized representations of musical works intended to b
 
 Subclass of: Work
 
-
-## Three-dimensional object
+### Three-dimensional object
 
 URI: http://id.loc.gov/ontologies/bibframe/Object
 
@@ -204,8 +178,7 @@ Definition: Resource in a form intended to be perceived visually in three-dimens
 
 Subclass of: Work
 
-
-## Printed
+### Printed
 
 URI: http://id.loc.gov/ontologies/bibframe/Print
 
@@ -213,8 +186,7 @@ Definition: Resource that is printed.
 
 Subclass of: Instance
 
-
-## Serial
+### Serial
 
 URI: http://id.loc.gov/ontologies/bibframe/Serial
 
@@ -222,8 +194,7 @@ Definition: Resource that is issued in successive parts, usually numbered, that 
 
 Subclass of: Work
 
-
-## Series
+### Series
 
 URI: http://id.loc.gov/ontologies/bibframe/Series
 
@@ -231,8 +202,7 @@ Definition: Resource with a collective title that applies to a group of separate
 
 Subclass of: Work
 
-
-## Software
+### Software
 
 URI: http://id.loc.gov/ontologies/bibframe/Software
 
@@ -240,8 +210,7 @@ Definition: Electronic resource which is a computer program or consists of multi
 
 Subclass of: Work
 
-
-## Still image
+### Still image
 
 URI: http://id.loc.gov/ontologies/bibframe/StillImage
 
@@ -249,8 +218,7 @@ Definition: Resource expressed through line, shape, shading, etc., intended to b
 
 Subclass of: Work
 
-
-## Tactile
+### Tactile
 
 URI: http://id.loc.gov/ontologies/bibframe/Tactile
 
@@ -258,8 +226,7 @@ Definition: Resource that is intended to be perceived by touch.
 
 Subclass of: Instance
 
-
-## Text
+### Text
 
 URI: http://id.loc.gov/ontologies/bibframe/Text
 
@@ -267,27 +234,23 @@ Definition: Resource intended to be perceived visually and understood through th
 
 Subclass of: Work
 
-
-## Topic
+### Topic
 
 URI: http://id.loc.gov/ontologies/bibframe/Topic
 
-
-## Work
+### Work
 
 URI: http://id.loc.gov/ontologies/bibframe/Work
 
 Definition: Resource reflecting a conceptual essence of a cataloging resource
 
-
-## Place
+### Place
 
 URI: http://schema.org/Place
 
 Definition: Entities that have a somewhat fixed, physical extension.
 
-
-## Faculty member
+### Faculty member
 
 URI: http://vivoweb.org/ontology/core#FacultyMember
 
@@ -295,8 +258,7 @@ Definition: A person with at least one academic appointment to a specific facult
 
 Subclass of: Q0018
 
-
-## Non Academic
+### Non Academic
 
 URI: http://vivoweb.org/ontology/core#NonAcademic
 
@@ -304,8 +266,7 @@ Definition: A person holding a position that is not considered to be an academic
 
 Subclass of: Q0018
 
-
-## Non Faculty Academic
+### Non Faculty Academic
 
 URI: http://vivoweb.org/ontology/core#NonFacultyAcademic
 
@@ -313,8 +274,7 @@ Definition: A person not considered a faculty member but holding an academic app
 
 Subclass of: Q0018
 
-
-## Student
+### Student
 
 URI: http://vivoweb.org/ontology/core#Student
 
@@ -322,15 +282,13 @@ Definition: A person who is enrolled in an educational institution. For example,
 
 Subclass of: Q0018
 
-
-## Agent
+### Agent
 
 URI: http://xmlns.com/foaf/0.1/Agent
 
 Definition: A resource that acts or has the power to act. Agents include person and organization.
 
-
-## Group
+### Group
 
 URI: http://xmlns.com/foaf/0.1/Group
 
@@ -338,8 +296,7 @@ Definition: A class of Agents. It represents a collection of individual agents.
 
 Subclass of: Agent
 
-
-## Organization
+### Organization
 
 URI: http://xmlns.com/foaf/0.1/Organization
 
@@ -347,8 +304,7 @@ Definition: An agent belonging to some social institutions such as companies, as
 
 Subclass of: Agent
 
-
-## Person
+### Person
 
 URI: http://xmlns.com/foaf/0.1/Person
 
@@ -356,8 +312,7 @@ Definition: A human.
 
 Subclass of: Agent
 
-
-## Topic
+### Topic
 
 URI: https://w3id.org/amv#pub_Discipline
 
@@ -365,8 +320,7 @@ Definition: Concept or area of knowledge (BIBFRAME).
 
 Subclass of: Topic
 
-
-## Add request
+### Add request
 
 URI: https://w3id.org/lto#Q0001
 
@@ -374,8 +328,7 @@ Definition: Placing a hold or reservation on a title/item group
 
 Subclass of: Q0004
 
-
-## Alumni
+### Alumni
 
 URI: https://w3id.org/lto#Q0002
 
@@ -383,8 +336,7 @@ Definition: A person who has received a degree from a school (high school or col
 
 Subclass of: Q0018
 
-
-## Blocked
+### Blocked
 
 URI: https://w3id.org/lto#Q0003
 
@@ -392,8 +344,7 @@ Definition: System-imposed halt on a patron due to fines, overdues, or manual ba
 
 Subclass of: Q0004
 
-
-## Circulation transaction
+### Circulation transaction
 
 URI: https://w3id.org/lto#Q0004
 
@@ -401,8 +352,7 @@ Definition: A record of library circulation transaction events.
 
 Subclass of: Q0023
 
-
-## Delete request
+### Delete request
 
 URI: https://w3id.org/lto#Q0005
 
@@ -410,8 +360,7 @@ Definition: Cancelling/purging a hold or item queue
 
 Subclass of: Q0004
 
-
-## Event
+### Event
 
 URI: https://w3id.org/lto#Q0006
 
@@ -420,15 +369,13 @@ Library events (e.g., interlibrary loan, circulation transaction, etc.) involvin
 
 Subclass of: Event
 
-
-## Fine type
+### Fine type
 
 URI: https://w3id.org/lto#Q0007
 
 Definition: It states the reason for the fine collected from the patron.
 
-
-## Fiscal transaction
+### Fiscal transaction
 
 URI: https://w3id.org/lto#Q0008
 
@@ -436,8 +383,7 @@ Definition: In library, fiscal transaction refers to collection of fines, paymen
 
 Subclass of: Q0023
 
-
-## Hold reserve request event
+### Hold reserve request event
 
 URI: https://w3id.org/lto#Q0009
 
@@ -445,15 +391,13 @@ Definition: It enables to place hold or reservation on bibliographic items that 
 
 Subclass of: Q0006
 
-
-## Hold status
+### Hold status
 
 URI: https://w3id.org/lto#Q0010
 
 Definition: It denotes the status of hold request placed by a patron.
 
-
-## Interlibrary loan request event
+### Interlibrary loan request event
 
 URI: https://w3id.org/lto#Q0011
 
@@ -461,8 +405,7 @@ Definition: Interlibrary loan is sharing of documents among the libraries. It is
 
 Subclass of: Q0006
 
-
-## Item recall event
+### Item recall event
 
 URI: https://w3id.org/lto#Q0012
 
@@ -470,16 +413,14 @@ Definition: An item is recalled if it is overdue and/or is reserved by some patr
 
 Subclass of: Q0006
 
-
-## Item status
+### Item status
 
 URI: https://w3id.org/lto#Q0013
 
 Definition: It denotes the status of a bibliographic item in the library's collection. 
 For example, item statuses include checked out, lost, damaged, withdrawn, restricted, etc.
 
-
-## Late renewal
+### Late renewal
 
 URI: https://w3id.org/lto#Q0014
 
@@ -487,8 +428,7 @@ Definition: Late Renewal refers to extending a borrowed book or item’s due dat
 
 Subclass of: Q0004
 
-
-## Library staff
+### Library staff
 
 URI: https://w3id.org/lto#Q0015
 
@@ -496,22 +436,19 @@ Definition: An individual engaged in professional duties within a library settin
 
 Subclass of: Q0031
 
-
-## Loan notification
+### Loan notification
 
 URI: https://w3id.org/lto#Q0016
 
 Definition: It records all email notifications or messages sent to patrons regarding their Interlibrary Loan (ILL) requests.
 
-
-## Login mode
+### Login mode
 
 URI: https://w3id.org/lto#Q0017
 
 Definition: The mode by which patrons access library resources physically or via Library Management Software (e.g., Koha) with authenticated credentials.
 
-
-## Patron
+### Patron
 
 URI: https://w3id.org/lto#Q0018
 
@@ -519,8 +456,7 @@ Definition: A person who utilises the information resources of a library, the se
 
 Subclass of: Q0031
 
-
-## Checkin
+### Checkin
 
 URI: https://w3id.org/lto#Q0019
 
@@ -528,8 +464,7 @@ Definition: Checkin refers to the process of returning a borrowed bibliographic 
 
 Subclass of: Q0004
 
-
-## Checkout
+### Checkout
 
 URI: https://w3id.org/lto#Q0020
 
@@ -537,8 +472,7 @@ Definition: Checkout refers to the lending/issuing of a bibliographic item to a 
 
 Subclass of: Q0004
 
-
-## Renewal
+### Renewal
 
 URI: https://w3id.org/lto#Q0021
 
@@ -546,8 +480,7 @@ Definition: Renewal extends the due date of a borrowed bibliographic item. It al
 
 Subclass of: Q0004
 
-
-## Review letter
+### Review letter
 
 URI: https://w3id.org/lto#Q0022
 
@@ -555,8 +488,7 @@ Definition: Pre-due automated notification
 
 Subclass of: Q0004
 
-
-## Transaction
+### Transaction
 
 URI: https://w3id.org/lto#Q0023
 
@@ -564,8 +496,7 @@ Definition: A transaction (noun) is an exchange or transfer of goods, services, 
 
 Subclass of: Q0006
 
-
-## Central library
+### Central library
 
 URI: https://w3id.org/lto#Q0024
 
@@ -573,8 +504,7 @@ Definition: A central library is a large library that serves as a main source of
 
 Subclass of: Library
 
-
-## Branch library
+### Branch library
 
 URI: https://w3id.org/lto#Q0025
 
@@ -582,50 +512,43 @@ Definition: A branch library is a distinctive library separate from the main lib
 
 Subclass of: Library
 
-
-## Interlibrary loan request status
+### Interlibrary loan request status
 
 URI: https://w3id.org/lto#Q0026
 
 Definition: It indicates the progress of an interlibrary loan request.
 
-
-## Loan status
+### Loan status
 
 URI: https://w3id.org/lto#Q0027
 
 Definition: It is used to update the status of a specific item that has been checked out.
 
-
-## Patron status
+### Patron status
 
 URI: https://w3id.org/lto#Q0028
 
 Definition: It indicates the current membership of a library user (a.k.a patron).
 
-
-## Group
+### Group
 
 URI: https://w3id.org/lto#Q0029
 
 Subclass of: Group
 
-
-## Organization
+### Organization
 
 URI: https://w3id.org/lto#Q0030
 
 Subclass of: Organization
 
-
-## Person
+### Person
 
 URI: https://w3id.org/lto#Q0031
 
 Subclass of: Person
 
-
-## Item
+### Item
 
 URI: https://w3id.org/lto#Q0032
 
@@ -633,8 +556,7 @@ Definition: A bibliographic item.
 
 Subclass of: Item
 
-
-## Book
+### Book
 
 URI: https://w3id.org/lto#Q0033
 
@@ -642,16 +564,14 @@ Definition: Book other than Monographs.
 
 Subclass of: Work
 
-
-## Transaction type
+### Transaction type
 
 URI: https://w3id.org/lto#Q0042
 
 Definition: It denotes the nature or type of the circulation transaction for each bibliographic item.
 For example, Regular Renewal, Add Request, etc.
 
-
-## Library
+### Library
 
 URI: https://w3id.org/ontobio#Library
 
@@ -661,16 +581,13 @@ Subclass of: Place
 
 Subclass of: Q0030
 
+## Properties and Relationships
 
-# Properties and Relationships
-
-
-## license
+### license
 
 URI: http://creativecommons.org/ns#license
 
-
-## Contributor and role
+### Contributor and role
 
 URI: http://id.loc.gov/ontologies/bibframe/contribution
 
@@ -682,8 +599,7 @@ Range: Agent
 
 Inverse property: contributionOf
 
-
-## Contribution of
+### Contribution of
 
 URI: http://id.loc.gov/ontologies/bibframe/contributionOf
 
@@ -693,8 +609,7 @@ Domain: Agent
 
 Range: Instance
 
-
-## Instance of work
+### Instance of work
 
 URI: http://id.loc.gov/ontologies/bibframe/hasInstance
 
@@ -706,8 +621,7 @@ Range: Instance
 
 Inverse property: instanceOf
 
-
-## instance of
+### instance of
 
 URI: http://id.loc.gov/ontologies/bibframe/instanceOf
 
@@ -717,8 +631,7 @@ Domain: Instance
 
 Range: Work
 
-
-## Subject
+### Subject
 
 URI: http://id.loc.gov/ontologies/bibframe/subject
 
@@ -728,8 +641,7 @@ Domain: Work
 
 Range: Topic
 
-
-## Subject of
+### Subject of
 
 URI: http://id.loc.gov/ontologies/bibframe/subjectOf
 
@@ -739,45 +651,37 @@ Domain: Topic
 
 Range: Work
 
-
-## Coverage
+### Coverage
 
 URI: http://purl.org/dc/elements/1.1/coverage
 
-
-## Date Created
+### Date Created
 
 URI: http://purl.org/dc/elements/1.1/created
 
-
-## creator
+### creator
 
 URI: http://purl.org/dc/elements/1.1/creator
 
-
-## description
+### description
 
 URI: http://purl.org/dc/elements/1.1/description
 
 Definition: An account of the resource.
 
-
-## Language
+### Language
 
 URI: http://purl.org/dc/elements/1.1/language
 
-
-## Publisher
+### Publisher
 
 URI: http://purl.org/dc/elements/1.1/publisher
 
-
-## title
+### title
 
 URI: http://purl.org/dc/elements/1.1/title
 
-
-## creator
+### creator
 
 URI: http://purl.org/dc/terms/creator
 
@@ -789,8 +693,7 @@ Range: Agent
 
 Inverse property: pub_creatorOf
 
-
-## date
+### date
 
 URI: http://purl.org/dc/terms/date
 
@@ -798,8 +701,7 @@ Definition: A point or period of time associated with an event in the lifecycle 
 
 Range: dateTime
 
-
-## identifier
+### identifier
 
 URI: http://purl.org/dc/terms/identifier
 
@@ -807,13 +709,11 @@ Definition: A description (often numeric) that locates a bibliographic item with
 
 Range: string
 
-
-## license
+### license
 
 URI: http://purl.org/dc/terms/license
 
-
-## Publisher
+### Publisher
 
 URI: http://purl.org/dc/terms/publisher
 
@@ -827,8 +727,7 @@ Inverse property: pub_publisherOf
 
 Subproperty of: topObjectProperty
 
-
-## subject
+### subject
 
 URI: http://purl.org/dc/terms/subject
 
@@ -840,8 +739,7 @@ Range: pub_Discipline
 
 Inverse property: pub_subjectOf
 
-
-## Title
+### Title
 
 URI: http://purl.org/dc/terms/title
 
@@ -851,43 +749,35 @@ Domain: Work
 
 Range: string
 
-
-## datePublished
+### datePublished
 
 URI: http://schema.org/datePublished
 
-
-## is defined by
+### is defined by
 
 URI: http://www.w3.org/2000/01/rdf-schema#isDefinedBy
 
-
-## versionIRI
+### versionIRI
 
 URI: http://www.w3.org/2002/07/owl#versionIRI
 
-
-## versionInfo
+### versionInfo
 
 URI: http://www.w3.org/2002/07/owl#versionInfo
 
-
-## alternative label
+### alternative label
 
 URI: http://www.w3.org/2004/02/skos/core#altLabel
 
-
-## changeNote
+### changeNote
 
 URI: http://www.w3.org/2004/02/skos/core#changeNote
 
-
-## definition
+### definition
 
 URI: http://www.w3.org/2004/02/skos/core#definition
 
-
-## note
+### note
 
 URI: http://www.w3.org/2004/02/skos/core#note
 
@@ -897,33 +787,27 @@ Domain: Thing
 
 Range: string
 
-
-## preferred label
+### preferred label
 
 URI: http://www.w3.org/2004/02/skos/core#prefLabel
 
-
-## scope note
+### scope note
 
 URI: http://www.w3.org/2004/02/skos/core#scopeNote
 
-
-## generatedAtTime
+### generatedAtTime
 
 URI: http://www.w3.org/ns/prov#generatedAtTime
 
-
-## preferred namespace prefix
+### preferred namespace prefix
 
 URI: https://vocab.org/vann/preferredNamespacePrefix
 
-
-## preferred namespace URI
+### preferred namespace URI
 
 URI: https://vocab.org/vann/preferredNamespaceUri
 
-
-## contributor of
+### contributor of
 
 URI: https://w3id.org/amv#pub_contributorOf
 
@@ -931,8 +815,7 @@ Domain: Agent
 
 Range: Instance
 
-
-## creator of
+### creator of
 
 URI: https://w3id.org/amv#pub_creatorOf
 
@@ -942,8 +825,7 @@ Domain: Agent
 
 Range: Work
 
-
-## publisher of
+### publisher of
 
 URI: https://w3id.org/amv#pub_publisherOf
 
@@ -953,8 +835,7 @@ Domain: Agent
 
 Range: Instance
 
-
-## subject of
+### subject of
 
 URI: https://w3id.org/amv#pub_subjectOf
 
@@ -964,8 +845,7 @@ Domain: Topic
 
 Range: Work
 
-
-## borrowing library
+### borrowing library
 
 URI: https://w3id.org/lto#P0001
 
@@ -977,8 +857,7 @@ Range: Organization
 
 Inverse property: P0002
 
-
-## borrowing library of
+### borrowing library of
 
 URI: https://w3id.org/lto#P0002
 
@@ -988,8 +867,7 @@ Domain: Organization
 
 Range: Q0011
 
-
-## branch
+### branch
 
 URI: https://w3id.org/lto#P0003
 
@@ -1001,8 +879,7 @@ Range: Q0025
 
 Inverse property: P0061
 
-
-## event location
+### event location
 
 URI: https://w3id.org/lto#P0004
 
@@ -1014,8 +891,7 @@ Range: Place
 
 Inverse property: P0005
 
-
-## event location of
+### event location of
 
 URI: https://w3id.org/lto#P0005
 
@@ -1025,8 +901,7 @@ Domain: Place
 
 Range: Q0006
 
-
-## fine type
+### fine type
 
 URI: https://w3id.org/lto#P0006
 
@@ -1038,8 +913,7 @@ Range: Q0007
 
 Inverse property: P0007
 
-
-## fine type of
+### fine type of
 
 URI: https://w3id.org/lto#P0007
 
@@ -1049,8 +923,7 @@ Domain: Q0007
 
 Range: Q0008
 
-
-## group member
+### group member
 
 URI: https://w3id.org/lto#P0008
 
@@ -1062,8 +935,7 @@ Range: Person
 
 Inverse property: P0009
 
-
-## group member of
+### group member of
 
 URI: https://w3id.org/lto#P0009
 
@@ -1073,8 +945,7 @@ Domain: Person
 
 Range: Group
 
-
-## holding library
+### holding library
 
 URI: https://w3id.org/lto#P0010
 
@@ -1086,8 +957,7 @@ Range: Organization
 
 Inverse property: P0011
 
-
-## holding library of
+### holding library of
 
 URI: https://w3id.org/lto#P0011
 
@@ -1097,8 +967,7 @@ Domain: Organization
 
 Range: Q0009
 
-
-## hold request patron
+### hold request patron
 
 URI: https://w3id.org/lto#P0012
 
@@ -1110,8 +979,7 @@ Range: Q0018
 
 Inverse property: P0013
 
-
-## hold request patron of
+### hold request patron of
 
 URI: https://w3id.org/lto#P0013
 
@@ -1121,8 +989,7 @@ Domain: Q0018
 
 Range: Q0009
 
-
-## hold reserve item
+### hold reserve item
 
 URI: https://w3id.org/lto#P0014
 
@@ -1134,8 +1001,7 @@ Range: Q0032
 
 Inverse property: P0015
 
-
-## hold reserve item of
+### hold reserve item of
 
 URI: https://w3id.org/lto#P0015
 
@@ -1145,8 +1011,7 @@ Domain: Q0032
 
 Range: Q0009
 
-
-## hold status
+### hold status
 
 URI: https://w3id.org/lto#P0016
 
@@ -1158,8 +1023,7 @@ Range: Q0010
 
 Inverse property: P0017
 
-
-## hold status of
+### hold status of
 
 URI: https://w3id.org/lto#P0017
 
@@ -1169,8 +1033,7 @@ Domain: Q0010
 
 Range: Q0009
 
-
-## home branch of
+### home branch of
 
 URI: https://w3id.org/lto#P0018
 
@@ -1182,8 +1045,7 @@ Range: Q0018
 
 Inverse property: P0037
 
-
-## interlibrary loan request
+### interlibrary loan request
 
 URI: https://w3id.org/lto#P0019
 
@@ -1195,8 +1057,7 @@ Range: Q0011
 
 Inverse property: P0020
 
-
-## interlibrary loan request by
+### interlibrary loan request by
 
 URI: https://w3id.org/lto#P0020
 
@@ -1206,8 +1067,7 @@ Domain: Q0011
 
 Range: Agent
 
-
-## interlibrary loan request item
+### interlibrary loan request item
 
 URI: https://w3id.org/lto#P0021
 
@@ -1219,8 +1079,7 @@ Range: Q0032
 
 Inverse property: P0022
 
-
-## interlibrary loan request item of
+### interlibrary loan request item of
 
 URI: https://w3id.org/lto#P0022
 
@@ -1230,8 +1089,7 @@ Domain: Q0032
 
 Range: Q0011
 
-
-## item
+### item
 
 URI: https://w3id.org/lto#P0023
 
@@ -1243,8 +1101,7 @@ Range: Q0032
 
 Inverse property: P0026
 
-
-## item hold library
+### item hold library
 
 URI: https://w3id.org/lto#P0024
 
@@ -1256,8 +1113,7 @@ Range: Library
 
 Inverse property: P0025
 
-
-## item hold library of
+### item hold library of
 
 URI: https://w3id.org/lto#P0025
 
@@ -1267,8 +1123,7 @@ Domain: Library
 
 Range: Q0032
 
-
-## item of
+### item of
 
 URI: https://w3id.org/lto#P0026
 
@@ -1278,8 +1133,7 @@ Domain: Q0032
 
 Range: Instance
 
-
-## item status
+### item status
 
 URI: https://w3id.org/lto#P0027
 
@@ -1291,8 +1145,7 @@ Range: Q0013
 
 Inverse property: P0028
 
-
-## item status of
+### item status of
 
 URI: https://w3id.org/lto#P0028
 
@@ -1302,8 +1155,7 @@ Domain: Q0013
 
 Range: Q0032
 
-
-## lending library
+### lending library
 
 URI: https://w3id.org/lto#P0029
 
@@ -1315,8 +1167,7 @@ Range: Organization
 
 Inverse property: P0030
 
-
-## lending library of
+### lending library of
 
 URI: https://w3id.org/lto#P0030
 
@@ -1326,8 +1177,7 @@ Domain: Organization
 
 Range: Q0011
 
-
-## loan notification item
+### loan notification item
 
 URI: https://w3id.org/lto#P0031
 
@@ -1339,8 +1189,7 @@ Range: Q0032
 
 Inverse property: P0032
 
-
-## loan notification item of
+### loan notification item of
 
 URI: https://w3id.org/lto#P0032
 
@@ -1350,8 +1199,7 @@ Domain: Q0032
 
 Range: Q0016
 
-
-## loan notification receive by
+### loan notification receive by
 
 URI: https://w3id.org/lto#P0033
 
@@ -1363,8 +1211,7 @@ Range: Q0018
 
 Inverse property: P0047
 
-
-## login mode
+### login mode
 
 URI: https://w3id.org/lto#P0034
 
@@ -1376,8 +1223,7 @@ Range: Q0017
 
 Inverse property: P0035
 
-
-## login mode of
+### login mode of
 
 URI: https://w3id.org/lto#P0035
 
@@ -1387,8 +1233,7 @@ Domain: Q0017
 
 Range: Q0006
 
-
-## patron
+### patron
 
 URI: https://w3id.org/lto#P0036
 
@@ -1400,8 +1245,7 @@ Range: Q0018
 
 Inverse property: P0038
 
-
-## patron home branch
+### patron home branch
 
 URI: https://w3id.org/lto#P0037
 
@@ -1411,8 +1255,7 @@ Domain: Q0018
 
 Range: Library
 
-
-## patron of
+### patron of
 
 URI: https://w3id.org/lto#P0038
 
@@ -1422,21 +1265,19 @@ Domain: Q0018
 
 Range: Q0023
 
-
-## pick up location
+### pick up location
 
 URI: https://w3id.org/lto#P0039
 
 Definition: The designated library location where patrons collect requested hold or Interlibrary Loan (ILL) items.
 
-Domain: N65a80e9d36094f4b929ea9a67fe10bb1
+Domain: Nca55022c1aa146b190b7c82253b3702a
 
 Range: Place
 
 Inverse property: P0040
 
-
-## pick up location of
+### pick up location of
 
 URI: https://w3id.org/lto#P0040
 
@@ -1444,10 +1285,9 @@ Definition: The Interlibrary Loan (ILL) or hold reservation event that occured a
 
 Domain: Place
 
-Range: N8740df4ea37041b0885e43fdd85f9d07
+Range: N274e003cc1244bf79f0a06ea6d9bfc08
 
-
-## place of publication of
+### place of publication of
 
 URI: https://w3id.org/lto#P0042
 
@@ -1459,8 +1299,7 @@ Range: Instance
 
 Inverse property: placeOfPublication
 
-
-## recall item
+### recall item
 
 URI: https://w3id.org/lto#P0043
 
@@ -1472,8 +1311,7 @@ Range: Q0032
 
 Inverse property: P0044
 
-
-## recall item of
+### recall item of
 
 URI: https://w3id.org/lto#P0044
 
@@ -1483,8 +1321,7 @@ Domain: Q0032
 
 Range: Q0012
 
-
-## recall item patron
+### recall item patron
 
 URI: https://w3id.org/lto#P0045
 
@@ -1496,8 +1333,7 @@ Range: Q0018
 
 Inverse property: P0046
 
-
-## recall item patron of
+### recall item patron of
 
 URI: https://w3id.org/lto#P0046
 
@@ -1507,8 +1343,7 @@ Domain: Q0018
 
 Range: Q0012
 
-
-## receive loan notification
+### receive loan notification
 
 URI: https://w3id.org/lto#P0047
 
@@ -1518,8 +1353,7 @@ Domain: Q0018
 
 Range: Q0016
 
-
-## shelf location
+### shelf location
 
 URI: https://w3id.org/lto#P0048
 
@@ -1531,8 +1365,7 @@ Range: Place
 
 Inverse property: P0049
 
-
-## shelf location of
+### shelf location of
 
 URI: https://w3id.org/lto#P0049
 
@@ -1542,8 +1375,7 @@ Domain: Place
 
 Range: Q0032
 
-
-## transaction item
+### transaction item
 
 URI: https://w3id.org/lto#P0050
 
@@ -1555,8 +1387,7 @@ Range: Q0032
 
 Inverse property: P0051
 
-
-## transaction item of
+### transaction item of
 
 URI: https://w3id.org/lto#P0051
 
@@ -1566,8 +1397,7 @@ Domain: Q0032
 
 Range: Q0023
 
-
-## transaction staff
+### transaction staff
 
 URI: https://w3id.org/lto#P0052
 
@@ -1579,8 +1409,7 @@ Range: Q0015
 
 Inverse property: P0053
 
-
-## transaction staff of
+### transaction staff of
 
 URI: https://w3id.org/lto#P0053
 
@@ -1590,8 +1419,7 @@ Domain: Q0015
 
 Range: Q0023
 
-
-## item branch
+### item branch
 
 URI: https://w3id.org/lto#P0056
 
@@ -1603,8 +1431,7 @@ Range: Library
 
 Inverse property: P0057
 
-
-## item branch of
+### item branch of
 
 URI: https://w3id.org/lto#P0057
 
@@ -1614,8 +1441,7 @@ Domain: Library
 
 Range: Q0032
 
-
-## checkout from
+### checkout from
 
 URI: https://w3id.org/lto#P0058
 
@@ -1627,8 +1453,7 @@ Range: Place
 
 Inverse property: P0062
 
-
-## bill location
+### bill location
 
 URI: https://w3id.org/lto#P0059
 
@@ -1640,8 +1465,7 @@ Range: Place
 
 Inverse property: P0060
 
-
-## bill location of
+### bill location of
 
 URI: https://w3id.org/lto#P0060
 
@@ -1651,8 +1475,7 @@ Domain: Place
 
 Range: Q0008
 
-
-## branch of
+### branch of
 
 URI: https://w3id.org/lto#P0061
 
@@ -1662,8 +1485,7 @@ Domain: Q0025
 
 Range: Q0024
 
-
-## checkout
+### checkout
 
 URI: https://w3id.org/lto#P0062
 
@@ -1673,8 +1495,7 @@ Domain: Place
 
 Range: Q0032
 
-
-## interlibrary loan request status
+### interlibrary loan request status
 
 URI: https://w3id.org/lto#P0063
 
@@ -1686,8 +1507,7 @@ Range: Q0026
 
 Inverse property: P0064
 
-
-## interlibrary loan request status of
+### interlibrary loan request status of
 
 URI: https://w3id.org/lto#P0064
 
@@ -1697,8 +1517,7 @@ Domain: Q0026
 
 Range: Q0011
 
-
-## loan status
+### loan status
 
 URI: https://w3id.org/lto#P0065
 
@@ -1710,8 +1529,7 @@ Range: Q0027
 
 Inverse property: P0067
 
-
-## patron status
+### patron status
 
 URI: https://w3id.org/lto#P0066
 
@@ -1723,8 +1541,7 @@ Range: Q0028
 
 Inverse property: P0068
 
-
-## loan status of
+### loan status of
 
 URI: https://w3id.org/lto#P0067
 
@@ -1734,8 +1551,7 @@ Domain: Q0027
 
 Range: Q0032
 
-
-## patron status of
+### patron status of
 
 URI: https://w3id.org/lto#P0068
 
@@ -1745,8 +1561,7 @@ Domain: Q0028
 
 Range: Q0018
 
-
-## accession number
+### accession number
 
 URI: https://w3id.org/lto#P3001
 
@@ -1756,8 +1571,7 @@ Domain: Q0032
 
 Range: integer
 
-
-## bib id
+### bib id
 
 URI: https://w3id.org/lto#P3002
 
@@ -1769,8 +1583,7 @@ Range: string
 
 Subproperty of: P3033
 
-
-## bill id
+### bill id
 
 URI: https://w3id.org/lto#P3003
 
@@ -1782,8 +1595,7 @@ Range: string
 
 Subproperty of: P3033
 
-
-## borrower cancel date
+### borrower cancel date
 
 URI: https://w3id.org/lto#P3004
 
@@ -1795,8 +1607,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## borrower need before date
+### borrower need before date
 
 URI: https://w3id.org/lto#P3005
 
@@ -1808,8 +1619,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## borrower receive date
+### borrower receive date
 
 URI: https://w3id.org/lto#P3006
 
@@ -1821,8 +1631,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## borrower return date
+### borrower return date
 
 URI: https://w3id.org/lto#P3007
 
@@ -1834,8 +1643,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## call number
+### call number
 
 URI: https://w3id.org/lto#P3008
 
@@ -1845,8 +1653,7 @@ Domain: Q0032
 
 Range: string
 
-
-## cancel request count
+### cancel request count
 
 URI: https://w3id.org/lto#P3009
 
@@ -1858,8 +1665,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## transaction (TRN) id
+### transaction (TRN) id
 
 URI: https://w3id.org/lto#P3010
 
@@ -1871,8 +1677,7 @@ Range: string
 
 Subproperty of: P3033
 
-
-## count
+### count
 
 URI: https://w3id.org/lto#P3011
 
@@ -1880,8 +1685,7 @@ Definition: The total number counted. (Source: WordNet)
 
 Range: integer
 
-
-## date of request
+### date of request
 
 URI: https://w3id.org/lto#P3012
 
@@ -1893,8 +1697,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## due date
+### due date
 
 URI: https://w3id.org/lto#P3013
 
@@ -1906,8 +1709,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## edition
+### edition
 
 URI: https://w3id.org/lto#P3014
 
@@ -1917,8 +1719,7 @@ Domain: Instance
 
 Range: string
 
-
-## end date
+### end date
 
 URI: https://w3id.org/lto#P3015
 
@@ -1930,8 +1731,7 @@ Range: dateTime
 
 Subproperty of: P3016
 
-
-## event date
+### event date
 
 URI: https://w3id.org/lto#P3016
 
@@ -1943,8 +1743,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## expired request count
+### expired request count
 
 URI: https://w3id.org/lto#P3017
 
@@ -1956,8 +1755,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## fiscal action type
+### fiscal action type
 
 URI: https://w3id.org/lto#P3018
 
@@ -1967,8 +1765,7 @@ Domain: Q0008
 
 Range: string
 
-
-## fiscal amount paid
+### fiscal amount paid
 
 URI: https://w3id.org/lto#P3019
 
@@ -1978,8 +1775,7 @@ Domain: Q0008
 
 Range: decimal
 
-
-## fiscal bill reason
+### fiscal bill reason
 
 URI: https://w3id.org/lto#P3020
 
@@ -1989,8 +1785,7 @@ Domain: Q0008
 
 Range: string
 
-
-## fiscal currency
+### fiscal currency
 
 URI: https://w3id.org/lto#P3021
 
@@ -2000,8 +1795,7 @@ Domain: Q0008
 
 Range: string
 
-
-## fiscal payment method
+### fiscal payment method
 
 URI: https://w3id.org/lto#P3022
 
@@ -2011,8 +1805,7 @@ Domain: Q0008
 
 Range: string
 
-
-## fiscal transaction amount
+### fiscal transaction amount
 
 URI: https://w3id.org/lto#P3023
 
@@ -2022,8 +1815,7 @@ Domain: Q0008
 
 Range: string
 
-
-## group code
+### group code
 
 URI: https://w3id.org/lto#P3024
 
@@ -2035,8 +1827,7 @@ Range: string
 
 Subproperty of: identifier
 
-
-## group name
+### group name
 
 URI: https://w3id.org/lto#P3025
 
@@ -2048,8 +1839,7 @@ Domain: Group
 
 Range: string
 
-
-## group request
+### group request
 
 URI: https://w3id.org/lto#P3026
 
@@ -2059,8 +1849,7 @@ Domain: Group
 
 Range: boolean
 
-
-## hold expires on
+### hold expires on
 
 URI: https://w3id.org/lto#P3027
 
@@ -2072,8 +1861,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## hold fulfillment method
+### hold fulfillment method
 
 URI: https://w3id.org/lto#P3028
 
@@ -2083,8 +1871,7 @@ Domain: Q0009
 
 Range: string
 
-
-## hold item available date
+### hold item available date
 
 URI: https://w3id.org/lto#P3029
 
@@ -2096,8 +1883,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## hold need before date
+### hold need before date
 
 URI: https://w3id.org/lto#P3030
 
@@ -2109,8 +1895,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## hold request id
+### hold request id
 
 URI: https://w3id.org/lto#P3031
 
@@ -2122,8 +1907,7 @@ Range: string
 
 Subproperty of: P3033
 
-
-## hold request place date
+### hold request place date
 
 URI: https://w3id.org/lto#P3032
 
@@ -2135,8 +1919,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## id
+### id
 
 URI: https://w3id.org/lto#P3033
 
@@ -2144,8 +1927,7 @@ Definition: An unique identifer (numeric/ alphanumeric) assigned to thing for re
 
 Range: string
 
-
-## institute name
+### institute name
 
 URI: https://w3id.org/lto#P3034
 
@@ -2155,8 +1937,7 @@ Domain: Library
 
 Range: string
 
-
-## interlibrary loan lender fill turnaround time
+### interlibrary loan lender fill turnaround time
 
 URI: https://w3id.org/lto#P3035
 
@@ -2168,8 +1949,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## interlibrary loan request id
+### interlibrary loan request id
 
 URI: https://w3id.org/lto#P3036
 
@@ -2181,8 +1961,7 @@ Range: string
 
 Subproperty of: P3033
 
-
-## isbn
+### isbn
 
 URI: https://w3id.org/lto#P3037
 
@@ -2194,8 +1973,7 @@ Range: string
 
 Subproperty of: identifier
 
-
-## issn
+### issn
 
 URI: https://w3id.org/lto#P3039
 
@@ -2207,8 +1985,7 @@ Range: string
 
 Subproperty of: identifier
 
-
-## issue date
+### issue date
 
 URI: https://w3id.org/lto#P3040
 
@@ -2220,8 +1997,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## item barcode
+### item barcode
 
 URI: https://w3id.org/lto#P3041
 
@@ -2231,8 +2007,7 @@ Domain: Q0032
 
 Range: string
 
-
-## item date declare absent end
+### item date declare absent end
 
 URI: https://w3id.org/lto#P3042
 
@@ -2244,8 +2019,7 @@ Range: dateTime
 
 Subproperty of: P3045
 
-
-## item date declare absent start
+### item date declare absent start
 
 URI: https://w3id.org/lto#P3043
 
@@ -2257,8 +2031,7 @@ Range: dateTime
 
 Subproperty of: P3045
 
-
-## item days overdue
+### item days overdue
 
 URI: https://w3id.org/lto#P3044
 
@@ -2270,8 +2043,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## item declare absent date
+### item declare absent date
 
 URI: https://w3id.org/lto#P3045
 
@@ -2283,8 +2055,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## item hold quantity
+### item hold quantity
 
 URI: https://w3id.org/lto#P3046
 
@@ -2296,8 +2067,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## item id
+### item id
 
 URI: https://w3id.org/lto#P3047
 
@@ -2310,8 +2080,7 @@ Range: string
 
 Subproperty of: P3033
 
-
-## item lending policy
+### item lending policy
 
 URI: https://w3id.org/lto#P3048
 
@@ -2321,8 +2090,7 @@ Domain: Q0032
 
 Range: string
 
-
-## item recall due on
+### item recall due on
 
 URI: https://w3id.org/lto#P3049
 
@@ -2334,8 +2102,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## item recall on
+### item recall on
 
 URI: https://w3id.org/lto#P3050
 
@@ -2347,8 +2114,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## lender assign date
+### lender assign date
 
 URI: https://w3id.org/lto#P3051
 
@@ -2360,8 +2126,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## lender ship date
+### lender ship date
 
 URI: https://w3id.org/lto#P3052
 
@@ -2373,8 +2138,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## library code
+### library code
 
 URI: https://w3id.org/lto#P3053
 
@@ -2386,8 +2150,7 @@ Range: string
 
 Subproperty of: identifier
 
-
-## loan notification count
+### loan notification count
 
 URI: https://w3id.org/lto#P3054
 
@@ -2399,8 +2162,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## machine name
+### machine name
 
 URI: https://w3id.org/lto#P3055
 
@@ -2410,8 +2172,7 @@ Domain: Q0023
 
 Range: string
 
-
-## note type
+### note type
 
 URI: https://w3id.org/lto#P3056
 
@@ -2422,8 +2183,7 @@ Domain: Thing
 
 Range: string
 
-
-## override
+### override
 
 URI: https://w3id.org/lto#P3058
 
@@ -2433,8 +2193,7 @@ Domain: Q0032
 
 Range: boolean
 
-
-## patron barcode
+### patron barcode
 
 URI: https://w3id.org/lto#P3059
 
@@ -2445,8 +2204,7 @@ Domain: Q0018
 
 Range: string
 
-
-## patron barcode type
+### patron barcode type
 
 URI: https://w3id.org/lto#P3060
 
@@ -2456,8 +2214,7 @@ Domain: Q0018
 
 Range: string
 
-
-## patron email address
+### patron email address
 
 URI: https://w3id.org/lto#P3061
 
@@ -2467,8 +2224,7 @@ Domain: Q0018
 
 Range: string
 
-
-## patron given name
+### patron given name
 
 URI: https://w3id.org/lto#P3062
 
@@ -2478,8 +2234,7 @@ Domain: Q0018
 
 Range: string
 
-
-## patron interlibrary loan approve flag
+### patron interlibrary loan approve flag
 
 URI: https://w3id.org/lto#P3063
 
@@ -2489,8 +2244,7 @@ Domain: Q0018
 
 Range: boolean
 
-
-## patron interlibrary loan block flag
+### patron interlibrary loan block flag
 
 URI: https://w3id.org/lto#P3064
 
@@ -2500,8 +2254,7 @@ Domain: Q0018
 
 Range: boolean
 
-
-## patron phone number
+### patron phone number
 
 URI: https://w3id.org/lto#P3065
 
@@ -2511,8 +2264,7 @@ Domain: Q0018
 
 Range: string
 
-
-## payment pending
+### payment pending
 
 URI: https://w3id.org/lto#P3066
 
@@ -2522,8 +2274,7 @@ Domain: Q0018
 
 Range: boolean
 
-
-## queue number
+### queue number
 
 URI: https://w3id.org/lto#P3067
 
@@ -2533,8 +2284,7 @@ Domain: Q0009
 
 Range: string
 
-
-## request close date
+### request close date
 
 URI: https://w3id.org/lto#P3068
 
@@ -2546,8 +2296,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## request reference
+### request reference
 
 URI: https://w3id.org/lto#P3069
 
@@ -2558,8 +2307,7 @@ Domain: Q0011
 
 Range: string
 
-
-## return date
+### return date
 
 URI: https://w3id.org/lto#P3070
 
@@ -2571,8 +2319,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## series
+### series
 
 URI: https://w3id.org/lto#P3071
 
@@ -2582,8 +2329,7 @@ Domain: Instance
 
 Range: string
 
-
-## shelf scheme
+### shelf scheme
 
 URI: https://w3id.org/lto#P3072
 
@@ -2594,8 +2340,7 @@ Domain: Library
 
 Range: string
 
-
-## start date
+### start date
 
 URI: https://w3id.org/lto#P3073
 
@@ -2607,8 +2352,7 @@ Range: dateTime
 
 Subproperty of: P3016
 
-
-## total books allow
+### total books allow
 
 URI: https://w3id.org/lto#P3074
 
@@ -2620,8 +2364,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## uri
+### uri
 
 URI: https://w3id.org/lto#P3075
 
@@ -2631,8 +2374,7 @@ Range: string
 
 Subproperty of: identifier
 
-
-## user name
+### user name
 
 URI: https://w3id.org/lto#P3076
 
@@ -2642,8 +2384,7 @@ Domain: Person
 
 Range: string
 
-
-## volume number
+### volume number
 
 URI: https://w3id.org/lto#P3077
 
@@ -2653,8 +2394,7 @@ Domain: Instance
 
 Range: string
 
-
-## item issue count
+### item issue count
 
 URI: https://w3id.org/lto#P3078
 
@@ -2666,8 +2406,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## fiscal charging institute
+### fiscal charging institute
 
 URI: https://w3id.org/lto#P3080
 
@@ -2677,8 +2416,7 @@ Domain: Q0008
 
 Range: string
 
-
-## branch address
+### branch address
 
 URI: https://w3id.org/lto#P3081
 
@@ -2688,8 +2426,7 @@ Domain: Q0025
 
 Range: string
 
-
-## max renewal
+### max renewal
 
 URI: https://w3id.org/lto#P3082
 
@@ -2701,8 +2438,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## renewal remaining
+### renewal remaining
 
 URI: https://w3id.org/lto#P3083
 
@@ -2714,8 +2450,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## renewal due date
+### renewal due date
 
 URI: https://w3id.org/lto#P3084
 
@@ -2727,8 +2462,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## total request count
+### total request count
 
 URI: https://w3id.org/lto#P3085
 
@@ -2740,8 +2474,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## total hold
+### total hold
 
 URI: https://w3id.org/lto#P3086
 
@@ -2753,8 +2486,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## total notice
+### total notice
 
 URI: https://w3id.org/lto#P3087
 
@@ -2766,8 +2498,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## item renewal count
+### item renewal count
 
 URI: https://w3id.org/lto#P3088
 
@@ -2779,8 +2510,7 @@ Range: integer
 
 Subproperty of: P3011
 
-
-## collection type
+### collection type
 
 URI: https://w3id.org/lto#P3089
 
@@ -2788,8 +2518,7 @@ Definition: The type of WorldCat knowledge base collection, e.g., Global, Local,
 
 [Note: Unstable]
 
-
-## item last issue date
+### item last issue date
 
 URI: https://w3id.org/lto#P3090
 
@@ -2801,8 +2530,7 @@ Range: dateTime
 
 Subproperty of: date
 
-
-## patron borrower category
+### patron borrower category
 
 URI: https://w3id.org/lto#P3091
 
@@ -2814,8 +2542,7 @@ Domain: Q0018
 
 Range: string
 
-
-## hold fulfillment date
+### hold fulfillment date
 
 URI: https://w3id.org/lto#P3092
 
@@ -2823,8 +2550,7 @@ Definition: The date on which the hold request was fulfilled.
 
 Subproperty of: date
 
-
-## publication year
+### publication year
 
 URI: https://w3id.org/lto#P3093
 
@@ -2834,8 +2560,7 @@ Domain: Instance
 
 Range: string
 
-
-## recall notice
+### recall notice
 
 URI: https://w3id.org/lto#P3094
 
@@ -2845,8 +2570,7 @@ Domain: Q0012
 
 Range: string
 
-
-## loan policy
+### loan policy
 
 URI: https://w3id.org/lto#P3095
 
@@ -2856,28 +2580,23 @@ Domain: Q0004
 
 Range: string
 
-
-## browsingUI
+### browsingUI
 
 URI: https://w3id.org/lto#browsingUI
 
-
-## Competency question
+### Competency question
 
 URI: https://w3id.org/lto#competencyQuestion
 
-
-## descriptionAnnot
+### descriptionAnnot
 
 URI: https://w3id.org/lto#descriptionAnnot
 
-
-## status
+### status
 
 URI: https://w3id.org/mod#status
 
-
-## place of publication
+### place of publication
 
 URI: https://w3id.org/ontobio#placeOfPublication
 
