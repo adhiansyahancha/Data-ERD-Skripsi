@@ -4,6 +4,8 @@ In this paper, we present an automated approach to extract the entity relationsh
 
 It is an iterative approach of Models Extraction from the Requirements (iMER). iMER has multiple iterations where each iteration is to address a sub-problem. In the first iteration, iMER extracts the data entities and attributes. Second iteration is to find the relationships between data entities, while extracting cardinalities is in the third step. 
 
+(Editor's note: There are some mistakes, inconsistencies, and typos here in this document. We preserved these errors verbatim.)
+
 ## Step 3: Analysis of TDs to Extract the ER Model
 
 ### Entities and Attributes Extraction
