@@ -1,6 +1,8 @@
 # Evaluating the Role of Heuristics in LLM-Based Extraction of Entity-Relationship Models
 
-Translating natural language requirements into precise conceptual models is a challenging and very important step in software development. This paper investigates the effectiveness of combining modelling heuristics with large language models for extracting Extended Entity-Relationship (EER) models from text. (Editor's note: EER-specific heuristics has been removed from this document, but it might have missed some.) 
+Translating natural language requirements into precise conceptual models is a challenging and very important step in software development. This paper investigates the effectiveness of combining modelling heuristics with large language models for extracting Extended Entity-Relationship (EER) models from text. 
+
+(Editor's note: EER-specific heuristics has been removed from this document, but it might have missed some.) 
 
 ## Modelling Heuristics
 
