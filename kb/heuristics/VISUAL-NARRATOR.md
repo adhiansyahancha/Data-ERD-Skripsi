@@ -1,6 +1,6 @@
 # Extracting conceptual models from user stories with Visual Narrator
 
-In this paper, we propose an automated approach called Visual Narrator based on natural language processing that extracts conceptual models from user story requirements. We choose this notation because of its popularity among (agile) practitioners and its focus on the essential components of a requirement: Who? What? Why? Coupled with a careful selection and tuning of heuristics, we show how Visual Narrator enables gen- erating conceptual models from user stories with high accuracy.
+In this paper, we propose an automated approach called Visual Narrator based on natural language processing that extracts conceptual models from user story requirements. We choose this notation because of its popularity among (agile) practitioners and its focus on the essential components of a requirement: Who? What? Why? Coupled with a careful selection and tuning of heuristics, we show how Visual Narrator enables generating conceptual models from user stories with high accuracy.
 
 Visual Narrator applies heuristics from the conceptual model field to extract the relevant entities and their relationships. The result is a comprehensive conceptual model of the entire user story collection. A key use case for this output is to check the completeness and consistency of the entities and relationships the user stories talk about. For example, one could identify isolated entities that are not connected to others and viewpoints that have not been fully explored yet such as a role connected to very few entities.
 
@@ -9,7 +9,7 @@ Visual Narrator applies heuristics from the conceptual model field to extract th
 To extract meaningful models from natural language requirements, researchers have been proposing heuristic rules for the identification of entities and relationships whenever the text matches certain patterns of the given language (usually English). The purpose of this section is to select NLP heuristics that can be effectively employed to derive conceptual models from user stories. Our literature study on conceptual model generation identified the 23 heuristics.
 
 | ID  | Rule head (if)                                            | Rule tail (then)                                          |
-| --- | --------------------------------------------------------- | --------------------------------------------------------- |
+| --| --------------------------------------------------------| --------------------------------------------------------|
 | E1  | Noun                                                      | Potential entity                                          |
 | E2  | Common noun                                               | Entity                                                    |
 | E3  | Sentence subject                                          | Entity                                                    |
@@ -34,7 +34,7 @@ To extract meaningful models from natural language requirements, researchers hav
 | CA3 | Part in the form “More than X”                            | X...*                                                     |
 | CA4 | Indicators many, each, all, every, some, any              | ??...*                                                    |
 
-The table presents a simple version of each rule as an implication from a condition (the head) to a consequence (the tail). As an example, the first entity heuristic should be read as E1: ‘‘If a word is a noun, then it is a potential entity’’. The concise format and structure of user stories imply that not all heuristics are equally relevant. For example, user stories are not meant to include information about attributes or cardinality, thereby making those heuristics poorly relevant for our work. Other heuristics are still ignored by or too difficult for state-of-the-art part-of- speech taggers. For example, the mainstream Penn Tree- bank tags do not distinguish between gerunds and present participle. This exclusion process results in 11 heuristics that are particularly relevant for generating conceptual models from user stories. We explain and illustrate those 11 heuristics in the following.
+The table presents a simple version of each rule as an implication from a condition (the head) to a consequence (the tail). As an example, the first entity heuristic should be read as E1: ‘‘If a word is a noun, then it is a potential entity’’. The concise format and structure of user stories imply that not all heuristics are equally relevant. For example, user stories are not meant to include information about attributes or cardinality, thereby making those heuristics poorly relevant for our work. Other heuristics are still ignored by or too difficult for state-of-the-art part-ofspeech taggers. For example, the mainstream Penn Treebank tags do not distinguish between gerunds and present participle. This exclusion process results in 11 heuristics that are particularly relevant for generating conceptual models from user stories. We explain and illustrate those 11 heuristics in the following.
 
 ### Entities and non-hierarchical relationships
 
