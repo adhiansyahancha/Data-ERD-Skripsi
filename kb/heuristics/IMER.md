@@ -1,6 +1,8 @@
 # iMER: Iterative Process of Entity Relationship and Business Proces Models Extraction from the Requirements
 
-iMER is "an iterative approach of Models Extraction from the Requirements (iMER). iMER has multiple iterations where each iteration is to address a sub-problem. In the first iteration, iMER extracts the data entities and attributes. Second iteration is to find the relationships between data entities, while extracting cardinalities is in the third step. Fourth iteration of iMER is to categorize the attributes as input or output of the operations. Business process model is generated in the fifth iteration, containing the external (actors’) and internal (system’s) operations."
+In this paper, we present an automated approach to extract the entity relationship and business process models from requirements, which are possibly in different formats such as general requirements, use case specification and user stories. Our approach is based on the efficient natural language processing techniques.
+
+It is an iterative approach of Models Extraction from the Requirements (iMER). iMER has multiple iterations where each iteration is to address a sub-problem. In the first iteration, iMER extracts the data entities and attributes. Second iteration is to find the relationships between data entities, while extracting cardinalities is in the third step. 
 
 ## Step 3: Analysis of TDs to Extract the ER Model
 
