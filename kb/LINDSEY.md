@@ -180,8 +180,8 @@ entity AATY {
 relationship assigned_to {
 }
 
-AATY -1 assigned_to
-assigned_to -N MEMBER
+AATY -1- assigned_to
+assigned_to -N- MEMBER
 ```
 
 Figure 11 illustrates the identifying relationship between a weak entity and it's identifying owner. The double diamond around the relationship specifies that it is an identifying relationship. The double line connecting the weak entity to the relationship is used to indicate the total participation of the weak entity. This is a condition of the identifying relationship, but not 22 restricted to this relationship type. Any relationship type can be constrained on either side by total participation.
@@ -213,8 +213,8 @@ entity SCRTY_CLEAR <<weak>> {
 relationship has <<identifying>> {
 }
 
-AATY -(0,1) has
-has -1 MEMBER
+AATY -(0,1)- has
+has -1- MEMBER
 ```
 
 ## Topics
