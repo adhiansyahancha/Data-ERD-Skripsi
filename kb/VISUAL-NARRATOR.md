@@ -1,15 +1,19 @@
-# Extracting conceptual models from user stories with Visual Narrator
+# Extracting conceptual models from user stories with Visual Narrator (G. Lucassen, M. Robeer, F. Dalpiaz, J. M. E. M. Van Der Werf, and S. Brinkkemper, Requirements Engineering, 2017)
+
+## Contexts
 
 In this paper, we propose an automated approach called Visual Narrator based on natural language processing that extracts conceptual models from user story requirements. We choose this notation because of its popularity among (agile) practitioners and its focus on the essential components of a requirement: Who? What? Why? Coupled with a careful selection and tuning of heuristics, we show how Visual Narrator enables generating conceptual models from user stories with high accuracy.
 
 Visual Narrator applies heuristics from the conceptual model field to extract the relevant entities and their relationships. The result is a comprehensive conceptual model of the entire user story collection. A key use case for this output is to check the completeness and consistency of the entities and relationships the user stories talk about. For example, one could identify isolated entities that are not connected to others and viewpoints that have not been fully explored yet such as a role connected to very few entities.
 
-## NLP heuristics for user story analysis
+## Concepts
+
+### NLP heuristics for user story analysis
 
 To extract meaningful models from natural language requirements, researchers have been proposing heuristic rules for the identification of entities and relationships whenever the text matches certain patterns of the given language (usually English). The purpose of this section is to select NLP heuristics that can be effectively employed to derive conceptual models from user stories. Our literature study on conceptual model generation identified the 23 heuristics.
 
 | ID  | Rule head (if)                                            | Rule tail (then)                                          |
-| --| --------------------------------------------------------| --------------------------------------------------------|
+| --- | --------------------------------------------------------- | --------------------------------------------------------- |
 | E1  | Noun                                                      | Potential entity                                          |
 | E2  | Common noun                                               | Entity                                                    |
 | E3  | Sentence subject                                          | Entity                                                    |
@@ -20,8 +24,6 @@ To extract meaningful models from natural language requirements, researchers hav
 | R3  | Verb (phrase) linking the subject and an object           | Relationship                                              |
 | R4  | Verb followed by preposition                              | Relationship including preposition                        |
 | R5  | Noun–noun compound                                        | Non-hierarchical relationship between prefix and compound |
-| H1  | Verb “to be”                                              | Subjects are children of parent object                    |
-| H2  | Head of noun–noun compound                                | IS-A relationship between compound and head               |
 | A1  | Adjective                                                 | Attribute of noun phrase main                             |
 | A2  | Adverb modifying a verb                                   | Relationship attribute                                    |
 | A3  | Possessive apostrophe                                     | Entity attribute                                          |
@@ -34,7 +36,7 @@ To extract meaningful models from natural language requirements, researchers hav
 | CA3 | Part in the form “More than X”                            | X...*                                                     |
 | CA4 | Indicators many, each, all, every, some, any              | ??...*                                                    |
 
-The table presents a simple version of each rule as an implication from a condition (the head) to a consequence (the tail). As an example, the first entity heuristic should be read as E1: ‘‘If a word is a noun, then it is a potential entity’’. The concise format and structure of user stories imply that not all heuristics are equally relevant. For example, user stories are not meant to include information about attributes or cardinality, thereby making those heuristics poorly relevant for our work. Other heuristics are still ignored by or too difficult for state-of-the-art part-ofspeech taggers. For example, the mainstream Penn Treebank tags do not distinguish between gerunds and present participle. This exclusion process results in 11 heuristics that are particularly relevant for generating conceptual models from user stories. We explain and illustrate those 11 heuristics in the following.
+The table presents a simple version of each rule as an implication from a condition (the head) to a consequence (the tail). As an example, the first entity heuristic should be read as E1: "If a word is a noun, then it is a potential entity". The concise format and structure of user stories imply that not all heuristics are equally relevant. For example, user stories are not meant to include information about attributes or cardinality, thereby making those heuristics poorly relevant for our work. Other heuristics are still ignored by or too difficult for state-of-the-art part-ofspeech taggers. For example, the mainstream Penn Treebank tags do not distinguish between gerunds and present participle. This exclusion process results in 11 heuristics that are particularly relevant for generating conceptual models from user stories. We explain and illustrate those 11 heuristics in the following.
 
 ### Entities and non-hierarchical relationships
 
@@ -70,14 +72,3 @@ Compound nouns describe an entity that includes multiple words. Most often these
 * R5: In noun–noun compounds, there is a non-hierarchical relationship between the prefix and compound
 
 Example D: The compound noun "event organizer" leads to entity `event_organizer` (E4) and a "has" relationship `has_organizer(event,event_organizer)` (R5).
-
-### Hierarchical relationships 
-The ontology generation domain pays special attention to generalization relationships, often referred to as IS-A relationships. Tenses of the verb to be typically indicate a hierarchical relationship between two entities. The subject of the relationships on the left side of the verb is a specialization of the parent object on the right side of the verb to be: 
-
-* H1: The verb 'to be' indicates a hierarchical relationship: the subject is taken as a specialization of the parent object 
-
-In addition, Vela and Declerck note that the nouns in compounds have a generalization relationship. Compound noun entities are a form of a more abstract entity, e.g., `database_administrator` is a type of `administrator`. This is captured by the following heuristic: 
-
-* H2: If a noun–noun compound exists, the prefix of the compound is the parent of the compound entity 
-
-Example E: Consider the user story As a visitor, I can change my account password. Here, heuristics E4, E5, and H2 apply on noun compound 'account password'. We create compound entity `account_password` (E4), which is a type of password: `IS-A(account_password,password)`. In addition, we create a "has" relationship (R5) `has_password(account,account_password)`.
