@@ -1,20 +1,16 @@
 # iMER: Iterative Process of Entity Relationship and Business Proces Models Extraction from the Requirements
 
-In this paper, we present an automated approach to extract the entity relationship and business process models from requirements, which are possibly in different formats such as general requirements, use case specification and user stories. Our approach is based on the efficient natural language processing techniques.
+## Contexts
 
-It is an iterative approach of Models Extraction from the Requirements (iMER). iMER has multiple iterations where each iteration is to address a sub-problem. In the first iteration, iMER extracts the data entities and attributes. Second iteration is to find the relationships between data entities, while extracting cardinalities is in the third step. 
+In this paper, we present an automated approach to extract the entity relationship and business process models from requirements, which are possibly in different formats such as general requirements, use case specification and user stories. Our approach is based on the efficient natural language processing techniques. It is an iterative approach of Models Extraction from the Requirements (iMER). iMER has multiple iterations where each iteration is to address a sub-problem. In the first iteration, iMER extracts the data entities and attributes. Second iteration is to find the relationships between data entities, while extracting cardinalities is in the third step. 
 
-(Editor's note: There are some mistakes, inconsistencies, and typos here in this document. The editor kept them as it is, but omitted the Appendix.)
+(Editor's note: There might be some mistakes, inconsistencies, and typos here in this document. The editor kept them as it is.)
 
-## Step 3: Analysis of TDs to Extract the ER Model
+## Concepts
 
 ### Entities and Attributes Extraction
 
-In this subsection, we are presenting how iMER extracted the potential entities and attributes by applying the Type Dependency based Rules (TDRs). In these rules, PrevTD represents the Previous TD while nextTD is for next TD with respect to the current TD under consideration. Basic_Attrib represents the basic forms of attributes, e.g., name, number, type, address, level, date, time, etc.
-
-TDRs defined by analyzing the dependencies independently & w.r.t its co-occurrence TDs. To make the rules easy to understand, we presented them in Antecedent-Consequent format. Rules used by iMER to extract the entities and attributes are described in Appendix A.1 (in the algorithmic format).
-
-From the existing work, it is commonly agreed that nouns, especially common nouns and Gerund are the potential entities while attributes appear as noun, adjective, possessive apostrophe or with indicators (e.g., number, name, date etc.). It is worth mentioning here that not all nouns are the candidate for entities or attributes, for example, database, system, company, record, etc.
+In this subsection, we are presenting how iMER extracted the potential entities and attributes by applying the Type Dependency based Rules (TDRs). In these rules, PrevTD represents the Previous TD while nextTD is for next TD with respect to the current TD under consideration. Basic_Attrib represents the basic forms of attributes, e.g., name, number, type, address, level, date, time, etc. From the existing work, it is commonly agreed that nouns, especially common nouns and Gerund are the potential entities while attributes appear as noun, adjective, possessive apostrophe or with indicators (e.g., number, name, date etc.). It is worth mentioning here that not all nouns are the candidate for entities or attributes, for example, database, system, company, record, etc.
 
 TDs are processed to extract the components of artefacts. In here, two-way iterations (forward and backward) are used. The first iteration is to find the entities and attributes by applying the TDRs. Once the entities and attributes are extracted in the forward iteration, iMER traces back to complete the names of artefacts in case of compound phrases.
 
@@ -26,7 +22,7 @@ While processing the sentences of different structures, it is noticed that the s
 
 | Dependency | Explanation |
 |---|---|
-| nsubj(A, B) & nsubjpass(A, B) | If B part of these TDs is not a member of the basic attributes set, then it is a potential entity (TDR1 & TDR2 in Appendix A). |
+| nsubj(A, B) & nsubjpass(A, B) | If B part of these TDs is not a member of the basic attributes set, then it is a potential entity. |
 
 | Example | Logic |
 |---|---|
@@ -40,8 +36,8 @@ Object of the sentence contains entities. Normally it is hinted by the TD dobj(V
 
 | Dependency | Explanation |
 |---|---|
-| dobj (A, B), iobj(A, B) & pobj(A, B) | iMER process objective decencies (dobj: direct object, iobj: indirect object and pobj: object of a preposition) to extract the artefacts. If neither B part contains the basic attributes, nor the operation in A gives the sense of inputting information (e.g., enter, inputted, save, add, has) and nor the previous TD is amod (adjectival modifier), then it is an entity. If compound appears before any of the object TDs, then entity will be extracted by combining the nouns in compound (TDR3 in Appendix A). |
-| | If B part of the object TD contains basic attribute and the previous TD is amod or compound, then the attribute will be extracted by combining the A and B parts of previous TDs (TDR4 & TDR5 in Appendix). |
+| dobj (A, B), iobj(A, B) & pobj(A, B) | iMER process objective decencies (dobj: direct object, iobj: indirect object and pobj: object of a preposition) to extract the artefacts. If neither B part contains the basic attributes, nor the operation in A gives the sense of inputting information (e.g., enter, inputted, save, add, has) and nor the previous TD is amod (adjectival modifier), then it is an entity. If compound appears before any of the object TDs, then entity will be extracted by combining the nouns in compound. |
+| | If B part of the object TD contains basic attribute and the previous TD is amod or compound, then the attribute will be extracted by combining the A and B parts of previous TDs. |
 
 | Example | Logic |
 |---|---|
@@ -56,10 +52,10 @@ Prepositions represent the relationship between the nouns or pronouns and other 
 
 | Dependency | Explanation |
 |---|---|
-| nmod:of(A,B) | In authors considered A as attribute and B an entity for all cases. While we found that any part of nmod:of could either be an entity or attribute, depending on the sentence structure (TDR6 in Appendix A). |
-| nmod:in(A,B) | In this TD, A might be an attribute and B is an entity (TDR7 in Appendix A). In authors presented the same concept. |
-| nmod:to(A,B), nmod:for(A,B), nmod:from(A,B), nmod:as(A,B) | In these TDs, B will be the potential candidate for entity (TDR8 in Appendix A). |
-| nmod:by(A,B), nmod:agent(A,B), nmod:with(A,B) | Agent indicates someone or something that performs an operation on the subject. If B part of TDs belong to the set of the basic attributes, then it will be an attribute, otherwise it might be an entity (TDR9 in Appendix A). |
+| nmod:of(A,B) | In authors considered A as attribute and B an entity for all cases. While we found that any part of nmod:of could either be an entity or attribute, depending on the sentence structure. |
+| nmod:in(A,B) | In this TD, A might be an attribute and B is an entity. In authors presented the same concept. |
+| nmod:to(A,B), nmod:for(A,B), nmod:from(A,B), nmod:as(A,B) | In these TDs, B will be the potential candidate for entity. |
+| nmod:by(A,B), nmod:agent(A,B), nmod:with(A,B) | Agent indicates someone or something that performs an operation on the subject. If B part of TDs belong to the set of the basic attributes, then it will be an attribute, otherwise it might be an entity. |
 
 | Example | Logic |
 |---|---|
@@ -80,7 +76,7 @@ The possessive form is to show relationship between the nouns.
 
 | Dependency | Explanation |
 |---|---|
-| nmod:poss(A,B) | If A is an attribute, then B might be an entity. In authors possessive nouns are considered w.r.t to apostrophe. In our approach, along with the possessive apostrophes, we also processed possessive determiners and possessive (TDR10 in Appendix A). |
+| nmod:poss(A,B) | If A is an attribute, then B might be an entity. In authors possessive nouns are considered w.r.t to apostrophe. In our approach, along with the possessive apostrophes, we also processed possessive determiners and possessive. |
 
 | Example | Logic |
 |---|---|
@@ -93,7 +89,7 @@ An adjectival modifier is to modify the meaning of a noun/noun phrase.
 
 | Dependency | Explanation |
 |---|---|
-| amod(A,B) | If B is adjective and A is not a basic attribute, then A might be an entity or by combining A and B, an attribute could be generated (TDR11 in Appendix A). While in authors considered A as an entity and B as an attribute in all cases. |
+| amod(A,B) | If B is adjective and A is not a basic attribute, then A might be an entity or by combining A and B, an attribute could be generated. While in authors considered A as an entity and B as an attribute in all cases. |
 
 | Example | Logic |
 |---|---|
@@ -104,7 +100,7 @@ An adjectival modifier is to modify the meaning of a noun/noun phrase.
 
 | Dependency | Explanation |
 |---|---|
-| compound(A,B) | If this dependency does not appear before the subject or object TDs, then it is considered independently. If any word of the TD is representing the basic attribute, then the other might be an entity, otherwise entity is extracted by combining both words (TDR12 in Appendix). |
+| compound(A,B) | If this dependency does not appear before the subject or object TDs, then it is considered independently. If any word of the TD is representing the basic attribute, then the other might be an entity, otherwise entity is extracted by combining both words. |
 
 | Example | Logic |
 |---|---|
@@ -117,7 +113,7 @@ A conjunction illustrates the relationship between two elements.
 
 | Dependency | Explanation |
 |---|---|
-| conj:and(A,B) , conj:or(A,B) | A & B might be the potential candidate for attributes (TDR13 in Appendix A). |
+| conj:and(A,B) , conj:or(A,B) | A & B might be the potential candidate for attributes. |
 
 | Example | Logic |
 |---|---|
@@ -142,18 +138,14 @@ A pronoun represents the immediate actor/entity. Therefore, iMER replaces pronou
 
 ### Relationships Extraction
 
-A verb, especially a transitive verb, represents the relationships between the entities. Verbs followed by the prepositions are also indications of relationships.
-
-In this iteration, iMER reuses the TDs to find the relationships. However, we only consider those TDs that have the entities in it, thus make the iMER more efficient. The rules followed by iMER to generate the relationships are listed in the annexure A.2. In these rules, “E” represents the entities extracted in the previous iteration.
-
-TDs having entity in one part and verb in second are considered. If two dependencies of a sentence have a common verb, then the verb is considered as a relationship between the participating entities (TDR14 & TDR15 in Appendix A).
+A verb, especially a transitive verb, represents the relationships between the entities. Verbs followed by the prepositions are also indications of relationships. TDs having entity in one part and verb in second are considered. If two dependencies of a sentence have a common verb, then the verb is considered as a relationship between the participating entities.
 
 | Dependency | Explanation |
 |---|---|
-| TDs having entity in one part and verb in second | If two dependencies of a sentence have a common verb, then the verb is considered as a relationship between the participating entities (TDR14 & TDR15 in Appendix A). |
-| Entities with preposition “of” | Entities with preposition “of” are connected by the relationship “has” (TDR16 & TDR17 in Appendix A). |
-| Prepositions “to”, “in”, “for”, and “from” | iMER attaches the prepositions (“to”, “in”, “for”, and “from”) with the main verb of relationships (TDR18 to TDR22 in Appendix A). |
-| Comparative modifier “as” | However, in case of comparative modifier “as”, only the verb is considered as a relationship (TDR23 in Appendix A). |
+| TDs having entity in one part and verb in second | If two dependencies of a sentence have a common verb, then the verb is considered as a relationship between the participating entities. |
+| Entities with preposition “of” | Entities with preposition “of” are connected by the relationship “has”. |
+| Prepositions “to”, “in”, “for”, and “from” | iMER attaches the prepositions (“to”, “in”, “for”, and “from”) with the main verb of relationships. |
+| Comparative modifier “as” | However, in case of comparative modifier “as”, only the verb is considered as a relationship. |
 
 | Example | Logic |
 |---|---|
@@ -172,11 +164,11 @@ In this example, “Customer” and “Booking” are not in the same sentence, 
 
 ### Cardinalities and Modality Extraction
 
-Cardinality signifies how many instances of one entity can be associated with the instance of other entity. Cardinalities can be extracted by tracking the special indicators e.g., “many”, “more”, “each”, “all”, and “every”, similar approaches used in. This iteration of iMER is to extract the cardinalities of entities. Only those TDs that have the entities are processed and this made the iMER more efficient. Rules related to the cardinality extraction are listed in the annexure A.3.
+Cardinality signifies how many instances of one entity can be associated with the instance of other entity. Cardinalities can be extracted by tracking the special indicators e.g., “many”, “more”, “each”, “all”, and “every”, similar approaches used in. This iteration of iMER is to extract the cardinalities of entities. Only those TDs that have the entities are processed and this made the iMER more efficient.
 
 #### Adjective modifier
 
-Adjective modifier (amod) relation might contain the cardinality. If the adjective part of the dependency contains any of the keyword (many, some, all, more, every, first or last), then the cardinality will be N (TDR24 in Appendix).
+Adjective modifier (amod) relation might contain the cardinality. If the adjective part of the dependency contains any of the keyword (many, some, all, more, every, first or last), then the cardinality will be N.
 
 | Example | Logic |
 |---|---|
@@ -184,7 +176,7 @@ Adjective modifier (amod) relation might contain the cardinality. If the adjecti
 
 #### Number modifier
 
-Number modifier (nummod) dependencies help to find the modality or cardinality. If keywords “at least” or “minimum” are the prefix of a number, then it is the modality. If the number has a prefix “at most”, “limit”, “maximum” or “no more than”, then this number is the cardinality (TDR25 in Appendix).
+Number modifier (nummod) dependencies help to find the modality or cardinality. If keywords “at least” or “minimum” are the prefix of a number, then it is the modality. If the number has a prefix “at most”, “limit”, “maximum” or “no more than”, then this number is the cardinality.
 
 | Example | Logic |
 |---|---|
@@ -192,7 +184,7 @@ Number modifier (nummod) dependencies help to find the modality or cardinality. 
 
 #### Determiner
 
-Determiner (det) represents the cardinality of a subjective entity. If any of the keyword “many”, “some”, “each”, “more”, “all” appear as a determiner of an entity then the cardinality is N. If “a/an” appears in front of an entity, the cardinality is one (TDR26 in Appendix).
+Determiner (det) represents the cardinality of a subjective entity. If any of the keyword “many”, “some”, “each”, “more”, “all” appear as a determiner of an entity then the cardinality is N. If “a/an” appears in front of an entity, the cardinality is one.
 
 | Example | Logic |
 |---|---|
