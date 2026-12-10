@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Library {\n  Name\n  Address {\n    Number\n    Street\n    Zip\n  }\n}\n\nentity Document {\n  Kind\n  Title\n  CatalogNumber <<key>>\n}\n\nentity Copy {\n  Code <<key>>\n}\n\nentity Patron {\n  Name\n  LibraryCardNumber <<key>>\n  Email\n}\n\nrelationship belongs_to {\n}\n\nrelationship reserve {\n  Duration\n}\n\nrelationship borrow {\n  Duration\n}\n\nLibrary -(1,N)- belongs_to\nbelongs_to -(1,1)- Copy\n\nDocument -(1,N)- Copy\n\nPatron -(0,N)- reserve\nreserve -(0,N)- Copy\n\nPatron -(0,1)- borrow\nborrow -(0,1)- Copy\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796913990,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 177,
+        "prompt_tokens": 914,
+        "total_tokens": 1091,
+        "prompt_tokens_details": {
+            "cached_tokens": 909
+        }
+    },
+    "id": "chatcmpl-VZCu5mmho90u50AeEFV23devk5KakmLS",
+    "timings": {
+        "cache_n": 909,
+        "prompt_n": 5,
+        "prompt_ms": 473.97,
+        "prompt_per_token_ms": 94.79400000000001,
+        "prompt_per_second": 10.54919087705973,
+        "predicted_n": 177,
+        "predicted_ms": 7743.797,
+        "predicted_per_token_ms": 43.99884659090909,
+        "predicted_per_second": 22.727868512049067
+    }
+}

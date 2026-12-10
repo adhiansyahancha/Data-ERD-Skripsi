@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Conference {\n}\n\nentity Program {\n  Title\n}\n\nentity Session {\n  Title\n  StartTime\n}\n\nentity Room {\n  Size\n}\n\nentity Speaker {\n}\n\nentity Participant {\n}\n\nentity Sponsor {\n}\n\nrelationship publishes {\n}\n\nrelationship has_session {\n}\n\nrelationship located_in {\n}\n\nrelationship contributes {\n}\n\nrelationship presented_by {\n}\n\nrelationship selects {\n}\n\nrelationship supports {\n}\n\nConference -(1,1)- publishes\npublishes -(5,50)- has_session\n\nhas_session -(1,1)- Session\nSession -(1,1)- located_in\nlocated_in -(0,8)- Room\n\nSpeaker -(0,4)- contributes\ncontributes -(1,3)- Session\n\nParticipant -(0,10)- selects\nselects -(0,200)- Session\n\nSponsor -(0,N)- supports\nsupports -(0,20)- Conference\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796915544,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 220,
+        "prompt_tokens": 875,
+        "total_tokens": 1095,
+        "prompt_tokens_details": {
+            "cached_tokens": 437
+        }
+    },
+    "id": "chatcmpl-CkBBFb6q55z8jPdyLhmWgGKOrqWIXsqV",
+    "timings": {
+        "cache_n": 437,
+        "prompt_n": 438,
+        "prompt_ms": 1027.32,
+        "prompt_per_token_ms": 2.3454794520547946,
+        "prompt_per_second": 426.352061675038,
+        "predicted_n": 220,
+        "predicted_ms": 10476.01,
+        "predicted_per_token_ms": 47.835662100456624,
+        "predicted_per_second": 20.904905589055375
+    }
+}

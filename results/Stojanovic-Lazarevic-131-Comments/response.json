@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity User {\n}\n\nentity Post {\n}\n\nentity Comment {\n  ID <<key>>\n  Content\n  PublicationTime\n}\n\nrelationship publishes {\n}\n\nrelationship writes {\n}\n\nrelationship replies_to {\n}\n\nUser -(1,N)- publishes\npublishes -(0,N)- Post\n\nUser -(1,N)- writes\nwrites -(1,N)- Comment\n\nPost -(0,N)- writes\n\nComment -(0,1)- replies_to\nreplies_to -(0,N)- Comment\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796915751,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 126,
+        "prompt_tokens": 797,
+        "total_tokens": 923,
+        "prompt_tokens_details": {
+            "cached_tokens": 436
+        }
+    },
+    "id": "chatcmpl-Y7qlEMX09jmGbx3HrXNtgXC7QO4wVvuC",
+    "timings": {
+        "cache_n": 436,
+        "prompt_n": 361,
+        "prompt_ms": 890.21,
+        "prompt_per_token_ms": 2.46595567867036,
+        "prompt_per_second": 405.5222924927826,
+        "predicted_n": 126,
+        "predicted_ms": 5798.303,
+        "predicted_per_token_ms": 46.386424,
+        "predicted_per_second": 21.55803172066034
+    }
+}

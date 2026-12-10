@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity SimCard {\n  Format\n  ICCID <<key>>\n  IMSI <<key>>\n}\n\nentity CellularNetwork {\n  ITU_Region\n  FrequencyBand\n}\n\nentity Phone {\n  IMEI {\n    Number1\n    Number2\n  }\n}\n\nentity OperatingSystem {\n  Name\n  Version\n  Licence\n}\n\nentity Contact {\n  Name\n  PhoneNumber\n  Email\n  Picture\n}\n\nentity Application {\n  Name\n  VersionNumber\n  Url\n}\n\nrelationship has_format {\n}\n\nrelationship connects_to {\n}\n\nrelationship holds {\n}\n\nrelationship installed_on {\n}\n\nrelationship stored_in_sim {\n}\n\nrelationship stored_in_phone {\n}\n\nrelationship compatible_with {\n}\n\nSimCard -(1,1)- has_format\nPhone -(1,N)- connects_to\nCellularNetwork -(1,N)- connects_to\nPhone -(0,2)- holds\nSimCard -(0,2)- holds\nPhone -(1,N)- installed_on\nOperatingSystem -(1,N)- installed_on\nContact -(0,1)- stored_in_sim\nSimCard -(0,N)- stored_in_sim\nContact -(0,1)- stored_in_phone\nPhone -(0,N)- stored_in_phone\nApplication -(0,N)- compatible_with\nPhone -(0,N)- compatible_with\nOperatingSystem -(0,N)- compatible_with\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796914105,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 335,
+        "prompt_tokens": 852,
+        "total_tokens": 1187,
+        "prompt_tokens_details": {
+            "cached_tokens": 397
+        }
+    },
+    "id": "chatcmpl-kEN9mDOaTXvJN95N8fjNJpWAHGgN5DGn",
+    "timings": {
+        "cache_n": 397,
+        "prompt_n": 455,
+        "prompt_ms": 1015.361,
+        "prompt_per_token_ms": 2.231562637362637,
+        "prompt_per_second": 448.1164827091054,
+        "predicted_n": 335,
+        "predicted_ms": 14826.924,
+        "predicted_per_token_ms": 44.391988023952095,
+        "predicted_per_second": 22.526587443221533
+    }
+}

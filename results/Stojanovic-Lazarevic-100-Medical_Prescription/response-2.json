@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Patient {\n  Name {\n    First\n    Last\n  }\n  Address\n  DateOfBirth\n}\n\nentity Doctor {\n  Name {\n    First\n    Last\n  }\n  Specialization\n}\n\nentity MedicineDrug {\n  ID <<key>>\n  Name\n  AdverseEffects\n  Description\n}\n\nentity Prescription {\n  Date\n}\n\nrelationship receives {\n}\n\nrelationship issued_by {\n}\n\nrelationship includes {\n  PrescribedDose\n  Frequency\n  Duration\n}\n\nPatient -(1,1)- receives\nreceives -(1,N)- Prescription\n\nPrescription -(1,N)- issued_by\nissued_by -(1,1)- Doctor\n\nPrescription -(1,N)- includes\nincludes -(1,1)- MedicineDrug\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796915495,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 184,
+        "prompt_tokens": 787,
+        "total_tokens": 971,
+        "prompt_tokens_details": {
+            "cached_tokens": 782
+        }
+    },
+    "id": "chatcmpl-3IekEhfuHlzMajXjCwKKgBgeA7R8f4UZ",
+    "timings": {
+        "cache_n": 782,
+        "prompt_n": 5,
+        "prompt_ms": 425.95,
+        "prompt_per_token_ms": 85.19,
+        "prompt_per_second": 11.738466956215518,
+        "predicted_n": 184,
+        "predicted_ms": 8597.492,
+        "predicted_per_token_ms": 46.9808306010929,
+        "predicted_per_second": 21.28527714826603
+    }
+}

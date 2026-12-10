@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity KeyboardModel {\n  ModelName\n  InternalCode\n  ReleaseYear\n  Size {\n    Label\n    KeyCountRange\n    LayoutStyle\n  }\n  CaseMaterial\n  MountingStyle\n  SoundProfile\n}\n\nentity Switch {\n  Name\n  ActuationForce\n  TactileBehavior\n}\n\nrelationship equipped_with {\n}\n\nKeyboardModel -(1,N)- equipped_with\nequipped_with -(1,1)- Switch\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796915335,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 786,
+        "total_tokens": 897,
+        "prompt_tokens_details": {
+            "cached_tokens": 439
+        }
+    },
+    "id": "chatcmpl-yqLWphovFF69RMW3wquhN5B5f3x15tsM",
+    "timings": {
+        "cache_n": 439,
+        "prompt_n": 347,
+        "prompt_ms": 921.153,
+        "prompt_per_token_ms": 2.654619596541787,
+        "prompt_per_second": 376.7018074087584,
+        "predicted_n": 111,
+        "predicted_ms": 5040.156,
+        "predicted_per_token_ms": 45.8196,
+        "predicted_per_second": 21.824721298309022
+    }
+}
