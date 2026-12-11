@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Manufacturer {\n  Name\n  Location\n  History\n}\n\nentity Instrument {\n  SerialNo <<key>>\n  ModelDesignation\n  YearOfProduction\n}\n\nentity Category {\n  Name\n  ShortExplanation\n}\n\nrelationship creates {\n}\n\nrelationship grouped_into {\n}\n\nrelationship undergoes {\n  Date\n  Description\n  Cost\n}\n\nManufacturer -(1,N)- creates\ncreates -(1,N)- Instrument\n\nInstrument -(1,1)- grouped_into\ngrouped_into -(1,N)- Category\n\nInstrument -(1,N)- undergoes\nundergoes -(1,1)- Instrument\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796975240,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 146,
+        "prompt_tokens": 2370,
+        "total_tokens": 2516,
+        "prompt_tokens_details": {
+            "cached_tokens": 1
+        }
+    },
+    "id": "chatcmpl-IP3l8vvOgmDQWUUgKOqACfPsAcQMJTOY",
+    "timings": {
+        "cache_n": 1,
+        "prompt_n": 2369,
+        "prompt_ms": 4178.852,
+        "prompt_per_token_ms": 1.7639729843815954,
+        "prompt_per_second": 566.9021061286688,
+        "predicted_n": 146,
+        "predicted_ms": 8363.797,
+        "predicted_per_token_ms": 57.68135862068966,
+        "predicted_per_second": 17.33662354550212
+    }
+}

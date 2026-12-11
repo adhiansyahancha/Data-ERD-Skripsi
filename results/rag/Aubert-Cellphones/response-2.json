@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity SimCard {\n  Format\n  ICCID <<key>>\n  IMSI <<key>>\n}\n\nentity CellularNetwork {\n  ITU_Region\n  Frequency_Band\n}\n\nentity Phone {\n  IMEI {\n    Number1\n    Number2\n  }\n}\n\nentity Contact {\n  Name\n  Phone_Number\n  Email\n  Picture\n}\n\nentity OperatingSystem {\n  Name\n  Version\n  Licence\n}\n\nentity Application {\n  Name\n  Version_Number\n  URL\n}\n\nrelationship has_format {\n}\n\nrelationship connect_to {\n}\n\nrelationship hold {\n}\n\nrelationship stored_in {\n}\n\nrelationship installed_on {\n}\n\nrelationship compatible_with {\n}\n\nSimCard -(1,1)- has_format\nCellularNetwork -(1,1)- connect_to\nPhone -(1,N)- connect_to\nPhone -(0,2)- hold\nhold -(1,1)- SimCard\n\nContact -(0,1)- stored_in\nstored_in -(1,1)- SimCard\nContact -(0,1)- stored_in\nstored_in -(1,1)- Phone\n\nPhone -(1,N)- installed_on\ninstalled_on -(1,1)- OperatingSystem\n\nApplication -(0,N)- compatible_with\ncompatible_with -(0,1)- Phone\ncompatible_with -(0,1)- OperatingSystem\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796972060,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 319,
+        "prompt_tokens": 2885,
+        "total_tokens": 3204,
+        "prompt_tokens_details": {
+            "cached_tokens": 2884
+        }
+    },
+    "id": "chatcmpl-KIswO2apmBvN2EhvPBgEmYFvZcSH54at",
+    "timings": {
+        "cache_n": 2884,
+        "prompt_n": 1,
+        "prompt_ms": 290.0,
+        "prompt_per_token_ms": 290.0,
+        "prompt_per_second": 3.4482758620689653,
+        "predicted_n": 319,
+        "predicted_ms": 18035.833,
+        "predicted_per_token_ms": 56.716455974842766,
+        "predicted_per_second": 17.63156711419983
+    }
+}

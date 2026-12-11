@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Car {\n  VehicleNumber <<key>>\n  AcquisitionDate\n  AcquisitionPrice\n  Color\n  CarType\n  Range\n}\n\nentity Location {\n  Name\n}\n\nentity Employee {\n  PersonnelNumber <<key>>\n  FirstName\n  LastName\n  DateOfBirth\n  HireDate\n}\n\nentity Customer {\n  CustomerName <<key>>\n  FirstName\n  LastName\n  DateOfBirth\n  DateOfRegistration\n}\n\nrelationship rented_at {\n}\n\nrelationship assigned_to {\n}\n\nrelationship supervises {\n}\n\nrelationship rents {\n}\n\nrelationship rental {\n  Date\n  DueDate\n}\n\nCar -(1,1)- rented_at\nrented_at -(1,N)- Location\n\nEmployee -(1,1)- assigned_to\nassigned_to -(1,N)- Location\n\nEmployee -(0,1)- supervises\nsupervises -(0,N)- Employee\n\nCustomer -(0,N)- rents\nrents -(1,1)- Car\n\nCar -(1,1)- rental\nrental -(1,1)- Customer\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796974982,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 245,
+        "prompt_tokens": 3229,
+        "total_tokens": 3474,
+        "prompt_tokens_details": {
+            "cached_tokens": 3228
+        }
+    },
+    "id": "chatcmpl-ZpNOCjhE85elEmqvBB5Ls2T4kgFOoSGL",
+    "timings": {
+        "cache_n": 3228,
+        "prompt_n": 1,
+        "prompt_ms": 284.981,
+        "prompt_per_token_ms": 284.981,
+        "prompt_per_second": 3.509005863548798,
+        "predicted_n": 245,
+        "predicted_ms": 12576.581,
+        "predicted_per_token_ms": 51.54336475409836,
+        "predicted_per_second": 19.401139308052006
+    }
+}
