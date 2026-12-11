@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Store {\n  Name\n  ID <<key>>\n}\n\nentity Salesperson {\n  Name\n  ID <<key>>\n}\n\nentity Commodity {\n  Name\n  ID <<key>>\n}\n\nentity Region {\n  Name\n  ID <<key>>\n}\n\nrelationship sells {\n  Price\n}\n\nStore -(1,N)- sells\nsells -(1,N)- Salesperson\nsells -(1,N)- Commodity\nsells -(1,1)- Region\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796962420,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 119,
+        "prompt_tokens": 2693,
+        "total_tokens": 2812,
+        "prompt_tokens_details": {
+            "cached_tokens": 2692
+        }
+    },
+    "id": "chatcmpl-FEyZa1aJBcA9PsvM9dJWQeJ41dwfzTmt",
+    "timings": {
+        "cache_n": 2692,
+        "prompt_n": 1,
+        "prompt_ms": 205.498,
+        "prompt_per_token_ms": 205.498,
+        "prompt_per_second": 4.866227408539256,
+        "predicted_n": 119,
+        "predicted_ms": 5961.466,
+        "predicted_per_token_ms": 50.52089830508475,
+        "predicted_per_second": 19.79378897740925
+    }
+}
