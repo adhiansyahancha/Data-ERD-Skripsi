@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Department {\n  Name <<key>>\n  Phone {\n    Number\n  }\n}\n\nentity Employee {\n  SSN <<key>>\n  Name\n  Address {\n    City\n    Street\n    Building\n  }\n  Salary\n  Birthdate\n}\n\nentity Project {\n  Name\n  DueDate\n  Location\n}\n\nentity Supplier {\n  ID <<key>>\n  Name\n  Speciality\n}\n\nentity Part {\n  No <<key>>\n  Name\n}\n\nentity Child <<weak>> {\n  Name\n  Sex\n  Age\n  Relationship\n}\n\nrelationship manages {\n  StartDate\n}\n\nrelationship controls {\n}\n\nrelationship supplies {\n  Price\n}\n\nrelationship works_for {\n}\n\nrelationship works_on {\n  HoursPerWeek\n}\n\nrelationship supervises {\n}\n\nrelationship has_children <<identifying>> {\n}\n\nDepartment -(1,1)- manages\nmanages -(1,1)- Employee\n\nDepartment -(1,N)- controls\ncontrols -(1,N)- Project\n\nProject -(0,N)- supplies\nsupplies -(1,1)- Supplier\nsupplies -(1,1)- Part\n\nEmployee -(1,1)- works_for\nworks_for -(1,1)- Department\n\nEmployee -(0,N)- works_on\nworks_on -(0,N)- Project\n\nEmployee -(0,1)- supervises\nsupervises -(0,N)- Employee\n\nEmployee -(0,N)- has_children\nhas_children -(1,1)- Child\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796917584,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 346,
+        "prompt_tokens": 914,
+        "total_tokens": 1260,
+        "prompt_tokens_details": {
+            "cached_tokens": 909
+        }
+    },
+    "id": "chatcmpl-n5cvlPdQ5MhjSbwW2xXtRg0jvvyhsvgZ",
+    "timings": {
+        "cache_n": 909,
+        "prompt_n": 5,
+        "prompt_ms": 519.461,
+        "prompt_per_token_ms": 103.8922,
+        "prompt_per_second": 9.625361672964862,
+        "predicted_n": 346,
+        "predicted_ms": 16755.559,
+        "predicted_per_token_ms": 48.56683768115942,
+        "predicted_per_second": 20.590181443662964
+    }
+}

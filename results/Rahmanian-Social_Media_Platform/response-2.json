@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity User {\n  id <<key>>\n  Name\n  Age\n  ScreenName\n  FollowersCount\n  FriendsCount\n  StatusesCount\n  Language\n  ProfileImageUrl\n  CreatedAt\n}\n\nentity Tweet {\n  id <<key>>\n  Text\n  CreationDate\n  Language\n  Like\n  LikeCount\n  Retweet\n  RetweetCount\n}\n\nentity Hashtag {\n  Text <<key>>\n}\n\nentity Location {\n  Id <<key>>\n  Latitude\n  Longitude\n  City\n  Country\n}\n\nrelationship follows {\n  Date\n}\n\nrelationship creates {\n}\n\nrelationship likes {\n}\n\nrelationship retweets {\n}\n\nrelationship contains_hashtag {\n}\n\nrelationship mentions {\n}\n\nrelationship located_at {\n}\n\nUser -(0,N)- follows\nfollows -(0,N)- User\n\nUser -(0,N)- creates\ncreates -(1,1)- Tweet\n\nUser -(0,N)- likes\nlikes -(1,1)- Tweet\n\nTweet -(0,N)- retweets\nretweets -(1,1)- Tweet\n\nTweet -(0,N)- contains_hashtag\ncontains_hashtag -(0,N)- Hashtag\n\nTweet -(0,N)- mentions\nmentions -(1,1)- User\n\nTweet -(1,1)- located_at\nlocated_at -(0,N)- Location\n\nUser -(1,1)- located_at\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1796917336,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/gemma-4-12b-it-qat-q4_0.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 317,
+        "prompt_tokens": 1192,
+        "total_tokens": 1509,
+        "prompt_tokens_details": {
+            "cached_tokens": 1191
+        }
+    },
+    "id": "chatcmpl-eLdo4LMHFmu4ReYx58oncQpEPJA42NWW",
+    "timings": {
+        "cache_n": 1191,
+        "prompt_n": 1,
+        "prompt_ms": 289.225,
+        "prompt_per_token_ms": 289.225,
+        "prompt_per_second": 3.4575157749157226,
+        "predicted_n": 317,
+        "predicted_ms": 14630.004,
+        "predicted_per_token_ms": 46.29748101265823,
+        "predicted_per_second": 21.599447272878393
+    }
+}
