@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Salesperson {\n  ID <<key>>\n  Name\n}\nentity Region {\n  ID <<key>>\n  Name\n}\nentity Commodity {\n  ID <<key>>\n  Name\n}\nentity Price {\n  ID <<key>>\n  RegionID <<key>>\n  CommodityID <<key>>\n  PriceValue\n}\n\nrelationship sells {\n}\nrelationship distributes_in {\n}\nrelationship has_price {\n}\n\nSalesperson -(1,N)- distributes_in\ndistributes_in -(1,N)- Region\n\nSalesperson -(1,N)- sells\nsells -(1,N)- Commodity\n\nRegion -(0,1)- has_price\nhas_price -(1,1)- Commodity\nhas_price -(1,N)- Price\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797428072,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 153,
+        "prompt_tokens": 797,
+        "total_tokens": 950,
+        "prompt_tokens_details": {
+            "cached_tokens": 713
+        }
+    },
+    "id": "chatcmpl-bCEdr1TtT6nciPfPilDQwrdKm02OuMcv",
+    "timings": {
+        "cache_n": 713,
+        "prompt_n": 84,
+        "prompt_ms": 152.99,
+        "prompt_per_token_ms": 1.8213095238095238,
+        "prompt_per_second": 549.0554938231256,
+        "predicted_n": 153,
+        "predicted_ms": 4454.765,
+        "predicted_per_token_ms": 29.307664473684213,
+        "predicted_per_second": 34.120767313202826
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Department {\n  DepartmentName <<key>>\n  ManagerSSN <<key>>\n  ManagerName\n  ManagerStartDate\n}\n\nentity Employee {\n  EmployeeSSN <<key>>\n  Name\n  Address {\n    City\n    Street\n    Building\n  }\n  Salary\n  Birthdate\n  DirectSupervisorSSN\n}\n\nentity Project {\n  ProjectName\n  Duedate\n}\n\nentity Supplier {\n  SupplierID <<key>>\n  SupplierName\n  Speciallity\n}\n\nentity Part {\n  PartNo <<key>>\n  PartName\n}\n\nentity DepartmentControlsProject {\n  DepartmentName <<key>>\n  ProjectName <<key>>\n}\n\nentity Supplies {\n  SupplierID <<key>>\n  PartNo <<key>>\n  ProjectName <<key>>\n  Price\n}\n\nentity WorksOn {\n  EmployeeSSN <<key>>\n  ProjectName <<key>>\n  HoursPerWeek\n}\n\nentity Child {\n  EmployeeSSN <<key>>\n  ChildName\n  Sex\n  Age\n  RelationshipToEmployee\n}\n\nrelationship manages {\n}\n\nDepartment -(1,1)- manages\nmanages -(1,N)- Employee\n\nrelationship controls {\n}\n\nDepartment -(1,N)- controls\ncontrols -(0,N)- Project\n\nrelationship supplies {\n}\n\nSupplies -(1,N)- supplies\nsupplies -(1,N)- Project\n\nrelationship works_on {\n}\n\nEmployee -(1,N)- works_on\nworks_on -(1,N)- Project\n\nrelationship has_child {\n}\n\nEmployee -(0,N)- has_child\nhas_child -(1,1)- Child\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797430960,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 318,
+        "prompt_tokens": 946,
+        "total_tokens": 1264,
+        "prompt_tokens_details": {
+            "cached_tokens": 945
+        }
+    },
+    "id": "chatcmpl-vxUHBN41Bl6s565tIzL3NoQGUsh0SpTr",
+    "timings": {
+        "cache_n": 945,
+        "prompt_n": 1,
+        "prompt_ms": 34.876,
+        "prompt_per_token_ms": 34.876,
+        "prompt_per_second": 28.67301296020186,
+        "predicted_n": 318,
+        "predicted_ms": 9796.566,
+        "predicted_per_token_ms": 30.90399369085174,
+        "predicted_per_second": 32.35827738005338
+    }
+}

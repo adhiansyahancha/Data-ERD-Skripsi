@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity User {\n  id <<key>>\n  name\n  age\n  screen_name\n  followers_count\n  friends_count\n  statuses_count\n  language\n  profile_image_url\n  created_at\n}\n\nentity Tweet {\n  id <<key>>\n  text\n  creation_date\n  language\n  like <<derived>>\n  like_count\n  retweet <<derived>>\n  retweet_count\n  parent_tweet_id\n  original_tweet_id\n}\n\nentity Hashtag {\n  text <<key>>\n}\n\nentity Location {\n  id <<key>>\n  latitude\n  longitude\n  city\n  country\n}\n\nentity URL {\n  short_url\n  long_url\n}\n\nentity Mention {\n  user_id <<key>>\n}\n\nrelationship follows {\n  since\n}\n\nUser -(0,N)- follows\nfollows -(0,N)- User\n\nrelationship contains {\n  tweet_id\n  hashtag_id\n}\n\nTweet -(0,N)- contains\nHashtag -(0,N)- contains\n\nrelationship mentions {\n  user_id\n  tweet_id\n}\n\nTweet -(0,N)- mentions\nMention -(0,N)- mentions\n\nrelationship created_in {\n  location_id\n}\n\nUser -(1,1)- created_in\nTweet -(1,1)- created_in\n\nrelationship has_url {\n  tweet_id\n  url_id\n}\n\nTweet -(0,N)- has_url\nURL -(0,N)- has_url\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797459354,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 289,
+        "prompt_tokens": 1219,
+        "total_tokens": 1508,
+        "prompt_tokens_details": {
+            "cached_tokens": 0
+        }
+    },
+    "id": "chatcmpl-hNzSPoWgwZjvkn5ZnNRqfxuUh8Lht1lM",
+    "timings": {
+        "cache_n": 0,
+        "prompt_n": 1219,
+        "prompt_ms": 77778.731,
+        "prompt_per_token_ms": 63.80535767022149,
+        "prompt_per_second": 15.672665063152033,
+        "predicted_n": 289,
+        "predicted_ms": 33456.48,
+        "predicted_per_token_ms": 116.16833333333335,
+        "predicted_per_second": 8.608197873775124
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Conference {\n  ConferenceID <<key>>\n  Title\n  NumberOfSessions (5,50)\n}\n\nentity Session {\n  SessionID <<key>>\n  Title\n  StartTime\n  ProgramPlace\n  Room\n  NumberOfSpeakers (1,3)\n}\n\nentity Room {\n  RoomID <<key>>\n  Size\n}\n\nentity Speaker {\n  SpeakerID <<key>>\n  FirstName\n  LastName\n  Sessions (0,4)\n}\n\nentity Participant {\n  ParticipantID <<key>>\n  Name\n  Sessions (0,10)\n}\n\nentity Sponsor {\n  SponsorID <<key>>\n  Name\n  NumberOfSponsors (0,20)\n}\n\nrelationship assigned_to {\n  RoomID\n  SessionID\n}\n\nrelationship presented_by {\n  SpeakerID\n  SessionID\n}\n\nrelationship registered_for {\n  ParticipantID\n  SessionID\n}\n\nrelationship supported_by {\n  SponsorID\n  ConferenceID\n}\n\nConference -(1,1)- assigned_to\nSession -(1,1)- presented_by\nSession -(1,1)- registered_for\nSession -(1,1)- supported_by\n\nRoom -(0,8)- assigned_to\nSpeaker -(0,4)- presented_by\nParticipant -(0,10)- registered_for\nSponsor -(0,20)- supported_by\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797461397,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 273,
+        "prompt_tokens": 908,
+        "total_tokens": 1181,
+        "prompt_tokens_details": {
+            "cached_tokens": 712
+        }
+    },
+    "id": "chatcmpl-mjeZ0aGssoQmLyNrBYII5OuslMNdbVe7",
+    "timings": {
+        "cache_n": 712,
+        "prompt_n": 196,
+        "prompt_ms": 285.168,
+        "prompt_per_token_ms": 1.4549387755102041,
+        "prompt_per_second": 687.3141446445603,
+        "predicted_n": 273,
+        "predicted_ms": 7858.4,
+        "predicted_per_token_ms": 28.891176470588235,
+        "predicted_per_second": 34.61264379517459
+    }
+}

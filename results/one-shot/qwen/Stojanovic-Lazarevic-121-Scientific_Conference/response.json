@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Conference {\n  Name <<key>>\n  NumberOfSessions (5,50)\n}\n\nentity Session {\n  Title\n  StartTime\n  ProgramPlace <<key>>\n}\n\nentity Room {\n  RoomNumber\n  Capacity\n}\n\nentity Speaker {\n  Name\n  NumberOfSessions (0,4)\n}\n\nentity Panel {\n  Speaker1\n  Speaker2 (optional)\n  Speaker3 (optional)\n}\n\nentity Participant {\n  ID <<key>>\n  SelectedSessions (0,10)\n}\n\nentity Sponsor {\n  Name\n  NumberOfSponsors (0,20)\n}\n\nrelationship program {\n  ProgramPlace\n}\n\nrelationship uses {\n  Room\n}\n\nrelationship presents {\n  Speaker\n}\n\nrelationship organizes {\n  Panel\n}\n\nrelationship registers {\n  Participant\n}\n\nrelationship supports {\n  Sponsor\n}\n\nConference -(1,1)- program\nSession -(1,1)- uses\nSession -(1,1)- presents\nSession -(0,3)- organizes\nParticipant -(0,N)- registers\nConference -(0,20)- supports\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797460907,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 220,
+        "prompt_tokens": 908,
+        "total_tokens": 1128,
+        "prompt_tokens_details": {
+            "cached_tokens": 711
+        }
+    },
+    "id": "chatcmpl-HCEqSKFDEeXPDGCDTDQCqt9wFxV5k4Yd",
+    "timings": {
+        "cache_n": 711,
+        "prompt_n": 197,
+        "prompt_ms": 270.216,
+        "prompt_per_token_ms": 1.3716548223350253,
+        "prompt_per_second": 729.0463925156171,
+        "predicted_n": 220,
+        "predicted_ms": 6237.624,
+        "predicted_per_token_ms": 28.482301369863013,
+        "predicted_per_second": 35.1095224720182
+    }
+}

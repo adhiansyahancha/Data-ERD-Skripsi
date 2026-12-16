@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Manufacturer {\n  Name <<key>>\n  Location\n  History\n}\n\nentity Instrument {\n  SerialNumber <<key>>\n  ModelDesignation\n  YearOfProduction\n  Category <<key>>\n}\n\nentity Category {\n  Name <<key>>\n  Explanation\n}\n\nentity Maintenance {\n  Date\n  Description\n  Cost\n}\n\nrelationship creates {\n}\n\nrelationship belongs_to {\n}\n\nrelationship records {\n}\n\nManufacturer -(0,N)- creates\ncreates -(1,N)- Instrument\n\nInstrument -(1,1)- belongs_to\nbelongs_to -(1,N)- Category\n\nInstrument -(0,N)- records\nrecords -(1,N)- Maintenance\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797459918,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 135,
+        "prompt_tokens": 822,
+        "total_tokens": 957,
+        "prompt_tokens_details": {
+            "cached_tokens": 711
+        }
+    },
+    "id": "chatcmpl-UangkUyRhRJhfm0B1ISduTUQlcCWn2Gx",
+    "timings": {
+        "cache_n": 711,
+        "prompt_n": 111,
+        "prompt_ms": 174.472,
+        "prompt_per_token_ms": 1.5718198198198199,
+        "prompt_per_second": 636.2052363703058,
+        "predicted_n": 135,
+        "predicted_ms": 3812.484,
+        "predicted_per_token_ms": 28.451373134328357,
+        "predicted_per_second": 35.14768848865989
+    }
+}

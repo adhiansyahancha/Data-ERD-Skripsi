@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Driver {\n  DriverLicense <<key>>\n  FirstName\n  LastName\n}\n\nentity Vehicle {\n  LicensePlateNumber <<key>>\n  VIN <<key>>\n  Year\n  Colour\n  Make\n  Model\n}\n\nrelationship operates {\n  DriverLicense\n}\n\nDriver -(1,1)- operates\noperates -(1,1)- Vehicle\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797430392,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 795,
+        "total_tokens": 876,
+        "prompt_tokens_details": {
+            "cached_tokens": 712
+        }
+    },
+    "id": "chatcmpl-iW19zxRfiKXV1K2gBYrBifHuHDB4LKEn",
+    "timings": {
+        "cache_n": 712,
+        "prompt_n": 83,
+        "prompt_ms": 150.132,
+        "prompt_per_token_ms": 1.8088192771084337,
+        "prompt_per_second": 552.8468281245837,
+        "predicted_n": 81,
+        "predicted_ms": 2340.597,
+        "predicted_per_token_ms": 29.257462500000003,
+        "predicted_per_second": 34.17931408098019
+    }
+}
