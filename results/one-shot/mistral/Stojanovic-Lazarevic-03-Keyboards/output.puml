@@ -1,0 +1,30 @@
+@startchen
+
+entity KeyboardModel {
+  ModelName
+  InternalCode <<key>>
+  ReleaseYear
+}
+
+entity SizeDescription {
+  Label
+  KeyCountRange
+  LayoutStyle
+}
+
+entity Switch {
+  Name
+  ActuationForce
+  TactileBehavior
+}
+
+relationship has_size {
+}
+
+relationship uses_switch {
+}
+
+KeyboardModel -(1,1)- has_size
+KeyboardModel -(1,1)- uses_switch
+
+@endchen

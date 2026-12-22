@@ -5,32 +5,32 @@
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": "```uml\n@startchen\n\nentity User {\n  id <<key>>\n  name\n  age\n  screen_name\n  followers_count\n  friends_count\n  statuses_count\n  language\n  profile_image_url\n  created_at\n}\n\nentity Tweet {\n  id <<key>>\n  text\n  creation_date\n  language\n  like <<derived>>\n  like_count\n  retweet <<derived>>\n  retweet_count\n  parent_tweet_id\n  original_tweet_id\n}\n\nentity Hashtag {\n  text <<key>>\n}\n\nentity Location {\n  id <<key>>\n  latitude\n  longitude\n  city\n  country\n}\n\nentity URL {\n  short_url\n  long_url\n}\n\nentity Mention {\n  user_id <<key>>\n}\n\nrelationship follows {\n  since\n}\n\nUser -(0,N)- follows\nfollows -(0,N)- User\n\nrelationship contains {\n  tweet_id\n  hashtag_id\n}\n\nTweet -(0,N)- contains\nHashtag -(0,N)- contains\n\nrelationship mentions {\n  user_id\n  tweet_id\n}\n\nTweet -(0,N)- mentions\nMention -(0,N)- mentions\n\nrelationship created_in {\n  location_id\n}\n\nUser -(1,1)- created_in\nTweet -(1,1)- created_in\n\nrelationship has_url {\n  tweet_id\n  url_id\n}\n\nTweet -(0,N)- has_url\nURL -(0,N)- has_url\n\n@endchen\n```"
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"User, normal\",\n        \"Tweet, normal\",\n        \"Hashtag, normal\",\n        \"Location, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"follows, normal\",\n        \"posts, normal\",\n        \"likes, normal\",\n        \"retweets, normal\",\n        \"contains, normal\",\n        \"mentions, normal\",\n        \"created_in, normal\"\n    ],\n    \"assign\": [\n        \"User, id, key\",\n        \"User, name, normal\",\n        \"User, age, normal\",\n        \"User, screen_name, normal\",\n        \"User, followers_count, normal\",\n        \"User, friends_count, normal\",\n        \"User, statuses_count, normal\",\n        \"User, language, normal\",\n        \"User, profile_image_url, normal\",\n        \"User, created_at, normal\",\n        \"User, follows, (0,N)\",\n        \"User, posts, (0,N)\",\n        \"User, likes, (0,N)\",\n        \"User, retweets, (0,N)\",\n        \"Tweet, id, key\",\n        \"Tweet, text, normal\",\n        \"Tweet, creation_date, normal\",\n        \"Tweet, language, normal\",\n        \"Tweet, likes, (0,1)\",\n        \"Tweet, like_count, normal\",\n        \"Tweet, retweet, (0,1)\",\n        \"Tweet, retweet_count, normal\",\n        \"Tweet, parent_tweet, (0,1)\",\n        \"Tweet, contains, (0,N)\",\n        \"Tweet, mentions, (0,N)\",\n        \"Tweet, created_in, (0,1)\",\n        \"Hashtag, text, key\",\n        \"Location, id, key\",\n        \"Location, latitude, normal\",\n        \"Location, longitude, normal\",\n        \"Location, city, normal\",\n        \"Location, country, normal\",\n        \"User, location, (1,1)\",\n        \"Tweet, location, (0,1)\"\n    ],\n    \"has_attribute\": [\n        \"User, id, key\",\n        \"User, name, normal\",\n        \"User, age, normal\",\n        \"User, screen_name, normal\",\n        \"User, followers_count, normal\",\n        \"User, friends_count, normal\",\n        \"User, statuses_count, normal\",\n        \"User, language, normal\",\n        \"User, profile_image_url, normal\",\n        \"User, created_at, normal\",\n        \"Tweet, id, key\",\n        \"Tweet, text, normal\",\n        \"Tweet, creation_date, normal\",\n        \"Tweet, language, normal\",\n        \"Tweet, likes, (0,1)\",\n        \"Tweet, like_count, normal\",\n        \"Tweet, retweet, (0,1)\",\n        \"Tweet, retweet_count, normal\",\n        \"Tweet, parent_tweet, (0,1)\",\n        \"Tweet, contains, (0,N)\",\n        \"Tweet, mentions, (0,N)\",\n        \"Tweet, created_in, (0,1)\",\n        \"Hashtag, text, key\",\n        \"Location, id, key\",\n        \"Location, latitude, normal\",\n        \"Location, longitude, normal\",\n        \"Location, city, normal\",\n        \"Location, country, normal\"\n    ]\n}\n```"
             }
         }
     ],
-    "created": 1797459354,
+    "created": 1797513659,
     "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
     "system_fingerprint": "b12774-171527522",
     "object": "chat.completion",
     "usage": {
-        "completion_tokens": 289,
-        "prompt_tokens": 1219,
-        "total_tokens": 1508,
+        "completion_tokens": 681,
+        "prompt_tokens": 1344,
+        "total_tokens": 2025,
         "prompt_tokens_details": {
-            "cached_tokens": 0
+            "cached_tokens": 1343
         }
     },
-    "id": "chatcmpl-hNzSPoWgwZjvkn5ZnNRqfxuUh8Lht1lM",
+    "id": "chatcmpl-vbbwkDyVZPSADBTCIt7VUsKsaNUiObC4",
     "timings": {
-        "cache_n": 0,
-        "prompt_n": 1219,
-        "prompt_ms": 77778.731,
-        "prompt_per_token_ms": 63.80535767022149,
-        "prompt_per_second": 15.672665063152033,
-        "predicted_n": 289,
-        "predicted_ms": 33456.48,
-        "predicted_per_token_ms": 116.16833333333335,
-        "predicted_per_second": 8.608197873775124
+        "cache_n": 1343,
+        "prompt_n": 1,
+        "prompt_ms": 35.155,
+        "prompt_per_token_ms": 35.155,
+        "prompt_per_second": 28.445455838429808,
+        "predicted_n": 681,
+        "predicted_ms": 23348.13,
+        "predicted_per_token_ms": 34.335485294117646,
+        "predicted_per_second": 29.124388120162084
     }
 }

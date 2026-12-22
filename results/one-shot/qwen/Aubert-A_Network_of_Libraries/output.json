@@ -1,0 +1,36 @@
+{
+    "EntityTypes": [
+        "Library, normal",
+        "Document, normal",
+        "Copy, normal",
+        "Patron, normal"
+    ],
+    "RelationshipTypes": [
+        "has_document, normal",
+        "has_copy, normal",
+        "belongs_to, normal",
+        "reserves, normal",
+        "borrows, normal"
+    ],
+    "assign": [
+        "Library, has_document, (0,N)",
+        "Document, has_copy, (0,N)",
+        "Copy, belongs_to, (1,1)",
+        "Patron, reserves, (0,N)",
+        "Patron, borrows, (0,N)"
+    ],
+    "has_attribute": [
+        "Library, Name, normal",
+        "Library, Address, normal",
+        "Address, Number, normal",
+        "Address, Street, normal",
+        "Address, Zip, normal",
+        "Document, Kind, normal",
+        "Document, Title, normal",
+        "Document, CatalogNumber, normal",
+        "Copy, CopyCode, normal",
+        "Patron, Name, normal",
+        "Patron, LibraryCardNumber, key",
+        "Patron, Email, normal"
+    ]
+}

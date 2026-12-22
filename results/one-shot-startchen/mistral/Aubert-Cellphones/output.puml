@@ -1,0 +1,79 @@
+@startchen
+
+entity SimCard {
+  Format <<multi>>
+  ICCID <<key>>
+  IMSI <<key>>
+}
+
+entity CellularNetwork {
+  ITURegion
+  FrequencyBand
+}
+
+entity Phone {
+  IMEI {
+    IMEINumber1
+    IMEINumber2
+  }
+  ConnectedNetworks {
+    Network1
+    Network2
+  }
+  SimCards {
+    SimCard1
+    SimCard2
+  }
+}
+
+entity Contact {
+  Name
+  PhoneNumber
+  Email
+  Picture
+}
+
+entity OperatingSystem {
+  Name
+  Version
+  Licence
+}
+
+entity Application {
+  Name
+  VersionNumber
+  Url
+  CompatibleWith {
+    Phone <<identifying>>
+    OperatingSystem <<identifying>>
+  }
+}
+
+relationship stores {
+}
+relationship connected_to {
+}
+relationship holds {
+}
+relationship has {
+}
+relationship installed_on {
+}
+
+Phone -(1,2)- connected_to
+connected_to -(1,N)- CellularNetwork
+
+SimCard -(0,2)- holds
+holds -(0,N)- Contact
+
+Phone -(0,2)- stores
+stores -(0,N)- Contact
+
+Phone -(1,1)- has
+has -(1,N)- OperatingSystem
+
+Application -(0,N)- compatible_with
+compatible_with -(1,N)- Phone
+compatible_with -(1,N)- OperatingSystem
+
+@endchen

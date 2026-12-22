@@ -1,0 +1,118 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Conference {\n  Name <<key>>\n  NumberOfSessions (5,50)\n}\n\nentity Session {\n  Title\n  StartTime\n  ProgramPlace <<key>>\n}\n\nentity Room {\n  RoomNumber\n  Capacity\n}\n\nentity Speaker {\n  Name\n  NumberOfSessions (0,4)\n}\n\nentity Panel {\n  Speaker1\n  Speaker2 (optional)\n  Speaker3 (optional)\n}\n\nentity Participant {\n  ID <<key>>\n  SelectedSessions (0,10)\n}\n\nentity Sponsor {\n  Name\n  NumberOfConferences (0,20)\n}\n\nrelationship program {\n  ProgramPlace\n}\n\nrelationship uses {\n  Room\n}\n\nrelationship presents {\n  Speaker\n}\n\nrelationship organizes {\n  Panel\n}\n\nrelationship registers {\n  Participant\n}\n\nrelationship supports {\n  Sponsor\n}\n\nConference -(1,1)- program\nSession -(1,1)- uses\nSession -(1,1)- presents\nSession -(0,3)- organizes\nParticipant -(0,N)- registers\nConference -(0,20)- supports\n\nConference -(1,N)- program\nSession -(1,N)- program\nRoom -(1,N)- uses\nSpeaker -(1,N)- presents\nPanel -(1,N)- organizes\nParticipant -(1,N)- registers\nSponsor -(1,N)- supports\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797553041,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 908,
+        "total_tokens": 1179,
+        "prompt_tokens_details": {
+            "cached_tokens": 907
+        }
+    },
+    "id": "chatcmpl-61omJVIfsoD9DwOY1GdxOSfdDuDRIafK",
+    "timings": {
+        "cache_n": 907,
+        "prompt_n": 1,
+        "prompt_ms": 34.482,
+        "prompt_per_token_ms": 34.482,
+        "prompt_per_second": 29.00063801403631,
+        "predicted_n": 271,
+        "predicted_ms": 8208.354,
+        "predicted_per_token_ms": 30.40131111111111,
+        "predicted_per_second": 32.89331819753388
+    }
+}
+
+```uml
+@startchen
+
+entity Conference {
+  Name <<key>>
+  NumberOfSessions (5,50)
+}
+
+entity Session {
+  Title
+  StartTime
+  ProgramPlace <<key>>
+}
+
+entity Room {
+  RoomNumber
+  Capacity
+}
+
+entity Speaker {
+  Name
+  NumberOfSessions (0,4)
+}
+
+entity Panel {
+  Speaker1
+  Speaker2 (optional)
+  Speaker3 (optional)
+}
+
+entity Participant {
+  ID <<key>>
+  SelectedSessions (0,10)
+}
+
+entity Sponsor {
+  Name
+  NumberOfConferences (0,20)
+}
+
+relationship program {
+  ProgramPlace
+}
+
+relationship uses {
+  Room
+}
+
+relationship presents {
+  Speaker
+}
+
+relationship organizes {
+  Panel
+}
+
+relationship registers {
+  Participant
+}
+
+relationship supports {
+  Sponsor
+}
+
+Conference -(1,1)- program
+Session -(1,1)- uses
+Session -(1,1)- presents
+Session -(0,3)- organizes
+Participant -(0,N)- registers
+Conference -(0,20)- supports
+
+Conference -(1,N)- program
+Session -(1,N)- program
+Room -(1,N)- uses
+Speaker -(1,N)- presents
+Panel -(1,N)- organizes
+Participant -(1,N)- registers
+Sponsor -(1,N)- supports
+
+@endchen
+```

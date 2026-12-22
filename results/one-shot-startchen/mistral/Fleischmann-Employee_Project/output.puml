@@ -1,0 +1,23 @@
+@startchen
+
+entity Employee {
+  ID <<key>>
+  Name
+}
+
+entity Project {
+  ID <<key>>
+  Name
+  Start
+  End
+  Budget
+}
+
+relationship leads {
+}
+
+' look-here
+Employee -(1,1)- leads
+leads -(0,N)- Project
+
+@endchen

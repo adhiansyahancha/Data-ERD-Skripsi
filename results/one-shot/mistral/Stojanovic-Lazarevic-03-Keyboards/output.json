@@ -1,0 +1,26 @@
+{
+    "EntityTypes": [
+        "KeyboardModel, normal",
+        "SizeDescription, normal",
+        "Switch, normal"
+    ],
+    "RelationshipTypes": [
+        "has_size, normal",
+        "uses_switch, normal"
+    ],
+    "assign": [
+        "KeyboardModel, has_size, (1,1)",
+        "KeyboardModel, uses_switch, (1,1)"
+    ],
+    "has_attribute": [
+        "KeyboardModel, ModelName, normal",
+        "KeyboardModel, InternalCode, key",
+        "KeyboardModel, ReleaseYear, normal",
+        "SizeDescription, Label, normal",
+        "SizeDescription, KeyCountRange, normal",
+        "SizeDescription, LayoutStyle, normal",
+        "Switch, Name, normal",
+        "Switch, ActuationForce, normal",
+        "Switch, TactileBehavior, normal"
+    ]
+}

@@ -1,0 +1,82 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"User, normal\",\n        \"Post, normal\",\n        \"Comment, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"writes, normal\",\n        \"replies_to, normal\"\n    ],\n    \"assign\": [\n        \"User, writes, (0,N)\",\n        \"Post, writes, (0,N)\",\n        \"Comment, writes, (0,N)\",\n        \"Comment, replies_to, (0,1)\"\n    ],\n    \"has_attribute\": [\n        \"User, UserID, key\",\n        \"User, Username, normal\",\n        \"Post, PostID, key\",\n        \"Post, Title, normal\",\n        \"Comment, CommentID, key\",\n        \"Comment, Content, normal\",\n        \"Comment, PublicationTime, normal\"\n    ]\n}\n```\n\nExplanation:\n- **Entities**: `User`, `Post`, and `Comment`.\n- **Attributes**:\n  - `User` has `UserID` (key) and `Username`.\n  - `Post` has `PostID` (key) and `Title`.\n  - `Comment` has `CommentID` (key), `Content`, and `PublicationTime`.\n- **Relationships**:\n  - `writes` relationship between `User` and `Comment` (a user can write zero or more comments).\n  - `writes` relationship between `Post` and `Comment` (a post can have zero or more comments).\n  - `writes` relationship between `Comment` and `Post` (a comment can be posted directly under a post, which means it can be written without a parent comment).\n  - `replies_to` relationship between `Comment` and `Comment` (a comment can reply to at most one parent comment, and a comment can have zero or more replies).\n- **Cardinalities**:\n  - `User` can write zero or more comments: `(0,N)`.\n  - `Post` can have zero or more comments: `(0,N)`.\n  - `Comment` can be posted directly under a post: `(0,N)`.\n  - A comment can reply to at most one parent comment: `(0,1)`."
+            }
+        }
+    ],
+    "created": 1797514514,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 453,
+        "prompt_tokens": 954,
+        "total_tokens": 1407,
+        "prompt_tokens_details": {
+            "cached_tokens": 953
+        }
+    },
+    "id": "chatcmpl-jlVc1ePbpYZ78Jgo59GYmbFRmm3XofQH",
+    "timings": {
+        "cache_n": 953,
+        "prompt_n": 1,
+        "prompt_ms": 34.473,
+        "prompt_per_token_ms": 34.473,
+        "prompt_per_second": 29.00820932323848,
+        "predicted_n": 453,
+        "predicted_ms": 15568.929,
+        "predicted_per_token_ms": 34.44453318584071,
+        "predicted_per_second": 29.032183267069943
+    }
+}
+
+```json
+{
+    "EntityTypes": [
+        "User, normal",
+        "Post, normal",
+        "Comment, normal"
+    ],
+    "RelationshipTypes": [
+        "writes, normal",
+        "replies_to, normal"
+    ],
+    "assign": [
+        "User, writes, (0,N)",
+        "Post, writes, (0,N)",
+        "Comment, writes, (0,N)",
+        "Comment, replies_to, (0,1)"
+    ],
+    "has_attribute": [
+        "User, UserID, key",
+        "User, Username, normal",
+        "Post, PostID, key",
+        "Post, Title, normal",
+        "Comment, CommentID, key",
+        "Comment, Content, normal",
+        "Comment, PublicationTime, normal"
+    ]
+}
+```
+
+Explanation:
+- **Entities**: `User`, `Post`, and `Comment`.
+- **Attributes**:
+  - `User` has `UserID` (key) and `Username`.
+  - `Post` has `PostID` (key) and `Title`.
+  - `Comment` has `CommentID` (key), `Content`, and `PublicationTime`.
+- **Relationships**:
+  - `writes` relationship between `User` and `Comment` (a user can write zero or more comments).
+  - `writes` relationship between `Post` and `Comment` (a post can have zero or more comments).
+  - `writes` relationship between `Comment` and `Post` (a comment can be posted directly under a post, which means it can be written without a parent comment).
+  - `replies_to` relationship between `Comment` and `Comment` (a comment can reply to at most one parent comment, and a comment can have zero or more replies).
+- **Cardinalities**:
+  - `User` can write zero or more comments: `(0,N)`.
+  - `Post` can have zero or more comments: `(0,N)`.
+  - `Comment` can be posted directly under a post: `(0,N)`.
+  - A comment can reply to at most one parent comment: `(0,1)`.

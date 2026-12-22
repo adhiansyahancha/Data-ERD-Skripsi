@@ -1,0 +1,82 @@
+@startchen
+
+entity Session {
+  Title
+  ScheduledStartTime
+  ProgramPosition <<key>>
+}
+
+entity Conference {
+  Name <<key>>
+}
+
+entity Room {
+  Size
+}
+
+entity Venue {
+  VenueName <<key>>
+}
+
+entity Speaker {
+  ID <<key>>
+}
+
+entity Panel {
+  Speaker1
+  Speaker2
+  Speaker3 <<multi>>
+}
+
+entity SingleSpeaker {
+  Speaker
+}
+
+entity SessionSpeaker {
+  Session
+  SpeakerType <<identifying>> {
+    SingleSpeaker
+    Panel
+  }
+}
+
+entity Participant {
+  ID <<key>>
+}
+
+entity Registration {
+  Session
+  Participant
+}
+
+entity Sponsor {
+  ID <<key>>
+}
+
+entity Sponsorship {
+  Sponsor
+  Conference
+}
+
+relationship organized_by {
+}
+
+Conference -(1)- organized_by
+organized_by -(1)- Conference
+
+Session -(1,N)- has_room
+has_room -(1)- Room
+
+Session -(1,N)- has_speaker
+has_speaker -(0,4)- SessionSpeaker
+
+SessionSpeaker -(1)- SessionType
+SessionType -(1,1)- Session
+
+Registration -(0,10)- has_registration
+has_registration -(0,200)- Participant
+
+Sponsor -(0,20)- supports
+supports -(1)- Sponsorship
+
+@endchen

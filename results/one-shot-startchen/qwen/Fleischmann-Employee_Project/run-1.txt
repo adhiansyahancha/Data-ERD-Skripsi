@@ -1,0 +1,60 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Employee {\n  ID <<key>>\n  Name\n}\n\nentity Project {\n  ProjectName\n  StartDate\n  EndDate\n  Budget\n}\n\nrelationship leads {\n}\n\nEmployee -(0,N)- leads\nleads -(1,1)- Project\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797552139,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 756,
+        "total_tokens": 818,
+        "prompt_tokens_details": {
+            "cached_tokens": 755
+        }
+    },
+    "id": "chatcmpl-1E7QEWPVBLvOD7FsmJdmgb3HvwlRsFam",
+    "timings": {
+        "cache_n": 755,
+        "prompt_n": 1,
+        "prompt_ms": 35.426,
+        "prompt_per_token_ms": 35.426,
+        "prompt_per_second": 28.22785524755829,
+        "predicted_n": 62,
+        "predicted_ms": 1790.456,
+        "predicted_per_token_ms": 29.35173770491803,
+        "predicted_per_second": 34.06953312452247
+    }
+}
+
+```uml
+@startchen
+
+entity Employee {
+  ID <<key>>
+  Name
+}
+
+entity Project {
+  ProjectName
+  StartDate
+  EndDate
+  Budget
+}
+
+relationship leads {
+}
+
+Employee -(0,N)- leads
+leads -(1,1)- Project
+
+@endchen
+```

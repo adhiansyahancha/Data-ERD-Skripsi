@@ -1,0 +1,91 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Car {\n  VehicleNumber <<key>>\n  AcquisitionDate\n  AcquisitionPrice\n  Color\n  CarType\n  Range\n}\n\nentity RentalLocation {\n  Name <<key>>\n}\n\nentity Employee {\n  PersonnelNumber <<key>>\n  FirstName\n  LastName\n  DateOfBirth\n  HireDate\n  Supervisor <<weak>>\n}\n\nrelationship assigned_to {\n  EmployeeNumber\n  Supervises\n}\n\nentity Customer {\n  FirstName\n  LastName\n  DateOfBirth\n  RegistrationDate\n  CustomerName <<key>>\n}\n\nrelationship rents {\n  RentalDate\n  DueDate\n}\n\nCar -(0,N)- assigned_to\nassigned_to -(1,N)- RentalLocation\n\nEmployee -(1,N)- assigned_to\nassigned_to -(1,N)- RentalLocation\n\nCustomer -(0,N)- rents\nrents -(1,N)- Car\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797552716,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 177,
+        "prompt_tokens": 985,
+        "total_tokens": 1162,
+        "prompt_tokens_details": {
+            "cached_tokens": 984
+        }
+    },
+    "id": "chatcmpl-qrE4zfZe0Md3KNfiksdJvO26sl5Q2AAQ",
+    "timings": {
+        "cache_n": 984,
+        "prompt_n": 1,
+        "prompt_ms": 35.513,
+        "prompt_per_token_ms": 35.513,
+        "prompt_per_second": 28.158702446991246,
+        "predicted_n": 177,
+        "predicted_ms": 5357.204,
+        "predicted_per_token_ms": 30.438659090909088,
+        "predicted_per_second": 32.852958371568455
+    }
+}
+
+```uml
+@startchen
+
+entity Car {
+  VehicleNumber <<key>>
+  AcquisitionDate
+  AcquisitionPrice
+  Color
+  CarType
+  Range
+}
+
+entity RentalLocation {
+  Name <<key>>
+}
+
+entity Employee {
+  PersonnelNumber <<key>>
+  FirstName
+  LastName
+  DateOfBirth
+  HireDate
+  Supervisor <<weak>>
+}
+
+relationship assigned_to {
+  EmployeeNumber
+  Supervises
+}
+
+entity Customer {
+  FirstName
+  LastName
+  DateOfBirth
+  RegistrationDate
+  CustomerName <<key>>
+}
+
+relationship rents {
+  RentalDate
+  DueDate
+}
+
+Car -(0,N)- assigned_to
+assigned_to -(1,N)- RentalLocation
+
+Employee -(1,N)- assigned_to
+assigned_to -(1,N)- RentalLocation
+
+Customer -(0,N)- rents
+rents -(1,N)- Car
+
+@endchen
+```

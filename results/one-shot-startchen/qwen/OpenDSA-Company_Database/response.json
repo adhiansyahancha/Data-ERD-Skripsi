@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Department {\n  DepartmentName <<key>>\n  ManagerSSN <<key>>\n  ManagerName\n  ManagerStartDate\n}\n\nentity Employee {\n  SSN <<key>>\n  Name\n  Address {\n    City\n    Street\n    Building\n  }\n  Salary\n  Birthdate\n}\n\nentity Project {\n  ProjectName\n  Duedate\n}\n\nentity Supplier {\n  SupplierID <<key>>\n  SupplierName\n  Speciallity\n}\n\nentity Part {\n  PartNo <<key>>\n  PartName\n}\n\nentity DepartmentControlsProject {\n  DepartmentName <<key>>\n  ProjectName\n}\n\nentity Supplies {\n  SupplierID <<key>>\n  PartNo <<key>>\n  ProjectName\n  Price\n}\n\nentity WorksOn {\n  EmployeeSSN <<key>>\n  ProjectName\n  HoursPerWeek\n}\n\nentity Supervises {\n  EmployeeSSN <<key>>\n  SupervisorSSN <<key>>\n}\n\nentity Child {\n  EmployeeSSN <<key>>\n  ChildName\n  Sex\n  Age\n  RelationshipToEmployee\n}\n\nrelationship manages {\n}\n\nDepartment -(1,1)- manages\nmanages -(1,1)- Employee\n\nrelationship controls {\n}\n\nDepartment -(1,N)- controls\ncontrols -(0,N)- Project\n\nrelationship supplies {\n}\n\nSupplies -(1,N)- supplies\nsupplies -(1,N)- Project\n\nrelationship works_on {\n}\n\nEmployee -(1,N)- works_on\nworks_on -(0,N)- Project\n\nrelationship supervises {\n}\n\nSupervises -(1,1)- supervises\nsupervises -(1,1)- Employee\n\nrelationship has {\n}\n\nEmployee -(0,N)- has\nhas -(1,N)- Child\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797552390,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 346,
+        "prompt_tokens": 945,
+        "total_tokens": 1291,
+        "prompt_tokens_details": {
+            "cached_tokens": 944
+        }
+    },
+    "id": "chatcmpl-mdpeQ0tcjD3loAI2O9NrVdHV5MGY3Oom",
+    "timings": {
+        "cache_n": 944,
+        "prompt_n": 1,
+        "prompt_ms": 34.204,
+        "prompt_per_token_ms": 34.204,
+        "prompt_per_second": 29.2363466261256,
+        "predicted_n": 346,
+        "predicted_ms": 10419.496,
+        "predicted_per_token_ms": 30.20143768115942,
+        "predicted_per_second": 33.11100652085284
+    }
+}

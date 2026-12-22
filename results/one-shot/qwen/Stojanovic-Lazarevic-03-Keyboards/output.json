@@ -1,0 +1,34 @@
+{
+    "EntityTypes": [
+        "KeyboardModel, normal",
+        "SizeDescription, normal",
+        "Switch, normal",
+        "AdditionalCharacteristics, normal"
+    ],
+    "RelationshipTypes": [
+        "described_by, normal",
+        "equipped_with, normal",
+        "described_by, normal",
+        "documented, normal"
+    ],
+    "assign": [
+        "KeyboardModel, described_by, (1,1)",
+        "KeyboardModel, equipped_with, (1,1)",
+        "Switch, described_by, (1,1)",
+        "KeyboardModel, documented, (0,N)"
+    ],
+    "has_attribute": [
+        "KeyboardModel, ModelName, normal",
+        "KeyboardModel, InternalCode, normal",
+        "KeyboardModel, ReleaseYear, normal",
+        "SizeDescription, Label, normal",
+        "SizeDescription, KeyCountRange, normal",
+        "SizeDescription, LayoutStyle, normal",
+        "Switch, Name, normal",
+        "Switch, ActuationForce, normal",
+        "Switch, TactileBehavior, normal",
+        "AdditionalCharacteristics, CaseMaterial, normal",
+        "AdditionalCharacteristics, MountingStyle, normal",
+        "AdditionalCharacteristics, SoundProfile, normal"
+    ]
+}

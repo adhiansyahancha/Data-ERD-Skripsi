@@ -1,0 +1,29 @@
+{
+    "EntityTypes": [
+        "Store, normal",
+        "Salesperson, normal",
+        "Commodity, normal",
+        "Region, normal"
+    ],
+    "RelationshipTypes": [
+        "sells_exclusively, identifying",
+        "distributes_to, normal"
+    ],
+    "assign": [
+        "Store, sells_exclusively, (0,1)",
+        "Salesperson, sells_exclusively, (1,1)",
+        "Salesperson, distributes_to, (0,N)",
+        "Commodity, distributes_to, (0,N)"
+    ],
+    "has_attribute": [
+        "Store, StoreID, key",
+        "Store, StoreName, normal",
+        "Salesperson, SalespersonID, key",
+        "Salesperson, SalespersonName, normal",
+        "Commodity, CommodityID, key",
+        "Commodity, CommodityName, normal",
+        "Region, RegionID, key",
+        "Region, RegionName, normal",
+        "Commodity, Price_Region, derived"
+    ]
+}

@@ -1,0 +1,49 @@
+{
+    "EntityTypes": [
+        "Patient, normal",
+        "Doctor, normal",
+        "MedicineDrug, normal",
+        "Prescription, normal"
+    ],
+    "RelationshipTypes": [
+        "receives, identifying",
+        "includes, identifying"
+    ],
+    "assign": [
+        "Patient, has_attribute, (1,1), FirstName",
+        "Patient, has_attribute, (1,1), LastName",
+        "Patient, has_attribute, (1,1), Address",
+        "Patient, has_attribute, (1,1), DateOfBirth",
+        "Doctor, has_attribute, (1,1), FirstName",
+        "Doctor, has_attribute, (1,1), LastName",
+        "Doctor, has_attribute, (1,1), Specialization",
+        "MedicineDrug, has_attribute, (1,1), ID",
+        "MedicineDrug, has_attribute, (1,1), Name",
+        "MedicineDrug, has_attribute, (1,1), AdverseEffects",
+        "MedicineDrug, has_attribute, (1,1), Description",
+        "Prescription, has_attribute, (1,1), Date",
+        "Patient, receives, (1,N)",
+        "Prescription, includes, (0,N)",
+        "MedicineDrug, includes, (1,N)",
+        "Prescription, includes, (1,N), PrescribedDose",
+        "Prescription, includes, (1,N), PrescribedFrequency",
+        "Prescription, includes, (1,N), PrescribedDuration"
+    ],
+    "has_attribute": [
+        "Patient, FirstName, normal",
+        "Patient, LastName, normal",
+        "Patient, Address, normal",
+        "Patient, DateOfBirth, normal",
+        "Doctor, FirstName, normal",
+        "Doctor, LastName, normal",
+        "Doctor, Specialization, normal",
+        "MedicineDrug, ID, key",
+        "MedicineDrug, Name, normal",
+        "MedicineDrug, AdverseEffects, normal",
+        "MedicineDrug, Description, normal",
+        "Prescription, Date, normal",
+        "Prescription, PrescribedDose, normal",
+        "Prescription, PrescribedFrequency, normal",
+        "Prescription, PrescribedDuration, normal"
+    ]
+}

@@ -1,0 +1,32 @@
+@startchen
+
+entity Hotel {
+  Name <<key>>
+}
+entity Room {
+  RoomNumber
+}
+entity Guest {
+  ID <<key>>
+}
+
+relationship is_part_of {
+}
+relationship stays_in {
+}
+relationship books {
+}
+
+Hotel -(1,N)- is_part_of
+is_part_of -(1,N)- Room
+
+Room -(1,N)- is_part_of
+is_part_of -(0,1)- Hotel
+
+Guest -(0,N)- stays_in
+stays_in -(0,N)- Hotel
+
+Room -(0,N)- books
+books -(0,N)- Guest
+
+@endchen

@@ -1,0 +1,86 @@
+@startchen
+
+entity Car {
+  VehicleNumber <<key>>
+  AcquisitionDate <<key>>
+  AcquisitionPrice
+  Color
+  CarType
+  Range
+}
+
+entity Location {
+  Name <<key>>
+}
+
+entity Employee {
+  PersonnelNumber <<key>>
+  FirstName
+  LastName
+  DateOfBirth
+  HireDate
+}
+
+entity Customer {
+  FirstName
+  LastName
+  DateOfBirth
+  RegistrationDate
+  CustomerName <<key>>
+}
+
+relationship has_vehicle_number {
+}
+
+relationship acquired_on {
+}
+
+relationship acquisition_price {
+}
+
+relationship color {
+}
+
+relationship car_type {
+}
+
+relationship range {
+}
+
+relationship rented_at {
+}
+
+relationship works_at {
+}
+
+relationship supervises {
+}
+
+relationship registered_as {
+}
+
+relationship rents {
+}
+
+relationship rented_from {
+}
+
+relationship rented_to {
+}
+
+Car -(1,1)- has_vehicle_number
+Car -(1,1)- acquired_on
+Car -(1,1)- acquisition_price
+Car -(1,1)- color
+Car -(1,1)- car_type
+Car -(1,1)- range
+Car -(1,1)- rented_at
+Location -(1,1)- rented_at
+Employee -(1,1)- works_at
+Employee -(1,0)- supervises
+Customer -(1,1)- registered_as
+Car -(0,N)- rents
+Car -(1,1)- rented_from
+Car -(1,1)- rented_to
+
+@endchen

@@ -1,0 +1,20 @@
+@startchen
+
+entity Employee {
+  Name
+}
+
+entity Project {
+  Name
+  Start
+  End
+  Budget
+}
+
+relationship leads <<identifying>> {
+}
+
+Employee -(0,N)- leads
+Project -(1,1)- leads
+
+@endchen

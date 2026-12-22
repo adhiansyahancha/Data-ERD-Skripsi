@@ -5,32 +5,32 @@
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": " Here is the ER diagram for the Twitter-like system in plain-text syntax:\n\n```uml\n@startchen\n\nentity User {\n  ID <<key>>\n  Name\n  Age\n  ScreenName\n  FollowersCount\n  FriendsCount\n  StatusesCount\n  Language\n  ProfileImageUrl\n  CreatedAt\n}\n\nentity Tweet {\n  ID <<key>>\n  Text\n  CreationDate\n  Language\n  Like\n  LikeCount\n  Retweet\n  RetweetCount\n  ParentTweetID\n}\n\nentity Hashtag {\n  ID <<key>>\n  Text\n}\n\nentity Mention {\n  UserID\n  TweetID\n}\n\nentity Url {\n  ShortUrl\n  LongUrl\n}\n\nentity Location {\n  ID <<key>>\n  Latitude\n  Longitude\n  City\n  Country\n}\n\nrelationship follows {\n  FollowedAt\n}\n\nrelationship contains_hashtag {\n}\n\nrelationship contains_mention {\n}\n\nrelationship contains_url {\n}\n\nrelationship located_in {\n}\n\nrelationship retweets {\n}\n\nUser -(0,N)- follows\nfollows -(0,N)- User\n\nUser -(0,N)- contains_mention\ncontains_mention -(0,N)- Tweet\n\nTweet -(0,N)- contains_hashtag\ncontains_hashtag -(0,N)- Hashtag\n\nTweet -(0,N)- contains_url\ncontains_url -(0,N)- Url\n\nTweet -(0,1)- located_in\nlocated_in -(0,N)- Location\n\nTweet -(0,1)- retweets\nretweets -(0,1)- Tweet\n\n@endchen\n```\n\nThis ER diagram represents the entities, attributes, relationships, and cardinalities required for the Twitter-like system as described."
+                "content": " Here is the JSON-syntax ER diagram for the Twitter-like system:\n\n```json\n{\n    \"EntityTypes\": [\n        \"User, normal\",\n        \"Tweet, normal\",\n        \"Hashtag, normal\",\n        \"Mention, normal\",\n        \"URL, normal\",\n        \"Location, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"follows, normal\",\n        \"likes, normal\",\n        \"retweets, normal\"\n    ],\n    \"assign\": [\n        \"User, follows, (0,N)\",\n        \"User, followed_by, (0,N)\",\n        \"Tweet, likes, (0,N)\",\n        \"Tweet, retweets, (0,N)\",\n        \"Tweet, retweeted_by, (0,N)\",\n        \"Tweet, has_hashtag, (0,N)\",\n        \"Tweet, mentioned_by, (0,N)\",\n        \"Tweet, contains_url, (0,N)\",\n        \"Tweet, created_in, (1,1)\",\n        \"Hashtag, used_in, (0,N)\",\n        \"Mention, mentioned_in, (0,N)\",\n        \"URL, short_form_of, (1,1)\",\n        \"URL, long_form_of, (1,1)\",\n        \"Location, is_location_of, (1,1)\"\n    ],\n    \"has_attribute\": [\n        \"User, id, key\",\n        \"User, name, normal\",\n        \"User, age, normal\",\n        \"User, screen_name, normal\",\n        \"User, followers_count, normal\",\n        \"User, friends_count, normal\",\n        \"User, statuses_count, normal\",\n        \"User, language, normal\",\n        \"User, profile_image_url, normal\",\n        \"User, created_at, normal\",\n        \"Tweet, id, key\",\n        \"Tweet, text, normal\",\n        \"Tweet, creation_date, normal\",\n        \"Tweet, language, normal\",\n        \"Tweet, like, multi\",\n        \"Tweet, like_count, normal\",\n        \"Tweet, retweet, multi\",\n        \"Tweet, retweet_count, normal\",\n        \"Tweet, parent_tweet, normal\",\n        \"Hashtag, text, key\",\n        \"Mention, user_mentioned, normal\",\n        \"URL, short_form, normal\",\n        \"URL, long_form, normal\",\n        \"Location, id, key\",\n        \"Location, latitude, normal\",\n        \"Location, longitude, normal\",\n        \"Location, city, normal\",\n        \"Location, country, normal\"\n    ]\n}\n```\n\nThis ER diagram represents the entities, attributes, relationships, and cardinalities required for the Twitter-like system. Users can follow and be followed by other users, create tweets, like and retweet tweets, use hashtags, mention users, and include URLs in their tweets. Each tweet is created in a specific location. Users, tweets, hashtags, mentions, URLs, and locations all have unique identifiers and various attributes associated with them."
             }
         }
     ],
-    "created": 1797407584,
+    "created": 1797491048,
     "model": "/content/drive/MyDrive/EksperimenERD/LLM/Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
     "system_fingerprint": "b12774-171527522",
     "object": "chat.completion",
     "usage": {
-        "completion_tokens": 454,
-        "prompt_tokens": 1460,
-        "total_tokens": 1914,
+        "completion_tokens": 754,
+        "prompt_tokens": 1541,
+        "total_tokens": 2295,
         "prompt_tokens_details": {
-            "cached_tokens": 900
+            "cached_tokens": 1540
         }
     },
-    "id": "chatcmpl-wI45KCKf8IlkSB1X2jLCBYqkmBbBhGTr",
+    "id": "chatcmpl-HYjrL4dLmRRkxc8rzzAJZxaV48P6DDsf",
     "timings": {
-        "cache_n": 900,
-        "prompt_n": 560,
-        "prompt_ms": 660.808,
-        "prompt_per_token_ms": 1.1800142857142857,
-        "prompt_per_second": 847.447367465285,
-        "predicted_n": 454,
-        "predicted_ms": 15582.88,
-        "predicted_per_token_ms": 34.399293598233996,
-        "predicted_per_second": 29.07036439990554
+        "cache_n": 1540,
+        "prompt_n": 1,
+        "prompt_ms": 34.279,
+        "prompt_per_token_ms": 34.279,
+        "prompt_per_second": 29.172379591003235,
+        "predicted_n": 754,
+        "predicted_ms": 27279.033,
+        "predicted_per_token_ms": 36.22713545816733,
+        "predicted_per_second": 27.60361776753597
     }
 }

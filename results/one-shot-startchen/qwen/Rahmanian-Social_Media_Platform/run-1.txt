@@ -1,0 +1,130 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity User {\n  id <<key>>\n  name\n  age\n  screen_name\n  followers_count\n  friends_count\n  statuses_count\n  language\n  profile_image_url\n  created_at\n}\n\nentity Tweet {\n  id <<key>>\n  text\n  creation_date\n  language\n  like <<derived>>\n  like_count\n  retweet <<derived>>\n  retweet_count\n  parent_tweet_id\n  original_tweet_id\n}\n\nentity Hashtag {\n  text <<key>>\n}\n\nentity Location {\n  id <<key>>\n  latitude\n  longitude\n  city\n  country\n}\n\nentity URL {\n  short_url\n  long_url\n}\n\nentity Mention {\n  user_id <<key>>\n}\n\nrelationship follows {\n  since\n}\n\nUser -(0,N)- follows\nfollows -(1,N)- User\n\nrelationship contains {\n  tweet_id\n  hashtag_id\n}\n\nTweet -(0,N)- contains\ncontains -(1,N)- Hashtag\n\nrelationship mentions {\n  user_id\n  tweet_id\n}\n\nTweet -(0,N)- mentions\nmentions -(1,N)- User\n\nrelationship located_in {\n}\n\nUser -(1,1)- located_in\nlocated_in -(1,1)- Location\n\nrelationship created_in {\n}\n\nTweet -(1,1)- created_in\ncreated_in -(1,1)- Location\n\nrelationship contains_url {\n}\n\nTweet -(0,N)- contains_url\ncontains_url -(0,N)- URL\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797552564,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 299,
+        "prompt_tokens": 1219,
+        "total_tokens": 1518,
+        "prompt_tokens_details": {
+            "cached_tokens": 1218
+        }
+    },
+    "id": "chatcmpl-b4mHZNSB7vTLNH6MOCofFkrViydVW4zv",
+    "timings": {
+        "cache_n": 1218,
+        "prompt_n": 1,
+        "prompt_ms": 35.044,
+        "prompt_per_token_ms": 35.044,
+        "prompt_per_second": 28.53555530190618,
+        "predicted_n": 299,
+        "predicted_ms": 8635.608,
+        "predicted_per_token_ms": 28.97855033557047,
+        "predicted_per_second": 34.508282450986655
+    }
+}
+
+```uml
+@startchen
+
+entity User {
+  id <<key>>
+  name
+  age
+  screen_name
+  followers_count
+  friends_count
+  statuses_count
+  language
+  profile_image_url
+  created_at
+}
+
+entity Tweet {
+  id <<key>>
+  text
+  creation_date
+  language
+  like <<derived>>
+  like_count
+  retweet <<derived>>
+  retweet_count
+  parent_tweet_id
+  original_tweet_id
+}
+
+entity Hashtag {
+  text <<key>>
+}
+
+entity Location {
+  id <<key>>
+  latitude
+  longitude
+  city
+  country
+}
+
+entity URL {
+  short_url
+  long_url
+}
+
+entity Mention {
+  user_id <<key>>
+}
+
+relationship follows {
+  since
+}
+
+User -(0,N)- follows
+follows -(1,N)- User
+
+relationship contains {
+  tweet_id
+  hashtag_id
+}
+
+Tweet -(0,N)- contains
+contains -(1,N)- Hashtag
+
+relationship mentions {
+  user_id
+  tweet_id
+}
+
+Tweet -(0,N)- mentions
+mentions -(1,N)- User
+
+relationship located_in {
+}
+
+User -(1,1)- located_in
+located_in -(1,1)- Location
+
+relationship created_in {
+}
+
+Tweet -(1,1)- created_in
+created_in -(1,1)- Location
+
+relationship contains_url {
+}
+
+Tweet -(0,N)- contains_url
+contains_url -(0,N)- URL
+
+@endchen
+```

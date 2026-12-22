@@ -1,0 +1,122 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"User, normal\",\n        \"Tweet, normal\",\n        \"Hashtag, normal\",\n        \"Location, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"follows, normal\",\n        \"posts, normal\",\n        \"likes, normal\",\n        \"retweets, normal\",\n        \"contains, normal\",\n        \"mentions, normal\",\n        \"created_in, normal\"\n    ],\n    \"assign\": [\n        \"User, id, key\",\n        \"User, name, normal\",\n        \"User, age, normal\",\n        \"User, screen_name, normal\",\n        \"User, followers_count, normal\",\n        \"User, friends_count, normal\",\n        \"User, statuses_count, normal\",\n        \"User, language, normal\",\n        \"User, profile_image_url, normal\",\n        \"User, created_at, normal\",\n        \"User, follows, (0,N)\",\n        \"User, posts, (0,N)\",\n        \"User, likes, (0,N)\",\n        \"User, retweets, (0,N)\",\n        \"Tweet, id, key\",\n        \"Tweet, text, normal\",\n        \"Tweet, creation_date, normal\",\n        \"Tweet, language, normal\",\n        \"Tweet, likes, (0,1)\",\n        \"Tweet, like_count, normal\",\n        \"Tweet, retweet, (0,1)\",\n        \"Tweet, retweet_count, normal\",\n        \"Tweet, parent_tweet, (0,1)\",\n        \"Tweet, contains, (0,N)\",\n        \"Tweet, mentions, (0,N)\",\n        \"Tweet, created_in, (0,1)\",\n        \"Hashtag, text, key\",\n        \"Location, id, key\",\n        \"Location, latitude, normal\",\n        \"Location, longitude, normal\",\n        \"Location, city, normal\",\n        \"Location, country, normal\",\n        \"User, location, (1,1)\",\n        \"Tweet, location, (0,1)\"\n    ],\n    \"has_attribute\": [\n        \"User, id, key\",\n        \"User, name, normal\",\n        \"User, age, normal\",\n        \"User, screen_name, normal\",\n        \"User, followers_count, normal\",\n        \"User, friends_count, normal\",\n        \"User, statuses_count, normal\",\n        \"User, language, normal\",\n        \"User, profile_image_url, normal\",\n        \"User, created_at, normal\",\n        \"Tweet, id, key\",\n        \"Tweet, text, normal\",\n        \"Tweet, creation_date, normal\",\n        \"Tweet, language, normal\",\n        \"Tweet, likes, (0,1)\",\n        \"Tweet, like_count, normal\",\n        \"Tweet, retweet, (0,1)\",\n        \"Tweet, retweet_count, normal\",\n        \"Tweet, parent_tweet, (0,1)\",\n        \"Tweet, contains, (0,N)\",\n        \"Tweet, mentions, (0,N)\",\n        \"Tweet, created_in, (0,1)\",\n        \"Hashtag, text, key\",\n        \"Location, id, key\",\n        \"Location, latitude, normal\",\n        \"Location, longitude, normal\",\n        \"Location, city, normal\",\n        \"Location, country, normal\"\n    ]\n}\n```"
+            }
+        }
+    ],
+    "created": 1797513620,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 681,
+        "prompt_tokens": 1344,
+        "total_tokens": 2025,
+        "prompt_tokens_details": {
+            "cached_tokens": 836
+        }
+    },
+    "id": "chatcmpl-1nJx4iLJipKL7gXCF16m9fkLI6GynQEw",
+    "timings": {
+        "cache_n": 836,
+        "prompt_n": 508,
+        "prompt_ms": 505.874,
+        "prompt_per_token_ms": 0.9958149606299213,
+        "prompt_per_second": 1004.2026275317569,
+        "predicted_n": 681,
+        "predicted_ms": 21880.67,
+        "predicted_per_token_ms": 32.17745588235294,
+        "predicted_per_second": 31.07765895651276
+    }
+}
+
+```json
+{
+    "EntityTypes": [
+        "User, normal",
+        "Tweet, normal",
+        "Hashtag, normal",
+        "Location, normal"
+    ],
+    "RelationshipTypes": [
+        "follows, normal",
+        "posts, normal",
+        "likes, normal",
+        "retweets, normal",
+        "contains, normal",
+        "mentions, normal",
+        "created_in, normal"
+    ],
+    "assign": [
+        "User, id, key",
+        "User, name, normal",
+        "User, age, normal",
+        "User, screen_name, normal",
+        "User, followers_count, normal",
+        "User, friends_count, normal",
+        "User, statuses_count, normal",
+        "User, language, normal",
+        "User, profile_image_url, normal",
+        "User, created_at, normal",
+        "User, follows, (0,N)",
+        "User, posts, (0,N)",
+        "User, likes, (0,N)",
+        "User, retweets, (0,N)",
+        "Tweet, id, key",
+        "Tweet, text, normal",
+        "Tweet, creation_date, normal",
+        "Tweet, language, normal",
+        "Tweet, likes, (0,1)",
+        "Tweet, like_count, normal",
+        "Tweet, retweet, (0,1)",
+        "Tweet, retweet_count, normal",
+        "Tweet, parent_tweet, (0,1)",
+        "Tweet, contains, (0,N)",
+        "Tweet, mentions, (0,N)",
+        "Tweet, created_in, (0,1)",
+        "Hashtag, text, key",
+        "Location, id, key",
+        "Location, latitude, normal",
+        "Location, longitude, normal",
+        "Location, city, normal",
+        "Location, country, normal",
+        "User, location, (1,1)",
+        "Tweet, location, (0,1)"
+    ],
+    "has_attribute": [
+        "User, id, key",
+        "User, name, normal",
+        "User, age, normal",
+        "User, screen_name, normal",
+        "User, followers_count, normal",
+        "User, friends_count, normal",
+        "User, statuses_count, normal",
+        "User, language, normal",
+        "User, profile_image_url, normal",
+        "User, created_at, normal",
+        "Tweet, id, key",
+        "Tweet, text, normal",
+        "Tweet, creation_date, normal",
+        "Tweet, language, normal",
+        "Tweet, likes, (0,1)",
+        "Tweet, like_count, normal",
+        "Tweet, retweet, (0,1)",
+        "Tweet, retweet_count, normal",
+        "Tweet, parent_tweet, (0,1)",
+        "Tweet, contains, (0,N)",
+        "Tweet, mentions, (0,N)",
+        "Tweet, created_in, (0,1)",
+        "Hashtag, text, key",
+        "Location, id, key",
+        "Location, latitude, normal",
+        "Location, longitude, normal",
+        "Location, city, normal",
+        "Location, country, normal"
+    ]
+}
+```

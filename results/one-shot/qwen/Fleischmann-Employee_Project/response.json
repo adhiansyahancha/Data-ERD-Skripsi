@@ -5,32 +5,32 @@
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": "```uml\n@startchen\n\nentity Employee {\n  ID <<key>>\n  Name\n}\n\nentity Project {\n  ProjectName\n  StartDate\n  EndDate\n  Budget\n}\n\nrelationship leads {\n}\n\nEmployee -(0,N)- leads\nleads -(1,1)- Project\n\n@endchen\n```"
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"Employee, normal\",\n        \"Project, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"leads, identifying\"\n    ],\n    \"assign\": [\n        \"Employee, leads, (0,N)\",\n        \"Project, leads, (1,1)\"\n    ],\n    \"has_attribute\": [\n        \"Employee, Name, key\",\n        \"Project, Name, key\",\n        \"Project, Start, normal\",\n        \"Project, End, normal\",\n        \"Project, Budget, normal\"\n    ]\n}\n```"
             }
         }
     ],
-    "created": 1797430034,
+    "created": 1797513273,
     "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
     "system_fingerprint": "b12774-171527522",
     "object": "chat.completion",
     "usage": {
-        "completion_tokens": 62,
-        "prompt_tokens": 757,
-        "total_tokens": 819,
+        "completion_tokens": 117,
+        "prompt_tokens": 881,
+        "total_tokens": 998,
         "prompt_tokens_details": {
-            "cached_tokens": 712
+            "cached_tokens": 880
         }
     },
-    "id": "chatcmpl-SKS3in4oEgaSdWwYizqm0Nppdsc4OMY7",
+    "id": "chatcmpl-0SRulYHD3UDX9TLsq9N2bYuWveS3M5xN",
     "timings": {
-        "cache_n": 712,
-        "prompt_n": 45,
-        "prompt_ms": 96.581,
-        "prompt_per_token_ms": 2.1462444444444446,
-        "prompt_per_second": 465.9301518932295,
-        "predicted_n": 62,
-        "predicted_ms": 1639.695,
-        "predicted_per_token_ms": 26.880245901639345,
-        "predicted_per_second": 37.20204062340862
+        "cache_n": 880,
+        "prompt_n": 1,
+        "prompt_ms": 34.156,
+        "prompt_per_token_ms": 34.156,
+        "prompt_per_second": 29.277432954678535,
+        "predicted_n": 117,
+        "predicted_ms": 3678.378,
+        "predicted_per_token_ms": 31.710155172413796,
+        "predicted_per_second": 31.535638806017214
     }
 }

@@ -1,0 +1,99 @@
+@startchen
+
+entity User {
+  id <<key>>
+  name
+  age
+  screen_name
+  followers_count
+  friends_count
+  statuses_count
+  language
+  profile_image_url
+  created_at
+}
+
+entity Tweet {
+  id <<key>>
+  text
+  creation_date
+  language
+  likes <<(0,1)>>
+  like_count
+  retweet <<(0,1)>>
+  retweet_count
+  parent_tweet <<(0,1)>>
+  contains <<(0,N)>>
+  mentions <<(0,N)>>
+  created_in <<(0,1)>>
+}
+
+entity Hashtag {
+  text <<key>>
+}
+
+entity Location {
+  id <<key>>
+  latitude
+  longitude
+  city
+  country
+}
+
+relationship follows {
+}
+
+relationship posts {
+}
+
+relationship likes {
+}
+
+relationship retweets {
+}
+
+relationship contains {
+}
+
+relationship mentions {
+}
+
+relationship created_in {
+}
+
+' Unparsed assign entry: User, id, key
+' Unparsed assign entry: User, name, normal
+' Unparsed assign entry: User, age, normal
+' Unparsed assign entry: User, screen_name, normal
+' Unparsed assign entry: User, followers_count, normal
+' Unparsed assign entry: User, friends_count, normal
+' Unparsed assign entry: User, statuses_count, normal
+' Unparsed assign entry: User, language, normal
+' Unparsed assign entry: User, profile_image_url, normal
+' Unparsed assign entry: User, created_at, normal
+User -(0,N)- follows
+User -(0,N)- posts
+User -(0,N)- likes
+User -(0,N)- retweets
+' Unparsed assign entry: Tweet, id, key
+' Unparsed assign entry: Tweet, text, normal
+' Unparsed assign entry: Tweet, creation_date, normal
+' Unparsed assign entry: Tweet, language, normal
+Tweet -(0,1)- likes
+' Unparsed assign entry: Tweet, like_count, normal
+Tweet -(0,1)- retweet
+' Unparsed assign entry: Tweet, retweet_count, normal
+Tweet -(0,1)- parent_tweet
+Tweet -(0,N)- contains
+Tweet -(0,N)- mentions
+Tweet -(0,1)- created_in
+' Unparsed assign entry: Hashtag, text, key
+' Unparsed assign entry: Location, id, key
+' Unparsed assign entry: Location, latitude, normal
+' Unparsed assign entry: Location, longitude, normal
+' Unparsed assign entry: Location, city, normal
+' Unparsed assign entry: Location, country, normal
+User -(1,1)- location
+Tweet -(0,1)- location
+
+@endchen

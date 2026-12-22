@@ -1,0 +1,49 @@
+@startchen
+
+entity Library {
+  Name
+  Address
+}
+
+entity Document {
+  Kind
+  Title
+  CatalogNumber
+}
+
+entity Copy {
+  CopyCode
+}
+
+entity Patron {
+  Name
+  LibraryCardNumber <<key>>
+  Email
+}
+
+relationship has_document {
+}
+
+relationship has_copy {
+}
+
+relationship belongs_to {
+}
+
+relationship reserves {
+}
+
+relationship borrows {
+}
+
+Library -(0,N)- has_document
+Document -(0,N)- has_copy
+Copy -(1,1)- belongs_to
+Patron -(0,N)- reserves
+Patron -(0,N)- borrows
+
+' Unattached has_attribute entry: Address, Number, normal
+' Unattached has_attribute entry: Address, Street, normal
+' Unattached has_attribute entry: Address, Zip, normal
+
+@endchen

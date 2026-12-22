@@ -1,0 +1,118 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"Conference, normal\",\n        \"Program, normal\",\n        \"Session, normal\",\n        \"Room, normal\",\n        \"Speaker, normal\",\n        \"Participant, normal\",\n        \"Sponsor, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"publishes, normal\",\n        \"contains, normal\",\n        \"scheduled_in, normal\",\n        \"shows_in, normal\",\n        \"organized_by, normal\",\n        \"supports, normal\",\n        \"selects, normal\"\n    ],\n    \"assign\": [\n        \"Conference, publishes, (1,1)\",\n        \"Program, contains, (5,50)\",\n        \"Session, scheduled_in, (1,1)\",\n        \"Session, shows_in, (1,1)\",\n        \"Session, organized_by, (1,3)\",\n        \"Participant, selects, (0,10)\",\n        \"Conference, supports, (0,20)\"\n    ],\n    \"has_attribute\": [\n        \"Conference, Name, key\",\n        \"Program, Title, normal\",\n        \"Session, Title, normal\",\n        \"Session, StartingTime, normal\",\n        \"Session, SpeakerCount, normal\",\n        \"Room, Size, normal\",\n        \"Speaker, Name, key\",\n        \"Participant, ID, key\",\n        \"Sponsor, Name, key\"\n    ]\n}\n```\n\n### Explanation:\n1. **Entities**:\n   - **Conference**: Represents the scientific conference.\n   - **Program**: Represents the program containing sessions.\n   - **Session**: Represents a session in the program.\n   - **Room**: Represents the rooms in the venue.\n   - **Speaker**: Represents the speakers contributing to sessions.\n   - **Participant**: Represents the registered participants.\n   - **Sponsor**: Represents the sponsors supporting the conference.\n\n2. **Relationships**:\n   - **publishes**: A conference publishes a program.\n   - **contains**: A program contains a number of sessions.\n   - **scheduled_in**: A session is scheduled in a specific conference.\n   - **shows_in**: A session is shown in a specific room.\n   - **organized_by**: A session is organized by one or more speakers.\n   - **supports**: A conference is supported by one or more sponsors.\n   - **selects**: A participant selects sessions for their personal schedule.\n\n3. **Assign**:\n   - **Conference, publishes, (1,1)**: Each conference publishes exactly one program.\n   - **Program, contains, (5,50)**: A program contains between five and fifty sessions.\n   - **Session, scheduled_in, (1,1)**: Each session is scheduled in exactly one conference.\n   - **Session, shows_in, (1,1)**: Each session is shown in exactly one room.\n   - **Session, organized_by, (1,3)**: A session can be organized by one or three speakers.\n   - **Participant, selects, (0,10)**: A participant can select up to ten sessions.\n   - **Conference, supports, (0,20)**: A conference can have up to twenty sponsors.\n\n4. **Attributes**:\n   - **Conference, Name, key**: Each conference has a unique name.\n   - **Program, Title, normal**: Each program has a title.\n   - **Session, Title, normal**: Each session has a title.\n   - **Session, StartingTime, normal**: Each session has a starting time.\n   - **Session, SpeakerCount, normal**: Each session has a count of speakers.\n   - **Room, Size, normal**: Each room has a size.\n   - **Speaker, Name, key**: Each speaker has a unique name.\n   - **Participant, ID, key**: Each participant has a unique ID.\n   - **Sponsor, Name, key**: Each sponsor has a unique name."
+            }
+        }
+    ],
+    "created": 1797514327,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 801,
+        "prompt_tokens": 1033,
+        "total_tokens": 1834,
+        "prompt_tokens_details": {
+            "cached_tokens": 836
+        }
+    },
+    "id": "chatcmpl-v2Fnr5GNOnDWScacNExinvXPAZUwfIDN",
+    "timings": {
+        "cache_n": 836,
+        "prompt_n": 197,
+        "prompt_ms": 290.222,
+        "prompt_per_token_ms": 1.4732081218274111,
+        "prompt_per_second": 678.7907188290343,
+        "predicted_n": 801,
+        "predicted_ms": 27739.049,
+        "predicted_per_token_ms": 34.67381125,
+        "predicted_per_second": 28.840210059111975
+    }
+}
+
+```json
+{
+    "EntityTypes": [
+        "Conference, normal",
+        "Program, normal",
+        "Session, normal",
+        "Room, normal",
+        "Speaker, normal",
+        "Participant, normal",
+        "Sponsor, normal"
+    ],
+    "RelationshipTypes": [
+        "publishes, normal",
+        "contains, normal",
+        "scheduled_in, normal",
+        "shows_in, normal",
+        "organized_by, normal",
+        "supports, normal",
+        "selects, normal"
+    ],
+    "assign": [
+        "Conference, publishes, (1,1)",
+        "Program, contains, (5,50)",
+        "Session, scheduled_in, (1,1)",
+        "Session, shows_in, (1,1)",
+        "Session, organized_by, (1,3)",
+        "Participant, selects, (0,10)",
+        "Conference, supports, (0,20)"
+    ],
+    "has_attribute": [
+        "Conference, Name, key",
+        "Program, Title, normal",
+        "Session, Title, normal",
+        "Session, StartingTime, normal",
+        "Session, SpeakerCount, normal",
+        "Room, Size, normal",
+        "Speaker, Name, key",
+        "Participant, ID, key",
+        "Sponsor, Name, key"
+    ]
+}
+```
+
+### Explanation:
+1. **Entities**:
+   - **Conference**: Represents the scientific conference.
+   - **Program**: Represents the program containing sessions.
+   - **Session**: Represents a session in the program.
+   - **Room**: Represents the rooms in the venue.
+   - **Speaker**: Represents the speakers contributing to sessions.
+   - **Participant**: Represents the registered participants.
+   - **Sponsor**: Represents the sponsors supporting the conference.
+
+2. **Relationships**:
+   - **publishes**: A conference publishes a program.
+   - **contains**: A program contains a number of sessions.
+   - **scheduled_in**: A session is scheduled in a specific conference.
+   - **shows_in**: A session is shown in a specific room.
+   - **organized_by**: A session is organized by one or more speakers.
+   - **supports**: A conference is supported by one or more sponsors.
+   - **selects**: A participant selects sessions for their personal schedule.
+
+3. **Assign**:
+   - **Conference, publishes, (1,1)**: Each conference publishes exactly one program.
+   - **Program, contains, (5,50)**: A program contains between five and fifty sessions.
+   - **Session, scheduled_in, (1,1)**: Each session is scheduled in exactly one conference.
+   - **Session, shows_in, (1,1)**: Each session is shown in exactly one room.
+   - **Session, organized_by, (1,3)**: A session can be organized by one or three speakers.
+   - **Participant, selects, (0,10)**: A participant can select up to ten sessions.
+   - **Conference, supports, (0,20)**: A conference can have up to twenty sponsors.
+
+4. **Attributes**:
+   - **Conference, Name, key**: Each conference has a unique name.
+   - **Program, Title, normal**: Each program has a title.
+   - **Session, Title, normal**: Each session has a title.
+   - **Session, StartingTime, normal**: Each session has a starting time.
+   - **Session, SpeakerCount, normal**: Each session has a count of speakers.
+   - **Room, Size, normal**: Each room has a size.
+   - **Speaker, Name, key**: Each speaker has a unique name.
+   - **Participant, ID, key**: Each participant has a unique ID.
+   - **Sponsor, Name, key**: Each sponsor has a unique name.

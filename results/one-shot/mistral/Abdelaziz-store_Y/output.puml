@@ -1,0 +1,35 @@
+@startchen
+
+entity Store {
+  StoreID <<key>>
+  StoreName
+}
+
+entity Salesperson {
+  SalespersonID <<key>>
+  SalespersonName
+}
+
+entity Commodity {
+  CommodityID <<key>>
+  CommodityName
+  Price_Region <<derived>>
+}
+
+entity Region {
+  RegionID <<key>>
+  RegionName
+}
+
+relationship sells_exclusively <<identifying>> {
+}
+
+relationship distributes_to {
+}
+
+Store -(0,1)- sells_exclusively
+Salesperson -(1,1)- sells_exclusively
+Salesperson -(0,N)- distributes_to
+Commodity -(0,N)- distributes_to
+
+@endchen

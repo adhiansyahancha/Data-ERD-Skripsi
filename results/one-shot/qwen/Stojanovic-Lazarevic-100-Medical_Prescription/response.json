@@ -5,32 +5,32 @@
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": "```uml\n@startchen\n\nentity Patient {\n  FirstName\n  LastName\n  Address\n  DateOfBirth <<key>>\n}\n\nentity Doctor {\n  FirstName\n  LastName\n  Specialization\n}\n\nentity MedicineDrug {\n  DrugID <<key>>\n  DrugName\n  AdverseEffects\n  Description\n}\n\nentity Prescription {\n  PrescriptionDate\n}\n\nrelationship receives {\n}\n\nrelationship includes {\n  Dose\n  Frequency\n  Duration\n}\n\nPatient -(0,1)- receives\nreceives -(1,N)- Prescription\n\nPrescription -(0,N)- includes\nincludes -(0,N)- MedicineDrug\n\nMedicineDrug -(0,N)- includes\nincludes -(1,N)- Prescription\n\n@endchen\n```"
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"Patient, normal\",\n        \"Doctor, normal\",\n        \"MedicineDrug, normal\",\n        \"Prescription, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"receives, identifying\",\n        \"includes, identifying\"\n    ],\n    \"assign\": [\n        \"Patient, has_attribute, (1,1), FirstName\",\n        \"Patient, has_attribute, (1,1), LastName\",\n        \"Patient, has_attribute, (1,1), Address\",\n        \"Patient, has_attribute, (1,1), DateOfBirth\",\n        \"Doctor, has_attribute, (1,1), FirstName\",\n        \"Doctor, has_attribute, (1,1), LastName\",\n        \"Doctor, has_attribute, (1,1), Specialization\",\n        \"MedicineDrug, has_attribute, (1,1), ID\",\n        \"MedicineDrug, has_attribute, (1,1), Name\",\n        \"MedicineDrug, has_attribute, (1,1), AdverseEffects\",\n        \"MedicineDrug, has_attribute, (1,1), Description\",\n        \"Prescription, has_attribute, (1,1), Date\",\n        \"Patient, receives, (1,N)\",\n        \"Prescription, includes, (0,N)\",\n        \"MedicineDrug, includes, (1,N)\",\n        \"Prescription, includes, (1,N), PrescribedDose\",\n        \"Prescription, includes, (1,N), PrescribedFrequency\",\n        \"Prescription, includes, (1,N), PrescribedDuration\"\n    ],\n    \"has_attribute\": [\n        \"Patient, FirstName, normal\",\n        \"Patient, LastName, normal\",\n        \"Patient, Address, normal\",\n        \"Patient, DateOfBirth, normal\",\n        \"Doctor, FirstName, normal\",\n        \"Doctor, LastName, normal\",\n        \"Doctor, Specialization, normal\",\n        \"MedicineDrug, ID, key\",\n        \"MedicineDrug, Name, normal\",\n        \"MedicineDrug, AdverseEffects, normal\",\n        \"MedicineDrug, Description, normal\",\n        \"Prescription, Date, normal\",\n        \"Prescription, PrescribedDose, normal\",\n        \"Prescription, PrescribedFrequency, normal\",\n        \"Prescription, PrescribedDuration, normal\"\n    ]\n}\n```"
             }
         }
     ],
-    "created": 1797460665,
+    "created": 1797514222,
     "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
     "system_fingerprint": "b12774-171527522",
     "object": "chat.completion",
     "usage": {
-        "completion_tokens": 142,
-        "prompt_tokens": 819,
-        "total_tokens": 961,
+        "completion_tokens": 481,
+        "prompt_tokens": 944,
+        "total_tokens": 1425,
         "prompt_tokens_details": {
-            "cached_tokens": 711
+            "cached_tokens": 943
         }
     },
-    "id": "chatcmpl-zH7QtZL7zGson6wZEoYYSC6ChLm0CcO5",
+    "id": "chatcmpl-GH45kOZkZjdxuVmIfzSSmq2n5slcg35I",
     "timings": {
-        "cache_n": 711,
-        "prompt_n": 108,
-        "prompt_ms": 173.636,
-        "prompt_per_token_ms": 1.6077407407407407,
-        "prompt_per_second": 621.9908313944113,
-        "predicted_n": 142,
-        "predicted_ms": 3994.73,
-        "predicted_per_token_ms": 28.331418439716312,
-        "predicted_per_second": 35.29650314289076
+        "cache_n": 943,
+        "prompt_n": 1,
+        "prompt_ms": 35.135,
+        "prompt_per_token_ms": 35.135,
+        "prompt_per_second": 28.461647929415115,
+        "predicted_n": 481,
+        "predicted_ms": 16496.767,
+        "predicted_per_token_ms": 34.368264583333335,
+        "predicted_per_second": 29.096610263089733
     }
 }

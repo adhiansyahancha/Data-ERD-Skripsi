@@ -5,32 +5,32 @@
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": "```uml\n@startchen\n\nentity User {\n  UserID <<key>>\n  Username\n}\n\nentity Post {\n  PostID <<key>>\n  Title\n  Content\n  PublicationTime\n}\n\nentity Comment {\n  CommentID <<key>>\n  UserID <<ref>>\n  PostID <<ref>>\n  Content\n  PublicationTime\n  ParentCommentID <<ref>>\n}\n\nrelationship writes {\n  ReviewDate\n}\n\nUser -(0,N)- writes\nwrites -(1,1)- Comment\n\nComment -(0,1)- writes\nwrites -(0,N)- Comment\n\n' look-here\nComment -(0,N)- replies_to\nreplies_to -(0,1)- Comment\n\n@endchen\n```\n\nExplanation:\n- **User**: Represents registered users on the platform. It has a unique `UserID` and `Username`.\n- **Post**: Represents the posts that users can publish. It has a unique `PostID`, `Title`, `Content`, and `PublicationTime`.\n- **Comment**: Represents the comments left by users under posts. It has a unique `CommentID`, `UserID` (referencing the user who wrote the comment), `PostID` (referencing the post the comment is under), `Content`, `PublicationTime`, and `ParentCommentID` (referencing the comment being replied to).\n- **writes**: Represents the relationship between a user and a comment they write. A user can write any number of comments, and each comment is written by exactly one user.\n- **replies_to**: Represents the relationship between a comment and its parent comment. A comment can have at most one parent comment, and a comment can have any number of direct replies. This relationship ensures that circular reply chains are not allowed.\n\nThe cardinalities are specified to reflect the relationships accurately."
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"User, normal\",\n        \"Post, normal\",\n        \"Comment, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"writes, normal\",\n        \"replies_to, normal\"\n    ],\n    \"assign\": [\n        \"User, writes, (0,N)\",\n        \"Post, writes, (0,N)\",\n        \"Comment, writes, (0,N)\",\n        \"Comment, replies_to, (0,1)\"\n    ],\n    \"has_attribute\": [\n        \"User, UserID, key\",\n        \"User, Username, normal\",\n        \"Post, PostID, key\",\n        \"Post, Title, normal\",\n        \"Comment, CommentID, key\",\n        \"Comment, Content, normal\",\n        \"Comment, PublicationTime, normal\"\n    ]\n}\n```\n\nExplanation:\n- **Entities**: `User`, `Post`, and `Comment`.\n- **Attributes**:\n  - `User` has `UserID` (key) and `Username`.\n  - `Post` has `PostID` (key) and `Title`.\n  - `Comment` has `CommentID` (key), `Content`, and `PublicationTime`.\n- **Relationships**:\n  - `writes` relationship between `User` and `Comment` (a user can write zero or more comments).\n  - `writes` relationship between `Post` and `Comment` (a post can have zero or more comments).\n  - `writes` relationship between `Comment` and `Post` (a comment can be posted directly under a post, which means it can be written without a parent comment).\n  - `replies_to` relationship between `Comment` and `Comment` (a comment can reply to at most one parent comment, and a comment can have zero or more replies).\n- **Cardinalities**:\n  - `User` can write zero or more comments: `(0,N)`.\n  - `Post` can have zero or more comments: `(0,N)`.\n  - `Comment` can be posted directly under a post: `(0,N)`.\n  - A comment can reply to at most one parent comment: `(0,1)`."
             }
         }
     ],
-    "created": 1797461235,
+    "created": 1797514514,
     "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
     "system_fingerprint": "b12774-171527522",
     "object": "chat.completion",
     "usage": {
-        "completion_tokens": 361,
-        "prompt_tokens": 829,
-        "total_tokens": 1190,
+        "completion_tokens": 453,
+        "prompt_tokens": 954,
+        "total_tokens": 1407,
         "prompt_tokens_details": {
-            "cached_tokens": 712
+            "cached_tokens": 953
         }
     },
-    "id": "chatcmpl-mR8kcDn6TIpQtSH8008CUQqRmGoZsRGt",
+    "id": "chatcmpl-jlVc1ePbpYZ78Jgo59GYmbFRmm3XofQH",
     "timings": {
-        "cache_n": 712,
-        "prompt_n": 117,
-        "prompt_ms": 193.14,
-        "prompt_per_token_ms": 1.6507692307692305,
-        "prompt_per_second": 605.7781919850885,
-        "predicted_n": 361,
-        "predicted_ms": 10211.473,
-        "predicted_per_token_ms": 28.365202777777778,
-        "predicted_per_second": 35.254463288499124
+        "cache_n": 953,
+        "prompt_n": 1,
+        "prompt_ms": 34.473,
+        "prompt_per_token_ms": 34.473,
+        "prompt_per_second": 29.00820932323848,
+        "predicted_n": 453,
+        "predicted_ms": 15568.929,
+        "predicted_per_token_ms": 34.44453318584071,
+        "predicted_per_second": 29.032183267069943
     }
 }

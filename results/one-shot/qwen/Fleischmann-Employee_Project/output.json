@@ -1,0 +1,20 @@
+{
+    "EntityTypes": [
+        "Employee, normal",
+        "Project, normal"
+    ],
+    "RelationshipTypes": [
+        "leads, identifying"
+    ],
+    "assign": [
+        "Employee, leads, (0,N)",
+        "Project, leads, (1,1)"
+    ],
+    "has_attribute": [
+        "Employee, Name, key",
+        "Project, Name, key",
+        "Project, Start, normal",
+        "Project, End, normal",
+        "Project, Budget, normal"
+    ]
+}

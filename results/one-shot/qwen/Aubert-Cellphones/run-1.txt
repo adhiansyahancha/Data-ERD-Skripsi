@@ -1,0 +1,101 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"SimCard, normal\",\n        \"CellularNetwork, normal\",\n        \"Phone, normal\",\n        \"Contact, normal\",\n        \"OperatingSystem, normal\",\n        \"Application, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"has_format, normal\",\n        \"has_ICCID, normal\",\n        \"has_IMSI, normal\",\n        \"has_ITU_region, normal\",\n        \"has_frequency_band, normal\",\n        \"has_IMEI, normal\",\n        \"connects_to, normal\",\n        \"holds, normal\",\n        \"stores_in, normal\",\n        \"has_name, normal\",\n        \"has_version, normal\",\n        \"has_licence, normal\",\n        \"is_compatible_with, normal\"\n    ],\n    \"assign\": [\n        \"SimCard, has_format, (1,1)\",\n        \"SimCard, has_ICCID, (1,1)\",\n        \"SimCard, has_IMSI, (1,1)\",\n        \"CellularNetwork, has_ITU_region, (1,1)\",\n        \"CellularNetwork, has_frequency_band, (1,1)\",\n        \"Phone, has_IMEI, (0,2)\",\n        \"Phone, connects_to, (0,N)\",\n        \"Phone, holds, (0,2)\",\n        \"Contact, stores_in, (0,1)\",\n        \"Contact, stores_in, (1,1)\",\n        \"OperatingSystem, has_name, (1,1)\",\n        \"OperatingSystem, has_version, (1,1)\",\n        \"OperatingSystem, has_licence, (1,1)\",\n        \"Application, has_name, (1,1)\",\n        \"Application, has_version, (1,1)\",\n        \"Application, has_url, (1,1)\",\n        \"Application, is_compatible_with, (0,N)\"\n    ],\n    \"has_attribute\": [\n        \"SimCard, Format, normal\",\n        \"SimCard, ICCID, key\",\n        \"SimCard, IMSI, key\",\n        \"CellularNetwork, ITU_region, key\",\n        \"CellularNetwork, Frequency_band, key\",\n        \"Phone, IMEI, multi\",\n        \"Contact, Name, key\",\n        \"Contact, PhoneNumber, normal\",\n        \"Contact, Email, normal\",\n        \"Contact, Picture, normal\",\n        \"OperatingSystem, Name, key\",\n        \"OperatingSystem, Version, key\",\n        \"OperatingSystem, Licence, key\",\n        \"Application, Name, key\",\n        \"Application, Version, key\",\n        \"Application, URL, normal\"\n    ]\n}\n```"
+            }
+        }
+    ],
+    "created": 1797513010,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 544,
+        "prompt_tokens": 1011,
+        "total_tokens": 1555,
+        "prompt_tokens_details": {
+            "cached_tokens": 1010
+        }
+    },
+    "id": "chatcmpl-jWnSxwhIRjyJVIUfvAbFQjouhOD0gCfZ",
+    "timings": {
+        "cache_n": 1010,
+        "prompt_n": 1,
+        "prompt_ms": 35.204,
+        "prompt_per_token_ms": 35.204,
+        "prompt_per_second": 28.40586297011703,
+        "predicted_n": 544,
+        "predicted_ms": 18114.726,
+        "predicted_per_token_ms": 33.36045303867403,
+        "predicted_per_second": 29.97561210696756
+    }
+}
+
+```json
+{
+    "EntityTypes": [
+        "SimCard, normal",
+        "CellularNetwork, normal",
+        "Phone, normal",
+        "Contact, normal",
+        "OperatingSystem, normal",
+        "Application, normal"
+    ],
+    "RelationshipTypes": [
+        "has_format, normal",
+        "has_ICCID, normal",
+        "has_IMSI, normal",
+        "has_ITU_region, normal",
+        "has_frequency_band, normal",
+        "has_IMEI, normal",
+        "connects_to, normal",
+        "holds, normal",
+        "stores_in, normal",
+        "has_name, normal",
+        "has_version, normal",
+        "has_licence, normal",
+        "is_compatible_with, normal"
+    ],
+    "assign": [
+        "SimCard, has_format, (1,1)",
+        "SimCard, has_ICCID, (1,1)",
+        "SimCard, has_IMSI, (1,1)",
+        "CellularNetwork, has_ITU_region, (1,1)",
+        "CellularNetwork, has_frequency_band, (1,1)",
+        "Phone, has_IMEI, (0,2)",
+        "Phone, connects_to, (0,N)",
+        "Phone, holds, (0,2)",
+        "Contact, stores_in, (0,1)",
+        "Contact, stores_in, (1,1)",
+        "OperatingSystem, has_name, (1,1)",
+        "OperatingSystem, has_version, (1,1)",
+        "OperatingSystem, has_licence, (1,1)",
+        "Application, has_name, (1,1)",
+        "Application, has_version, (1,1)",
+        "Application, has_url, (1,1)",
+        "Application, is_compatible_with, (0,N)"
+    ],
+    "has_attribute": [
+        "SimCard, Format, normal",
+        "SimCard, ICCID, key",
+        "SimCard, IMSI, key",
+        "CellularNetwork, ITU_region, key",
+        "CellularNetwork, Frequency_band, key",
+        "Phone, IMEI, multi",
+        "Contact, Name, key",
+        "Contact, PhoneNumber, normal",
+        "Contact, Email, normal",
+        "Contact, Picture, normal",
+        "OperatingSystem, Name, key",
+        "OperatingSystem, Version, key",
+        "OperatingSystem, Licence, key",
+        "Application, Name, key",
+        "Application, Version, key",
+        "Application, URL, normal"
+    ]
+}
+```

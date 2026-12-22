@@ -1,0 +1,30 @@
+@startchen
+
+entity User {
+}
+
+entity Post {
+}
+
+entity Comment {
+  ID <<key>>
+  Content
+  PublicationTime
+}
+
+relationship publishes {
+}
+
+relationship replies_to {
+}
+
+relationship replies_to_directly {
+}
+
+User -(0,N)- publishes
+Post -(1,N)- publishes
+Comment -(0,1)- publishes
+Comment -(0,N)- replies_to
+Comment -(0,1)- replies_to_directly
+
+@endchen

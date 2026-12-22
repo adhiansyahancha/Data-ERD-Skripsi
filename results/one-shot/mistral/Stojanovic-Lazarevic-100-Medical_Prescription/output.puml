@@ -1,0 +1,38 @@
+@startchen
+
+entity Patient {
+  FirstName
+  LastName
+  Address
+  DateOfBirth
+}
+
+entity Doctor {
+  FirstName
+  LastName
+  Specialization
+}
+
+entity MedicineDrug {
+  ID <<key>>
+  Name
+  AdverseEffects
+  Description
+}
+
+entity Prescription {
+  Date
+}
+
+relationship receives {
+}
+
+relationship includes {
+}
+
+Patient -(0,N)- receives
+Prescription -(1,N)- receives
+MedicineDrug -(0,N)- includes
+Prescription -(1,N)- includes
+
+@endchen

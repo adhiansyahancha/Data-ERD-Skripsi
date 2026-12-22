@@ -1,0 +1,90 @@
+@startchen
+
+entity SimCard {
+  Format
+}
+
+entity CellularNetwork {
+  ITU_region
+  Frequency_band
+}
+
+entity Phone {
+  IMEI_number
+}
+
+entity Contact {
+  Name
+  Phone_number
+  Email
+}
+
+entity OperatingSystem {
+  Name
+  Version
+  Licence
+}
+
+entity Application {
+  Name
+  Version_number
+  URL
+}
+
+relationship has_format {
+}
+
+relationship has_ICCID {
+}
+
+relationship has_IMSI {
+}
+
+relationship connects_to {
+}
+
+relationship holds {
+}
+
+relationship stores {
+}
+
+relationship has_picture {
+}
+
+relationship has_name {
+}
+
+relationship has_version {
+}
+
+relationship has_licence {
+}
+
+relationship is_compatible_with {
+}
+
+SimCard -(N)- has_format
+SimCard -(1,1)- has_ICCID
+SimCard -(1,2)- has_IMSI
+CellularNetwork -(1,1)- has_ITU_region
+CellularNetwork -(1,1)- has_frequency_band
+Phone -(1,N)- connects_to
+Phone -(0,2)- holds
+Phone -(0,N)- stores
+Contact -(0,N)- holds
+Contact -(0,1)- stores
+Contact -(0,1)- has_picture
+Contact -(1,1)- has_name
+Contact -(1,1)- has_phone_number
+Contact -(1,1)- has_email
+OperatingSystem -(1,1)- has_name
+OperatingSystem -(1,1)- has_version
+OperatingSystem -(1,1)- has_licence
+Phone -(1,1)- has_operating_system
+Application -(1,1)- has_name
+Application -(1,1)- has_version_number
+Application -(1,1)- has_url
+Phone_OperatingSystem -(0,N)- is_compatible_with
+
+@endchen

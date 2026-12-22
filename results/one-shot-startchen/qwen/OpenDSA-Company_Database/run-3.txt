@@ -1,0 +1,144 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Department {\n  DepartmentName <<key>>\n  ManagerSSN <<key>>\n  ManagerName\n  ManagerStartDate\n}\n\nentity Employee {\n  SSN <<key>>\n  Name\n  Address {\n    City\n    Street\n    Building\n  }\n  Salary\n  Birthdate\n}\n\nentity Project {\n  ProjectName\n  Duedate\n}\n\nentity Supplier {\n  SupplierID <<key>>\n  SupplierName\n  Speciallity\n}\n\nentity Part {\n  PartNo <<key>>\n  PartName\n}\n\nentity DepartmentControlsProject {\n  DepartmentName <<key>>\n  ProjectName\n}\n\nentity Supplies {\n  SupplierID <<key>>\n  PartNo <<key>>\n  ProjectName\n  Price\n}\n\nentity WorksOn {\n  EmployeeSSN <<key>>\n  ProjectName\n  HoursPerWeek\n}\n\nentity Supervises {\n  EmployeeSSN <<key>>\n  SupervisorSSN <<key>>\n}\n\nentity Child {\n  EmployeeSSN <<key>>\n  ChildName\n  Sex\n  Age\n  RelationshipToEmployee\n}\n\nrelationship manages {\n}\n\nDepartment -(1,1)- manages\nmanages -(1,1)- Employee\n\nrelationship controls {\n}\n\nDepartment -(1,N)- controls\ncontrols -(0,N)- Project\n\nrelationship supplies {\n}\n\nSupplies -(1,N)- supplies\nsupplies -(1,N)- Project\n\nrelationship works_on {\n}\n\nEmployee -(1,N)- works_on\nworks_on -(0,N)- Project\n\nrelationship supervises {\n}\n\nSupervises -(1,1)- supervises\nsupervises -(1,1)- Employee\n\nrelationship has {\n}\n\nEmployee -(0,N)- has\nhas -(1,N)- Child\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797552435,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 346,
+        "prompt_tokens": 945,
+        "total_tokens": 1291,
+        "prompt_tokens_details": {
+            "cached_tokens": 944
+        }
+    },
+    "id": "chatcmpl-Y1nLU1VIEk9Dh6TA2e0m3mTfO5Tw8sFi",
+    "timings": {
+        "cache_n": 944,
+        "prompt_n": 1,
+        "prompt_ms": 35.334,
+        "prompt_per_token_ms": 35.334,
+        "prompt_per_second": 28.30135280466406,
+        "predicted_n": 346,
+        "predicted_ms": 10359.935,
+        "predicted_per_token_ms": 30.028797101449275,
+        "predicted_per_second": 33.30136723830796
+    }
+}
+
+```uml
+@startchen
+
+entity Department {
+  DepartmentName <<key>>
+  ManagerSSN <<key>>
+  ManagerName
+  ManagerStartDate
+}
+
+entity Employee {
+  SSN <<key>>
+  Name
+  Address {
+    City
+    Street
+    Building
+  }
+  Salary
+  Birthdate
+}
+
+entity Project {
+  ProjectName
+  Duedate
+}
+
+entity Supplier {
+  SupplierID <<key>>
+  SupplierName
+  Speciallity
+}
+
+entity Part {
+  PartNo <<key>>
+  PartName
+}
+
+entity DepartmentControlsProject {
+  DepartmentName <<key>>
+  ProjectName
+}
+
+entity Supplies {
+  SupplierID <<key>>
+  PartNo <<key>>
+  ProjectName
+  Price
+}
+
+entity WorksOn {
+  EmployeeSSN <<key>>
+  ProjectName
+  HoursPerWeek
+}
+
+entity Supervises {
+  EmployeeSSN <<key>>
+  SupervisorSSN <<key>>
+}
+
+entity Child {
+  EmployeeSSN <<key>>
+  ChildName
+  Sex
+  Age
+  RelationshipToEmployee
+}
+
+relationship manages {
+}
+
+Department -(1,1)- manages
+manages -(1,1)- Employee
+
+relationship controls {
+}
+
+Department -(1,N)- controls
+controls -(0,N)- Project
+
+relationship supplies {
+}
+
+Supplies -(1,N)- supplies
+supplies -(1,N)- Project
+
+relationship works_on {
+}
+
+Employee -(1,N)- works_on
+works_on -(0,N)- Project
+
+relationship supervises {
+}
+
+Supervises -(1,1)- supervises
+supervises -(1,1)- Employee
+
+relationship has {
+}
+
+Employee -(0,N)- has
+has -(1,N)- Child
+
+@endchen
+```

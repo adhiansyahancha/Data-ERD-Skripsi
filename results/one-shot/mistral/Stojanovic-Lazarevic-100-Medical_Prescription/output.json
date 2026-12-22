@@ -1,0 +1,37 @@
+{
+    "EntityTypes": [
+        "Patient, normal",
+        "Doctor, normal",
+        "MedicineDrug, normal",
+        "Prescription, normal"
+    ],
+    "RelationshipTypes": [
+        "receives, normal",
+        "includes, normal"
+    ],
+    "assign": [
+        "Patient, receives, (0,N)",
+        "Prescription, receives, (1,N)",
+        "MedicineDrug, includes, (0,N)",
+        "Prescription, includes, (1,N)"
+    ],
+    "has_attribute": [
+        "Patient, FirstName, normal",
+        "Patient, LastName, normal",
+        "Patient, Address, normal",
+        "Patient, DateOfBirth, normal",
+        "Doctor, FirstName, normal",
+        "Doctor, LastName, normal",
+        "Doctor, Specialization, normal",
+        "MedicineDrug, ID, key",
+        "MedicineDrug, Name, normal",
+        "MedicineDrug, AdverseEffects, normal",
+        "MedicineDrug, Description, normal",
+        "Prescription, Date, normal"
+    ],
+    "has_attribute_prescription_medicineDrug": [
+        "Prescription, Dose, normal",
+        "Prescription, Frequency, normal",
+        "Prescription, Duration, normal"
+    ]
+}

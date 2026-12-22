@@ -5,32 +5,32 @@
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": "```uml\n@startchen\n\nentity SIMCard {\n  Format\n  ICCID <<key>>\n  IMSI <<key>>\n}\n\nentity CellularNetwork {\n  ITURegion <<key>>\n  FrequencyBand <<key>>\n}\n\nentity Phone {\n  IMEI <<multi>>\n}\n\nentity Contact {\n  Name\n  PhoneNumber\n  Email\n  Picture\n}\n\nentity OperatingSystem {\n  Name\n  Version\n  License\n}\n\nentity Application {\n  Name\n  VersionNumber\n  URL\n}\n\nrelationship connects_to {\n  Network\n}\n\nPhone -(0,2)- connects_to\nconnects_to -(1,N)- CellularNetwork\n\nPhone -(0,2)- holds\nholds -(0,2)- SIMCard\n\nSIMCard -(0,1)- stores\nstores -(0,1)- Contact\n\nPhone -(1,N)- has\nhas -(1,1)- OperatingSystem\n\nrelationship compatible_with {\n  OS\n  Phone\n}\n\ncompatible_with -(0,1)- Application\n\n@endchen\n```"
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"SimCard, normal\",\n        \"CellularNetwork, normal\",\n        \"Phone, normal\",\n        \"Contact, normal\",\n        \"OperatingSystem, normal\",\n        \"Application, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"has_format, normal\",\n        \"has_ICCID, normal\",\n        \"has_IMSI, normal\",\n        \"has_ITU_region, normal\",\n        \"has_frequency_band, normal\",\n        \"has_IMEI, normal\",\n        \"connects_to, normal\",\n        \"holds, normal\",\n        \"stores_in, normal\",\n        \"has_name, normal\",\n        \"has_version, normal\",\n        \"has_licence, normal\",\n        \"is_compatible_with, normal\"\n    ],\n    \"assign\": [\n        \"SimCard, has_format, (1,1)\",\n        \"SimCard, has_ICCID, (1,1)\",\n        \"SimCard, has_IMSI, (1,1)\",\n        \"CellularNetwork, has_ITU_region, (1,1)\",\n        \"CellularNetwork, has_frequency_band, (1,1)\",\n        \"Phone, has_IMEI, (0,2)\",\n        \"Phone, connects_to, (0,N)\",\n        \"Phone, holds, (0,2)\",\n        \"Contact, stores_in, (0,1)\",\n        \"Contact, stores_in, (1,1)\",\n        \"OperatingSystem, has_name, (1,1)\",\n        \"OperatingSystem, has_version, (1,1)\",\n        \"OperatingSystem, has_licence, (1,1)\",\n        \"Application, has_name, (1,1)\",\n        \"Application, has_version, (1,1)\",\n        \"Application, has_url, (1,1)\",\n        \"Application, is_compatible_with, (0,N)\"\n    ],\n    \"has_attribute\": [\n        \"SimCard, Format, normal\",\n        \"SimCard, ICCID, key\",\n        \"SimCard, IMSI, key\",\n        \"CellularNetwork, ITU_region, key\",\n        \"CellularNetwork, Frequency_band, key\",\n        \"Phone, IMEI, multi\",\n        \"Contact, Name, key\",\n        \"Contact, PhoneNumber, normal\",\n        \"Contact, Email, normal\",\n        \"Contact, Picture, normal\",\n        \"OperatingSystem, Name, key\",\n        \"OperatingSystem, Version, key\",\n        \"OperatingSystem, Licence, key\",\n        \"Application, Name, key\",\n        \"Application, Version, key\",\n        \"Application, URL, normal\"\n    ]\n}\n```"
             }
         }
     ],
-    "created": 1797428941,
+    "created": 1797513048,
     "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
     "system_fingerprint": "b12774-171527522",
     "object": "chat.completion",
     "usage": {
-        "completion_tokens": 201,
-        "prompt_tokens": 887,
-        "total_tokens": 1088,
+        "completion_tokens": 544,
+        "prompt_tokens": 1011,
+        "total_tokens": 1555,
         "prompt_tokens_details": {
-            "cached_tokens": 712
+            "cached_tokens": 1010
         }
     },
-    "id": "chatcmpl-WCeyfXyYoihnmV0ppTO5qflKfIYRYBCg",
+    "id": "chatcmpl-rCAPYIISWu0L4ln8SgEjoDrDEePGwv71",
     "timings": {
-        "cache_n": 712,
-        "prompt_n": 175,
-        "prompt_ms": 231.143,
-        "prompt_per_token_ms": 1.320817142857143,
-        "prompt_per_second": 757.10707224532,
-        "predicted_n": 201,
-        "predicted_ms": 5181.052,
-        "predicted_per_token_ms": 25.90526,
-        "predicted_per_second": 38.60219893566018
+        "cache_n": 1010,
+        "prompt_n": 1,
+        "prompt_ms": 34.489,
+        "prompt_per_token_ms": 34.489,
+        "prompt_per_second": 28.994751949897072,
+        "predicted_n": 544,
+        "predicted_ms": 17218.486,
+        "predicted_per_token_ms": 31.709918968692453,
+        "predicted_per_second": 31.53587371154467
     }
 }

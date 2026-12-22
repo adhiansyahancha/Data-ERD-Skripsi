@@ -1,0 +1,41 @@
+{
+    "EntityTypes": [
+        "Conference, normal",
+        "Session, normal",
+        "Room, normal",
+        "Speaker, normal",
+        "Participant, normal",
+        "Sponsor, normal"
+    ],
+    "RelationshipTypes": [
+        "publishes_program, normal",
+        "uses_room, normal",
+        "contributes_to, normal",
+        "schedules, normal",
+        "supports, normal",
+        "registers_for, normal"
+    ],
+    "assign": [
+        "Conference, publishes_program, (1,1)",
+        "Session, publishes_program, (1,1)",
+        "Room, uses_room, (0,N)",
+        "Session, uses_room, (0,8)",
+        "Speaker, contributes_to, (0,4)",
+        "Session, contributes_to, (0,3)",
+        "Participant, registers_for, (0,10)",
+        "Conference, supports, (0,20)",
+        "Conference, registers_for, (0,200)"
+    ],
+    "has_attribute": [
+        "Conference, Name, normal",
+        "Conference, StartDate, normal",
+        "Conference, EndDate, normal",
+        "Session, Title, normal",
+        "Session, StartTime, normal",
+        "Session, Place, normal",
+        "Room, RoomNo, normal",
+        "Speaker, Name, normal",
+        "Participant, Name, normal",
+        "Sponsor, Name, normal"
+    ]
+}

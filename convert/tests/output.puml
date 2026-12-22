@@ -1,0 +1,59 @@
+@startchen
+
+entity Conference {
+  Name
+  StartDate
+  EndDate
+}
+
+entity Session {
+  Title
+  StartTime
+  Place
+}
+
+entity Room {
+  RoomNo
+}
+
+entity Speaker {
+  Name
+}
+
+entity Participant {
+  Name
+}
+
+entity Sponsor {
+  Name
+}
+
+relationship publishes_program {
+}
+
+relationship uses_room {
+}
+
+relationship contributes_to {
+}
+
+relationship schedules {
+}
+
+relationship supports {
+}
+
+relationship registers_for {
+}
+
+Conference -(1,1)- publishes_program
+Session -(1,1)- publishes_program
+Room -(0,N)- uses_room
+Session -(0,8)- uses_room
+Speaker -(0,4)- contributes_to
+Session -(0,3)- contributes_to
+Participant -(0,10)- registers_for
+Conference -(0,20)- supports
+Conference -(0,200)- registers_for
+
+@endchen

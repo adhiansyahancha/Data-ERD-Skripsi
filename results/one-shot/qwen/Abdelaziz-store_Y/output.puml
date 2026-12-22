@@ -1,0 +1,34 @@
+@startchen
+
+entity Salesperson {
+  name <<key>>
+  ID <<key>>
+}
+
+entity Region {
+  name <<key>>
+  ID <<key>>
+}
+
+entity Commodity {
+  name
+  ID <<key>>
+}
+
+relationship sells {
+}
+
+relationship distributes {
+}
+
+relationship prices {
+}
+
+Salesperson -(1,N)- sells
+Commodity -(1,N)- sells
+Region -(1,1)- sells
+Salesperson -(0,N)- distributes
+Commodity -(1,1)- prices
+Region -(1,1)- prices
+
+@endchen

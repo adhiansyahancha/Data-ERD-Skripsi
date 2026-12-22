@@ -5,32 +5,32 @@
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": "```uml\n@startchen\n\nentity Manufacturer {\n  Name <<key>>\n  Location\n  History\n}\n\nentity Instrument {\n  SerialNumber <<key>>\n  ModelDesignation\n  YearOfProduction\n  Category <<key>>\n}\n\nentity Category {\n  Name <<key>>\n  Explanation\n}\n\nentity Maintenance {\n  Date\n  Description\n  Cost\n}\n\nrelationship creates {\n}\n\nrelationship belongs_to {\n}\n\nrelationship records {\n}\n\nManufacturer -(0,N)- creates\ncreates -(1,N)- Instrument\n\nInstrument -(1,1)- belongs_to\nbelongs_to -(1,N)- Category\n\nInstrument -(0,N)- records\nrecords -(1,N)- Maintenance\n\n@endchen\n```"
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"Manufacturer, normal\",\n        \"Instrument, normal\",\n        \"Category, normal\",\n        \"Maintenance, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"creates, normal\",\n        \"belongs_to, identifying\",\n        \"has_maintenance, identifying\"\n    ],\n    \"assign\": [\n        \"Manufacturer, creates, (0,N)\",\n        \"Instrument, belongs_to, (1,1)\",\n        \"Instrument, has_maintenance, (0,N)\",\n        \"Category, has_maintenance, (0,N)\"\n    ],\n    \"has_attribute\": [\n        \"Manufacturer, Name, key\",\n        \"Manufacturer, Location, normal\",\n        \"Manufacturer, History, normal\",\n        \"Instrument, SerialNumber, key\",\n        \"Instrument, ModelDesignation, normal\",\n        \"Instrument, YearOfProduction, normal\",\n        \"Category, Name, key\",\n        \"Category, Explanation, normal\",\n        \"Maintenance, Date, key\",\n        \"Maintenance, Description, normal\",\n        \"Maintenance, Cost, normal\"\n    ]\n}\n```"
             }
         }
     ],
-    "created": 1797459918,
+    "created": 1797513909,
     "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
     "system_fingerprint": "b12774-171527522",
     "object": "chat.completion",
     "usage": {
-        "completion_tokens": 135,
-        "prompt_tokens": 822,
-        "total_tokens": 957,
+        "completion_tokens": 222,
+        "prompt_tokens": 947,
+        "total_tokens": 1169,
         "prompt_tokens_details": {
-            "cached_tokens": 711
+            "cached_tokens": 946
         }
     },
-    "id": "chatcmpl-UangkUyRhRJhfm0B1ISduTUQlcCWn2Gx",
+    "id": "chatcmpl-hXy1EHYTQjjQeFWlKDDDeePXl87sylxz",
     "timings": {
-        "cache_n": 711,
-        "prompt_n": 111,
-        "prompt_ms": 174.472,
-        "prompt_per_token_ms": 1.5718198198198199,
-        "prompt_per_second": 636.2052363703058,
-        "predicted_n": 135,
-        "predicted_ms": 3812.484,
-        "predicted_per_token_ms": 28.451373134328357,
-        "predicted_per_second": 35.14768848865989
+        "cache_n": 946,
+        "prompt_n": 1,
+        "prompt_ms": 34.586,
+        "prompt_per_token_ms": 34.586,
+        "prompt_per_second": 28.913433181055918,
+        "predicted_n": 222,
+        "predicted_ms": 7224.903,
+        "predicted_per_token_ms": 32.69186877828054,
+        "predicted_per_second": 30.58864596521226
     }
 }

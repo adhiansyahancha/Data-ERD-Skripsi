@@ -1,0 +1,61 @@
+{
+    "EntityTypes": [
+        "User, normal",
+        "Tweet, normal",
+        "Hashtag, normal",
+        "Mention, normal",
+        "URL, normal",
+        "Location, normal"
+    ],
+    "RelationshipTypes": [
+        "follows, normal",
+        "likes, normal",
+        "retweets, normal"
+    ],
+    "assign": [
+        "User, follows, (0,N)",
+        "User, followed_by, (0,N)",
+        "Tweet, likes, (0,N)",
+        "Tweet, retweets, (0,N)",
+        "Tweet, retweeted_by, (0,N)",
+        "Tweet, has_hashtag, (0,N)",
+        "Tweet, mentioned_by, (0,N)",
+        "Tweet, contains_url, (0,N)",
+        "Tweet, created_in, (1,1)",
+        "Hashtag, used_in, (0,N)",
+        "Mention, mentioned_in, (0,N)",
+        "URL, short_form_of, (1,1)",
+        "URL, long_form_of, (1,1)",
+        "Location, is_location_of, (1,1)"
+    ],
+    "has_attribute": [
+        "User, id, key",
+        "User, name, normal",
+        "User, age, normal",
+        "User, screen_name, normal",
+        "User, followers_count, normal",
+        "User, friends_count, normal",
+        "User, statuses_count, normal",
+        "User, language, normal",
+        "User, profile_image_url, normal",
+        "User, created_at, normal",
+        "Tweet, id, key",
+        "Tweet, text, normal",
+        "Tweet, creation_date, normal",
+        "Tweet, language, normal",
+        "Tweet, like, multi",
+        "Tweet, like_count, normal",
+        "Tweet, retweet, multi",
+        "Tweet, retweet_count, normal",
+        "Tweet, parent_tweet, normal",
+        "Hashtag, text, key",
+        "Mention, user_mentioned, normal",
+        "URL, short_form, normal",
+        "URL, long_form, normal",
+        "Location, id, key",
+        "Location, latitude, normal",
+        "Location, longitude, normal",
+        "Location, city, normal",
+        "Location, country, normal"
+    ]
+}

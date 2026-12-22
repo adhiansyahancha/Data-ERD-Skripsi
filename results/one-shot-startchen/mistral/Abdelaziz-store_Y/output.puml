@@ -1,0 +1,24 @@
+@startchen
+
+entity Salesperson {
+  ID <<key>>
+  Name
+}
+entity Commodity {
+  ID <<key>>
+  Name
+}
+entity Region {
+  ID <<key>>
+}
+
+relationship sells_exclusively {
+  RegionID
+  Price
+}
+
+Salesperson -(1,1)- sells_exclusively
+sells_exclusively -(0,N)- Region
+sells_exclusively -(0,N)- Commodity
+
+@endchen

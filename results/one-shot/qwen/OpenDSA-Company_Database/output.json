@@ -1,0 +1,50 @@
+{
+    "EntityTypes": [
+        "Department, normal",
+        "Employee, normal",
+        "Project, normal",
+        "Supplier, normal",
+        "Part, normal",
+        "Address, normal",
+        "Child, normal"
+    ],
+    "RelationshipTypes": [
+        "manages, normal",
+        "controls, normal",
+        "supplies, normal",
+        "works_on, normal",
+        "works_for, normal",
+        "has_child, normal"
+    ],
+    "assign": [
+        "Department, manages, (0,1)",
+        "Employee, manages, (0,1)",
+        "Department, controls, (0,N)",
+        "Project, controls, (0,N)",
+        "Employee, works_for, (1,1)",
+        "Employee, works_on, (0,N)",
+        "Employee, has_child, (0,N)"
+    ],
+    "has_attribute": [
+        "Department, Name, key",
+        "Department, Phone, multi",
+        "Employee, SSN, key",
+        "Employee, Name, normal",
+        "Employee, Address, normal",
+        "Employee, Salary, normal",
+        "Employee, Birthdate, normal",
+        "Address, City, normal",
+        "Address, Street, normal",
+        "Address, Building, normal",
+        "Project, Name, key",
+        "Project, Duedate, normal",
+        "Supplier, ID, key",
+        "Supplier, Name, normal",
+        "Supplier, Specialty, normal",
+        "Part, Name, key",
+        "Part, PartNo, key",
+        "Part, Supplier, normal",
+        "Part, Project, normal",
+        "Part, Price, normal"
+    ]
+}

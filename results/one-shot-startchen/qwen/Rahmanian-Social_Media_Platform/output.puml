@@ -1,0 +1,91 @@
+@startchen
+
+entity User {
+  id <<key>>
+  name
+  age
+  screen_name
+  followers_count
+  friends_count
+  statuses_count
+  language
+  profile_image_url
+  created_at
+}
+
+entity Tweet {
+  id <<key>>
+  text
+  creation_date
+  language
+  like <<derived>>
+  like_count
+  retweet <<derived>>
+  retweet_count
+  parent_tweet_id
+  original_tweet_id
+}
+
+entity Hashtag {
+  text <<key>>
+}
+
+entity Location {
+  id <<key>>
+  latitude
+  longitude
+  city
+  country
+}
+
+entity URL {
+  short_url
+  long_url
+}
+
+entity Mention {
+  user_id <<key>>
+}
+
+relationship follows {
+  since
+}
+
+User -(0,N)- follows
+follows -(1,N)- User
+
+relationship contains {
+  tweet_id
+  hashtag_id
+}
+
+Tweet -(0,N)- contains
+contains -(1,N)- Hashtag
+
+relationship mentions {
+  user_id
+  tweet_id
+}
+
+Tweet -(0,N)- mentions
+mentions -(1,N)- User
+
+relationship located_in {
+}
+
+User -(1,1)- located_in
+located_in -(1,1)- Location
+
+relationship created_in {
+}
+
+Tweet -(1,1)- created_in
+created_in -(1,1)- Location
+
+relationship contains_url {
+}
+
+Tweet -(0,N)- contains_url
+contains_url -(0,N)- URL
+
+@endchen

@@ -1,0 +1,44 @@
+@startchen
+
+entity Car {
+  VehicleNumber <<key>>
+  AcquisitionDate
+  AcquisitionPrice
+  Color
+  CarType
+  Range
+}
+
+entity Location {
+  Name
+}
+
+entity Employee {
+  PersonnelNumber <<key>>
+  FirstName
+  LastName
+  DateOfBirth
+  HireDate
+}
+
+entity Customer {
+  CustomerName <<key>>
+  FirstName
+  LastName
+  DateOfBirth
+  RegistrationDate
+}
+
+relationship rented {
+}
+
+relationship supervises {
+}
+
+Car -(1,1)- rented
+Location -(1,N)- rented
+Employee -(0,1)- supervises
+Employee -(0,N)- supervised
+Employee -(1,1)- works_at
+
+@endchen

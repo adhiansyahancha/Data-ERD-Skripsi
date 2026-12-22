@@ -1,0 +1,26 @@
+{
+    "EntityTypes": [
+        "User, normal",
+        "Post, normal",
+        "Comment, normal"
+    ],
+    "RelationshipTypes": [
+        "writes, normal",
+        "replies_to, normal"
+    ],
+    "assign": [
+        "User, writes, (1,1)",
+        "Post, writes, (0,N)",
+        "Comment, writes, (1,1)",
+        "Comment, replies_to, (0,1)",
+        "Comment, replies_to, (1,1)"
+    ],
+    "has_attribute": [
+        "User, Username, normal",
+        "Post, Title, normal",
+        "Comment, CommentID, key",
+        "Comment, Content, normal",
+        "Comment, Timestamp, normal",
+        "Comment, ParentCommentID, key"
+    ]
+}

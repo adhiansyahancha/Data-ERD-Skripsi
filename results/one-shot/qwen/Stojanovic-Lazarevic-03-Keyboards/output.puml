@@ -1,0 +1,44 @@
+@startchen
+
+entity KeyboardModel {
+  ModelName
+  InternalCode
+  ReleaseYear
+}
+
+entity SizeDescription {
+  Label
+  KeyCountRange
+  LayoutStyle
+}
+
+entity Switch {
+  Name
+  ActuationForce
+  TactileBehavior
+}
+
+entity AdditionalCharacteristics {
+  CaseMaterial
+  MountingStyle
+  SoundProfile
+}
+
+relationship described_by {
+}
+
+relationship equipped_with {
+}
+
+relationship described_by {
+}
+
+relationship documented {
+}
+
+KeyboardModel -(1,1)- described_by
+KeyboardModel -(1,1)- equipped_with
+Switch -(1,1)- described_by
+KeyboardModel -(0,N)- documented
+
+@endchen

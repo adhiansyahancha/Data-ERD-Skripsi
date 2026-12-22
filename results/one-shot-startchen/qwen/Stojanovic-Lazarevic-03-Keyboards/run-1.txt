@@ -1,0 +1,72 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity KeyboardModel {\n  ModelName\n  InternalCode\n  ReleaseYear <<key>>\n}\n\nentity SizeDescription {\n  Label\n  KeyCountRange\n  LayoutStyle\n}\n\nentity Switch {\n  SwitchName\n  ActuationForce\n  TactileBehavior\n}\n\nrelationship equipped_with {\n}\n\nrelationship described_by {\n}\n\nKeyboardModel -(0,1)- equipped_with\nequipped_with -(1,1)- Switch\n\nKeyboardModel -(0,N)- described_by\ndescribed_by -(0,N)- SizeDescription\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797552891,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 116,
+        "prompt_tokens": 819,
+        "total_tokens": 935,
+        "prompt_tokens_details": {
+            "cached_tokens": 818
+        }
+    },
+    "id": "chatcmpl-DaDgjVTvYeSYaiJ2PitpndyT2YhjyENu",
+    "timings": {
+        "cache_n": 818,
+        "prompt_n": 1,
+        "prompt_ms": 33.557,
+        "prompt_per_token_ms": 33.557,
+        "prompt_per_second": 29.800041720058406,
+        "predicted_n": 116,
+        "predicted_ms": 3490.241,
+        "predicted_per_token_ms": 30.349921739130433,
+        "predicted_per_second": 32.94901412252048
+    }
+}
+
+```uml
+@startchen
+
+entity KeyboardModel {
+  ModelName
+  InternalCode
+  ReleaseYear <<key>>
+}
+
+entity SizeDescription {
+  Label
+  KeyCountRange
+  LayoutStyle
+}
+
+entity Switch {
+  SwitchName
+  ActuationForce
+  TactileBehavior
+}
+
+relationship equipped_with {
+}
+
+relationship described_by {
+}
+
+KeyboardModel -(0,1)- equipped_with
+equipped_with -(1,1)- Switch
+
+KeyboardModel -(0,N)- described_by
+described_by -(0,N)- SizeDescription
+
+@endchen
+```

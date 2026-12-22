@@ -1,0 +1,62 @@
+{
+    "EntityTypes": [
+        "SimCard, normal",
+        "CellularNetwork, normal",
+        "Phone, normal",
+        "Contact, normal",
+        "OperatingSystem, normal",
+        "Application, normal"
+    ],
+    "RelationshipTypes": [
+        "has_format, normal",
+        "has_ICCID, normal",
+        "has_IMSI, normal",
+        "connects_to, normal",
+        "holds, normal",
+        "stores, normal",
+        "has_picture, normal",
+        "has_name, normal",
+        "has_version, normal",
+        "has_licence, normal",
+        "is_compatible_with, normal"
+    ],
+    "assign": [
+        "SimCard, has_format, (N)",
+        "SimCard, has_ICCID, (1,1)",
+        "SimCard, has_IMSI, (1,2)",
+        "CellularNetwork, has_ITU_region, (1,1)",
+        "CellularNetwork, has_frequency_band, (1,1)",
+        "Phone, connects_to, (1,N)",
+        "Phone, holds, (0,2)",
+        "Phone, stores, (0,N)",
+        "Contact, holds, (0,N)",
+        "Contact, stores, (0,1)",
+        "Contact, has_picture, (0,1)",
+        "Contact, has_name, (1,1)",
+        "Contact, has_phone_number, (1,1)",
+        "Contact, has_email, (1,1)",
+        "OperatingSystem, has_name, (1,1)",
+        "OperatingSystem, has_version, (1,1)",
+        "OperatingSystem, has_licence, (1,1)",
+        "Phone, has_operating_system, (1,1)",
+        "Application, has_name, (1,1)",
+        "Application, has_version_number, (1,1)",
+        "Application, has_url, (1,1)",
+        "Phone_OperatingSystem, is_compatible_with, (0,N)"
+    ],
+    "has_attribute": [
+        "SimCard, Format, normal",
+        "CellularNetwork, ITU_region, normal",
+        "CellularNetwork, Frequency_band, normal",
+        "Phone, IMEI_number, normal",
+        "Contact, Name, normal",
+        "Contact, Phone_number, normal",
+        "Contact, Email, normal",
+        "OperatingSystem, Name, normal",
+        "OperatingSystem, Version, normal",
+        "OperatingSystem, Licence, normal",
+        "Application, Name, normal",
+        "Application, Version_number, normal",
+        "Application, URL, normal"
+    ]
+}

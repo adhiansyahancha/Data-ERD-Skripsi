@@ -1,0 +1,62 @@
+@startchen
+
+entity Conference {
+  Name <<key>>
+}
+
+entity Program {
+  Title
+}
+
+entity Session {
+  Title
+  StartingTime
+  SpeakerCount <<key>>
+}
+
+entity Room {
+  Size
+}
+
+entity Speaker {
+  Name <<key>>
+}
+
+entity Participant {
+  ID <<key>>
+}
+
+entity Sponsor {
+  Name <<key>>
+}
+
+relationship publishes {
+}
+
+relationship contains {
+}
+
+relationship scheduled_in {
+}
+
+relationship shows_in {
+}
+
+relationship organized_by {
+}
+
+relationship supports {
+}
+
+relationship selects {
+}
+
+Conference -(1,1)- publishes
+Program -(5,50)- contains
+Session -(1,1)- scheduled_in
+Session -(1,1)- shows_in
+Session -(1,3)- organized_by
+Participant -(0,10)- selects
+Conference -(0,20)- supports
+
+@endchen

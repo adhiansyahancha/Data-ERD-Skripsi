@@ -1,0 +1,59 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"Employee, normal\",\n        \"Project, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"leads, identifying\"\n    ],\n    \"assign\": [\n        \"Employee, leads, (0,N)\",\n        \"Project, leads, (1,1)\"\n    ],\n    \"has_attribute\": [\n        \"Employee, Name, key\",\n        \"Project, Name, key\",\n        \"Project, Start, normal\",\n        \"Project, End, normal\",\n        \"Project, Budget, normal\"\n    ]\n}\n```"
+            }
+        }
+    ],
+    "created": 1797513273,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 881,
+        "total_tokens": 998,
+        "prompt_tokens_details": {
+            "cached_tokens": 880
+        }
+    },
+    "id": "chatcmpl-0SRulYHD3UDX9TLsq9N2bYuWveS3M5xN",
+    "timings": {
+        "cache_n": 880,
+        "prompt_n": 1,
+        "prompt_ms": 34.156,
+        "prompt_per_token_ms": 34.156,
+        "prompt_per_second": 29.277432954678535,
+        "predicted_n": 117,
+        "predicted_ms": 3678.378,
+        "predicted_per_token_ms": 31.710155172413796,
+        "predicted_per_second": 31.535638806017214
+    }
+}
+
+```json
+{
+    "EntityTypes": [
+        "Employee, normal",
+        "Project, normal"
+    ],
+    "RelationshipTypes": [
+        "leads, identifying"
+    ],
+    "assign": [
+        "Employee, leads, (0,N)",
+        "Project, leads, (1,1)"
+    ],
+    "has_attribute": [
+        "Employee, Name, key",
+        "Project, Name, key",
+        "Project, Start, normal",
+        "Project, End, normal",
+        "Project, Budget, normal"
+    ]
+}
+```

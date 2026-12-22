@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Patient {\n  FirstName\n  LastName\n  Address\n  DateOfBirth <<key>>\n}\n\nentity Doctor {\n  FirstName\n  LastName\n  Specialization\n}\n\nentity MedicineDrug {\n  DrugID <<key>>\n  DrugName\n  AdverseEffects\n  Description\n}\n\nentity Prescription {\n  PrescriptionDate\n}\n\nrelationship receives {\n}\n\nrelationship includes {\n  Dose\n  Frequency\n  Duration\n}\n\nPatient -(0,1)- receives\nreceives -(1,N)- Prescription\n\nPrescription -(0,N)- includes\nincludes -(0,N)- MedicineDrug\n\nMedicineDrug -(0,N)- includes\nincludes -(1,N)- Prescription\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797552980,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 142,
+        "prompt_tokens": 819,
+        "total_tokens": 961,
+        "prompt_tokens_details": {
+            "cached_tokens": 818
+        }
+    },
+    "id": "chatcmpl-SSTqNlTvrTTIoQQDq4IPK9TnIv8diU4R",
+    "timings": {
+        "cache_n": 818,
+        "prompt_n": 1,
+        "prompt_ms": 33.512,
+        "prompt_per_token_ms": 33.512,
+        "prompt_per_second": 29.840057292910004,
+        "predicted_n": 142,
+        "predicted_ms": 4265.961,
+        "predicted_per_token_ms": 30.25504255319149,
+        "predicted_per_second": 33.05234154742624
+    }
+}

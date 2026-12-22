@@ -1,0 +1,38 @@
+{
+    "EntityTypes": [
+        "Car, normal",
+        "Location, normal",
+        "Employee, normal",
+        "Customer, normal"
+    ],
+    "RelationshipTypes": [
+        "rented, normal",
+        "supervises, normal"
+    ],
+    "assign": [
+        "Car, rented, (1,1)",
+        "Location, rented, (1,N)",
+        "Employee, supervises, (0,1)",
+        "Employee, supervised, (0,N)",
+        "Employee, works_at, (1,1)"
+    ],
+    "has_attribute": [
+        "Car, VehicleNumber, key",
+        "Car, AcquisitionDate, normal",
+        "Car, AcquisitionPrice, normal",
+        "Car, Color, normal",
+        "Car, CarType, normal",
+        "Car, Range, normal",
+        "Location, Name, normal",
+        "Employee, PersonnelNumber, key",
+        "Employee, FirstName, normal",
+        "Employee, LastName, normal",
+        "Employee, DateOfBirth, normal",
+        "Employee, HireDate, normal",
+        "Customer, CustomerName, key",
+        "Customer, FirstName, normal",
+        "Customer, LastName, normal",
+        "Customer, DateOfBirth, normal",
+        "Customer, RegistrationDate, normal"
+    ]
+}

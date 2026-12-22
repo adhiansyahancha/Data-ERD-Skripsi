@@ -1,0 +1,24 @@
+{
+    "EntityTypes": [
+        "Driver, normal",
+        "Vehicle, normal"
+    ],
+    "RelationshipTypes": [
+        "operates, normal"
+    ],
+    "assign": [
+        "Driver, operates, (1,1)",
+        "Vehicle, operates, (1,1)"
+    ],
+    "has_attribute": [
+        "Driver, DriverLicense, key",
+        "Driver, FirstName, normal",
+        "Driver, LastName, normal",
+        "Vehicle, LicensePlateNumber, key",
+        "Vehicle, VIN, key",
+        "Vehicle, Year, normal",
+        "Vehicle, Color, normal",
+        "Vehicle, Make, normal",
+        "Vehicle, Model, normal"
+    ]
+}

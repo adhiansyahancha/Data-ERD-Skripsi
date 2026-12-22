@@ -1,0 +1,32 @@
+{
+    "EntityTypes": [
+        "Manufacturer, normal",
+        "Instrument, normal",
+        "Category, normal",
+        "Maintenance, weak"
+    ],
+    "RelationshipTypes": [
+        "creates, identifying",
+        "belongs_to, normal",
+        "undergoes_maintenance, normal"
+    ],
+    "assign": [
+        "Manufacturer, creates, (1,1)",
+        "Instrument, belongs_to, (1,1)",
+        "Instrument, undergoes_maintenance, (0,N)",
+        "Category, belongs_to, (1,1)"
+    ],
+    "has_attribute": [
+        "Manufacturer, Name, normal",
+        "Manufacturer, Location, normal",
+        "Manufacturer, History, multi",
+        "Instrument, SerialNumber, key",
+        "Instrument, ModelDesignation, normal",
+        "Instrument, YearOfProduction, normal",
+        "Category, Name, normal",
+        "Category, Explanation, normal",
+        "Maintenance, Date, normal",
+        "Maintenance, Description, normal",
+        "Maintenance, Cost, normal"
+    ]
+}

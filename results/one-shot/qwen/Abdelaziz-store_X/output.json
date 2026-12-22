@@ -1,0 +1,25 @@
+{
+    "EntityTypes": [
+        "Salesperson, normal",
+        "Commodity, normal",
+        "Region, normal"
+    ],
+    "RelationshipTypes": [
+        "sells, normal",
+        "sets_price, normal"
+    ],
+    "assign": [
+        "Salesperson, sells, (0,N)",
+        "Commodity, sells, (0,N)",
+        "Salesperson, sets_price, (0,N)",
+        "Commodity, sets_price, (0,N)"
+    ],
+    "has_attribute": [
+        "Salesperson, Name, normal",
+        "Salesperson, ID, key",
+        "Commodity, Name, normal",
+        "Commodity, ID, key",
+        "Region, Name, normal",
+        "Region, ID, key"
+    ]
+}

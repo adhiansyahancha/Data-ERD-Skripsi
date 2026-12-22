@@ -1,0 +1,97 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"Car, normal\",\n        \"Location, normal\",\n        \"Employee, normal\",\n        \"Customer, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"has_vehicle_number, normal\",\n        \"acquired_on, normal\",\n        \"acquisition_price, normal\",\n        \"color, normal\",\n        \"car_type, normal\",\n        \"range, normal\",\n        \"rented_at, normal\",\n        \"works_at, normal\",\n        \"supervises, normal\",\n        \"registered_as, normal\",\n        \"rents, normal\",\n        \"rented_from, normal\",\n        \"rented_to, normal\"\n    ],\n    \"assign\": [\n        \"Car, has_vehicle_number, (1,1)\",\n        \"Car, acquired_on, (1,1)\",\n        \"Car, acquisition_price, (1,1)\",\n        \"Car, color, (1,1)\",\n        \"Car, car_type, (1,1)\",\n        \"Car, range, (1,1)\",\n        \"Car, rented_at, (1,1)\",\n        \"Location, rented_at, (1,1)\",\n        \"Employee, works_at, (1,1)\",\n        \"Employee, supervises, (1,0)\",\n        \"Customer, registered_as, (1,1)\",\n        \"Car, rents, (0,N)\",\n        \"Car, rented_from, (1,1)\",\n        \"Car, rented_to, (1,1)\"\n    ],\n    \"has_attribute\": [\n        \"Car, VehicleNumber, key\",\n        \"Car, AcquisitionDate, key\",\n        \"Car, AcquisitionPrice, normal\",\n        \"Car, Color, normal\",\n        \"Car, CarType, normal\",\n        \"Car, Range, normal\",\n        \"Location, Name, key\",\n        \"Employee, PersonnelNumber, key\",\n        \"Employee, FirstName, normal\",\n        \"Employee, LastName, normal\",\n        \"Employee, DateOfBirth, normal\",\n        \"Employee, HireDate, normal\",\n        \"Customer, FirstName, normal\",\n        \"Customer, LastName, normal\",\n        \"Customer, DateOfBirth, normal\",\n        \"Customer, RegistrationDate, normal\",\n        \"Customer, CustomerName, key\"\n    ]\n}\n```"
+            }
+        }
+    ],
+    "created": 1797513830,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 469,
+        "prompt_tokens": 1110,
+        "total_tokens": 1579,
+        "prompt_tokens_details": {
+            "cached_tokens": 1109
+        }
+    },
+    "id": "chatcmpl-Ku6e5zTIry8A1aHWDWsSCsATu5J7zIw5",
+    "timings": {
+        "cache_n": 1109,
+        "prompt_n": 1,
+        "prompt_ms": 35.037,
+        "prompt_per_token_ms": 35.037,
+        "prompt_per_second": 28.541256386106117,
+        "predicted_n": 469,
+        "predicted_ms": 14905.072,
+        "predicted_per_token_ms": 31.848444444444446,
+        "predicted_per_second": 31.39870776873805
+    }
+}
+
+```json
+{
+    "EntityTypes": [
+        "Car, normal",
+        "Location, normal",
+        "Employee, normal",
+        "Customer, normal"
+    ],
+    "RelationshipTypes": [
+        "has_vehicle_number, normal",
+        "acquired_on, normal",
+        "acquisition_price, normal",
+        "color, normal",
+        "car_type, normal",
+        "range, normal",
+        "rented_at, normal",
+        "works_at, normal",
+        "supervises, normal",
+        "registered_as, normal",
+        "rents, normal",
+        "rented_from, normal",
+        "rented_to, normal"
+    ],
+    "assign": [
+        "Car, has_vehicle_number, (1,1)",
+        "Car, acquired_on, (1,1)",
+        "Car, acquisition_price, (1,1)",
+        "Car, color, (1,1)",
+        "Car, car_type, (1,1)",
+        "Car, range, (1,1)",
+        "Car, rented_at, (1,1)",
+        "Location, rented_at, (1,1)",
+        "Employee, works_at, (1,1)",
+        "Employee, supervises, (1,0)",
+        "Customer, registered_as, (1,1)",
+        "Car, rents, (0,N)",
+        "Car, rented_from, (1,1)",
+        "Car, rented_to, (1,1)"
+    ],
+    "has_attribute": [
+        "Car, VehicleNumber, key",
+        "Car, AcquisitionDate, key",
+        "Car, AcquisitionPrice, normal",
+        "Car, Color, normal",
+        "Car, CarType, normal",
+        "Car, Range, normal",
+        "Location, Name, key",
+        "Employee, PersonnelNumber, key",
+        "Employee, FirstName, normal",
+        "Employee, LastName, normal",
+        "Employee, DateOfBirth, normal",
+        "Employee, HireDate, normal",
+        "Customer, FirstName, normal",
+        "Customer, LastName, normal",
+        "Customer, DateOfBirth, normal",
+        "Customer, RegistrationDate, normal",
+        "Customer, CustomerName, key"
+    ]
+}
+```

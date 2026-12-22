@@ -1,92 +1,77 @@
-# Teks deskripsi
+# Descriptions
 
 The company is organized into departments. Each department has a unique name, phone (each department may has more than one phone number), and an employee who manages the department. We keep track of the start date of the department manager. Each department controls a number of projects. Each project has a name, Duedate to be finished. Projects may have same names but in different locations. There are suppliers that supply specific parts for each project. The price of each part supplied for specific project by specific supplier should be stored.  Each part has name and identified by its no.. Suppliers have Ids, names and speciallity.  We store each employee's social security number, name, address, salary, and birthdate. Employee address should specify city, street & building. Each employee works for one department but may work on several projects. We keep track of the number of hours per week that an employee currently works on each project. We also keep track of the direct supervisor of each employee. Each employee may have a number of children. For each child, we keep track of their name, sex, age, and relationship to employee.
 
-# ERD Acuan
+# Reference solution
 
-```uml
-@startchen
-
-entity Employee {
-  Name
-  SSN <<key>>
-  Salary
-  Address {
-  City
-  Street
-  Building
-  }
+```json
+{
+  "EntityTypes": [
+    "Employee, normal",
+    "Department, normal",
+    "Project, normal",
+    "Supplier, normal",
+    "Part, normal",
+    "Child, weak"
+  ],
+  "RelationshipTypes": [
+    "manage, normal",
+    "works_at, normal",
+    "execute, normal",
+    "supervise, normal",
+    "control, normal",
+    "supply, normal",
+    "has, identifying"
+  ],
+  "assign": [
+    "Employee, manage, (1,1)",
+    "Department, manage, (1,1)",
+    "Employee, works_at, (1,1)",
+    "Department, works_at, (0,N)",
+    "Employee, execute, (0,N)",
+    "Project, execute, (0,N)",
+    "Employee, supervise, (0,1)",
+    "Employee, supervise, (0,N)",
+    "Department, control, (0,N)",
+    "Project, control, (0,1)",
+    "Supplier, supply, (0,N)",
+    "Part, supply, (0,N)",
+    "Project, supply, (0,N)",
+    "Employee, has, (1,N)",
+    "Child, has, (1,1)"
+  ],
+  "has_attribute": [
+    "Employee, Name, normal",
+    "Employee, SSN, key",
+    "Employee, Salary, normal",
+    "Employee, Address, composite",
+    "Employee, Address->City, normal",
+    "Employee, Address->Street, normal",
+    "Employee, Address->Building, normal",
+    "Department, Name, normal",
+    "Department, Phone, multi",
+    "Department, NumberOfEmployee, derived",
+    "Project, Name, key",
+    "Project, Location, key",
+    "Project, DueTime, normal",
+    "Supplier, ID, key",
+    "Supplier, Name, normal",
+    "Supplier, Speciality, normal",
+    "Part, No, key",
+    "Part, Name, normal",
+    "Child, Name, normal",
+    "Child, Age, normal",
+    "Child, Sex, normal",
+    "manage, StartDate, normal",
+    "execute, Hours, normal",
+    "supply, Price, normal"
+  ]
 }
-entity Department {
-  Name
-  Phone <<multi>>
-  NumberOfEmployee <<derived>>
-}
-entity Project {
-  Name <<key>>
-  Location <<key>>
-  DueTime
-}
-entity Supplier {
-  ID <<key>>
-  Name
-  Speciality
-}
-entity Part {
-  No <<key>>
-  Name
-}
-entity Child <<weak>> {
-  Name
-  Age
-  Sex
-}
-
-relationship manage {
-}
-relationship works_at {
-}
-relationship execute {
-}
-relationship supervise {
-}
-relationship control {
-}
-relationship supply {
-  Price
-}
-relationship has <<identifying>> {
-}
-
-Employee =1= manage
-manage =1= Department
-
-Employee -N- works_at
-works_at -1- Department
-
-Employee -N- execute
-execute -N- Project
-
-Employee -1- supervise
-supervise -N- Employee
-
-Department -1- control
-control -N- Project
-
-Supplier -N- supply
-Part -N- supply
-Project -N- supply
-
-Employee -1- has
-has -N- Child
-
-@endchen
 ```
 
 # Catatan
-(Konteks verbatim di bawah).
 
-How to Draw ER Diagrams ? Follow the below points to know how to go about creating an ER.
+How to Draw ER Diagrams? Follow the below points to know how to go about creating an ER.
 * Identify all the entities in the system.
 * An entity should appear only once in a particular diagram.
 * Choose a specific notation to follow. (e.g. Chen notation used here)
@@ -103,6 +88,6 @@ Try solving the given example following the above steps for ERD creation. Try to
 
 Company Databaes Example: Requirements are oversimplified for illustrative purposes
 
-# Lisensi
+# Usage terms
 
-[OpenDSA Project Contributors](https://opendsa-server.cs.vt.edu/ODSA/Books/Database/html/ERDExapmle.html) mengizinkan di bawah [MIT License](https://opendsa-server.cs.vt.edu/ODSA/lib/license.html)
+[OpenDSA Project Contributors](https://opendsa-server.cs.vt.edu/ODSA/Books/Database/html/ERDExapmle.html) granted them under [MIT License](https://opendsa-server.cs.vt.edu/ODSA/lib/license.html)

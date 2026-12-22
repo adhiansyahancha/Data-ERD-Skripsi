@@ -1,0 +1,68 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity Hotel {\n  HotelID <<key>>\n}\n\nentity Room {\n  RoomNumber\n  HotelID <<key>>\n}\n\nrelationship part_of {\n}\n\nrelationship books {\n}\n\nHotel -(1,N)- part_of\npart_of -(1,1)- Room\n\nRoom -(0,N)- books\nbooks -(0,N)- Guest\n\nentity Guest {\n  GuestID <<key>>\n  Name\n}\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797552008,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 770,
+        "total_tokens": 859,
+        "prompt_tokens_details": {
+            "cached_tokens": 769
+        }
+    },
+    "id": "chatcmpl-JlEo6oSqw9tnitZMDBSUBYb41f4dIN3c",
+    "timings": {
+        "cache_n": 769,
+        "prompt_n": 1,
+        "prompt_ms": 32.67,
+        "prompt_per_token_ms": 32.67,
+        "prompt_per_second": 30.609121518212426,
+        "predicted_n": 89,
+        "predicted_ms": 2578.721,
+        "predicted_per_token_ms": 29.30364772727273,
+        "predicted_per_second": 34.12544435788129
+    }
+}
+
+```uml
+@startchen
+
+entity Hotel {
+  HotelID <<key>>
+}
+
+entity Room {
+  RoomNumber
+  HotelID <<key>>
+}
+
+relationship part_of {
+}
+
+relationship books {
+}
+
+Hotel -(1,N)- part_of
+part_of -(1,1)- Room
+
+Room -(0,N)- books
+books -(0,N)- Guest
+
+entity Guest {
+  GuestID <<key>>
+  Name
+}
+
+@endchen
+```

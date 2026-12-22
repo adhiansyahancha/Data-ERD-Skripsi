@@ -1,0 +1,45 @@
+@startchen
+
+entity User {
+  UserID <<key>>
+  Username
+  Password
+}
+
+entity Post {
+  PostID <<key>>
+  Title
+  Content
+  PublicationTime
+  ParentPostID <<derived>>
+}
+
+entity Comment {
+  CommentID <<key>>
+  Text
+  PublicationTime
+  UserID <<key>>
+  ParentCommentID <<derived>>
+}
+
+relationship writes {
+}
+relationship replies {
+}
+
+User -(1,N)- writes
+writes -(1,N)- Post
+
+Post -(0,N)- replies
+replies -(0,1)- Comment
+
+Comment -(0,N)- replies
+replies -(1,N)- Comment
+
+Comment -(0,1)- replies_to
+replies_to -(0,N)- Comment
+
+Comment -(0,1)- is_parent_of
+is_parent_of -(0,N)- Comment
+
+@endchen

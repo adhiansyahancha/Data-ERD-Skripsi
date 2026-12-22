@@ -5,32 +5,32 @@
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": "```uml\n@startchen\n\nentity Car {\n  VehicleNumber <<key>>\n  AcquisitionDate\n  AcquisitionPrice\n  Color\n  CarType\n  Range\n}\n\nentity RentalLocation {\n  Name <<key>>\n}\n\nentity Employee {\n  PersonnelNumber <<key>>\n  FirstName\n  LastName\n  DateOfBirth\n  HireDate\n  Supervisor <<weak>>\n}\n\nrelationship assigned_to {\n  EmployeeNumber\n  Supervises\n}\n\nentity Customer {\n  FirstName\n  LastName\n  DateOfBirth\n  RegistrationDate\n  CustomerName <<key>>\n}\n\nrelationship rents {\n  RentalDate\n  DueDate\n}\n\nCar -(0,N)- assigned_to\nassigned_to -(1,N)- RentalLocation\n\nEmployee -(1,N)- assigned_to\nassigned_to -(1,N)- RentalLocation\n\nCustomer -(0,N)- rents\nrents -(1,N)- Car\n\n@endchen\n```"
+                "content": "```json\n{\n    \"EntityTypes\": [\n        \"Car, normal\",\n        \"Location, normal\",\n        \"Employee, normal\",\n        \"Customer, normal\"\n    ],\n    \"RelationshipTypes\": [\n        \"has_vehicle_number, normal\",\n        \"acquired_on, normal\",\n        \"acquisition_price, normal\",\n        \"color, normal\",\n        \"car_type, normal\",\n        \"range, normal\",\n        \"rented_at, normal\",\n        \"works_at, normal\",\n        \"supervises, normal\",\n        \"registered_as, normal\",\n        \"rents, normal\",\n        \"rented_from, normal\",\n        \"rented_to, normal\"\n    ],\n    \"assign\": [\n        \"Car, has_vehicle_number, (1,1)\",\n        \"Car, acquired_on, (1,1)\",\n        \"Car, acquisition_price, (1,1)\",\n        \"Car, color, (1,1)\",\n        \"Car, car_type, (1,1)\",\n        \"Car, range, (1,1)\",\n        \"Car, rented_at, (1,1)\",\n        \"Location, rented_at, (1,1)\",\n        \"Employee, works_at, (1,1)\",\n        \"Employee, supervises, (1,0)\",\n        \"Customer, registered_as, (1,1)\",\n        \"Car, rents, (0,N)\",\n        \"Car, rented_from, (1,1)\",\n        \"Car, rented_to, (1,1)\"\n    ],\n    \"has_attribute\": [\n        \"Car, VehicleNumber, key\",\n        \"Car, AcquisitionDate, key\",\n        \"Car, AcquisitionPrice, normal\",\n        \"Car, Color, normal\",\n        \"Car, CarType, normal\",\n        \"Car, Range, normal\",\n        \"Location, Name, key\",\n        \"Employee, PersonnelNumber, key\",\n        \"Employee, FirstName, normal\",\n        \"Employee, LastName, normal\",\n        \"Employee, DateOfBirth, normal\",\n        \"Employee, HireDate, normal\",\n        \"Customer, FirstName, normal\",\n        \"Customer, LastName, normal\",\n        \"Customer, DateOfBirth, normal\",\n        \"Customer, RegistrationDate, normal\",\n        \"Customer, CustomerName, key\"\n    ]\n}\n```"
             }
         }
     ],
-    "created": 1797459627,
+    "created": 1797513830,
     "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
     "system_fingerprint": "b12774-171527522",
     "object": "chat.completion",
     "usage": {
-        "completion_tokens": 177,
-        "prompt_tokens": 985,
-        "total_tokens": 1162,
+        "completion_tokens": 469,
+        "prompt_tokens": 1110,
+        "total_tokens": 1579,
         "prompt_tokens_details": {
-            "cached_tokens": 711
+            "cached_tokens": 1109
         }
     },
-    "id": "chatcmpl-xYOrpXWT2WCSZEpkKXSXfXYm4APxCsvQ",
+    "id": "chatcmpl-Ku6e5zTIry8A1aHWDWsSCsATu5J7zIw5",
     "timings": {
-        "cache_n": 711,
-        "prompt_n": 274,
-        "prompt_ms": 330.096,
-        "prompt_per_token_ms": 1.2047299270072993,
-        "prompt_per_second": 830.0615578498376,
-        "predicted_n": 177,
-        "predicted_ms": 5096.579,
-        "predicted_per_token_ms": 28.957835227272724,
-        "predicted_per_second": 34.532968094873056
+        "cache_n": 1109,
+        "prompt_n": 1,
+        "prompt_ms": 35.037,
+        "prompt_per_token_ms": 35.037,
+        "prompt_per_second": 28.541256386106117,
+        "predicted_n": 469,
+        "predicted_ms": 14905.072,
+        "predicted_per_token_ms": 31.848444444444446,
+        "predicted_per_second": 31.39870776873805
     }
 }

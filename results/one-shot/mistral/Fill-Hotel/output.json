@@ -1,0 +1,24 @@
+{
+    "EntityTypes": [
+        "Hotel, normal",
+        "Room, normal",
+        "Guest, normal"
+    ],
+    "RelationshipTypes": [
+        "has, normal",
+        "books, normal"
+    ],
+    "assign": [
+        "Hotel, has, (1,N)",
+        "Room, has, (1,N)",
+        "Hotel, books, (0,N)",
+        "Room, books, (0,N)",
+        "Guest, books, (0,N)"
+    ],
+    "has_attribute": [
+        "Hotel, Name, normal",
+        "Room, RoomNumber, normal",
+        "Guest, Name, normal",
+        "Guest, ID, key"
+    ]
+}

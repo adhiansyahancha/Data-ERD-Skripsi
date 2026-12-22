@@ -1,0 +1,63 @@
+@startchen
+
+entity KeyboardModel {
+  ModelName
+  InternalCode <<key>>
+  ReleaseYear
+}
+
+entity Size {
+  Label
+  KeyCountRange
+  LayoutStyle
+}
+
+entity Switch {
+  Name
+  ActuationForce
+  TactileBehavior
+}
+
+entity Material {
+  Name
+}
+
+entity MountingStyle {
+  Name
+}
+
+entity SoundProfile {
+  Name
+}
+
+relationship has_size {
+}
+
+relationship uses_switch {
+}
+
+relationship has_material {
+}
+
+relationship has_mounting_style {
+}
+
+relationship has_sound_profile {
+}
+
+KeyboardModel -(1,N)- has_size
+has_size -(1,N)- Size
+
+KeyboardModel -(1,N)- uses_switch
+uses_switch -(1,N)- Switch
+
+KeyboardModel -(0,1)- has_material
+has_material -(0,N)- Material
+
+KeyboardModel -(0,1)- has_mounting_style
+has_mounting_style -(0,N)- MountingStyle
+
+KeyboardModel -(0,1)- has_sound_profile
+has_sound_profile -(0,N)- SoundProfile
+
+@endchen

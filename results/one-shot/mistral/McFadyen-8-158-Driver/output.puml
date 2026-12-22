@@ -1,0 +1,24 @@
+@startchen
+
+entity Driver {
+  DriverLicense <<key>>
+  FirstName
+  LastName
+}
+
+entity Vehicle {
+  LicensePlateNumber <<key>>
+  VIN <<key>>
+  Year
+  Color
+  Make
+  Model
+}
+
+relationship operates {
+}
+
+Driver -(1,1)- operates
+Vehicle -(1,1)- operates
+
+@endchen

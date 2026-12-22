@@ -1,0 +1,40 @@
+@startchen
+
+entity Manufacturer {
+  Name
+  Location
+  History <<multi>>
+}
+
+entity Instrument {
+  SerialNumber <<key>>
+  ModelDesignation
+  YearOfProduction
+}
+
+entity Category {
+  Name
+  Explanation
+}
+
+entity Maintenance <<weak>> {
+  Date
+  Description
+  Cost
+}
+
+relationship creates <<identifying>> {
+}
+
+relationship belongs_to {
+}
+
+relationship undergoes_maintenance {
+}
+
+Manufacturer -(1,1)- creates
+Instrument -(1,1)- belongs_to
+Instrument -(0,N)- undergoes_maintenance
+Category -(1,1)- belongs_to
+
+@endchen
