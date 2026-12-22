@@ -4,35 +4,36 @@ A driver operates at most one vehicle, and a vehicle is operated by at most one 
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Driver, normal",
-    "Vehicle, normal"
-  ],
-  "RelationshipTypes": [
-    "operates, normal"
-  ],
-  "assign": [
-    "Driver, operates, (1,1)",
-    "Vehicle, operates, (0,1)"
-  ],
-  "has_attribute": [
-    "Driver, Name, composite",
-    "Driver, Name->First, normal",
-    "Driver, Name->Last, normal",
-    "Driver, DriversLicense, key",
-    "Vehicle, VIN, key",
-    "Vehicle, LicenseNumber, key",
-    "Vehicle, Year, normal",
-    "Vehicle, Make, normal",
-    "Vehicle, Colour, normal",
-    "Vehicle, Model, normal"
-  ]
+```uml
+@startchen
+
+entity Driver {
+  Name {
+    First
+    Last
+  }
+  DriversLicense <<key>>
 }
+
+entity Vehicle {
+  VIN <<key>>
+  LicenseNumber <<key>>
+  Year
+  Make
+  Colour
+  Model
+}
+
+relationship operates {
+}
+
+Driver -(1,1)- operates
+operates -(0,1)- Vehicle
+
+@endchen
 ```
 
-# Catatan
+# Addendum
 Diagram aslinya menggunakan notasi Elmasri dan Navathe, yang menggunakan _Look Across_ untuk pembacaan kardinalitas tetapi _Look Here_ untuk pembacaan partisipasi. Penulisan ulang disini diseragamnkan menggunakan _Look Here_.
 
 Konteks verbatim:

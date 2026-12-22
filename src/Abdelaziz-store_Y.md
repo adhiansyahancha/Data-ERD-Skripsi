@@ -4,36 +4,38 @@ Store Y has a lot of salespersons to sell their several commodities around the w
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Commodity, normal",
-    "Salesperson, normal",
-    "Region, normal"
-  ],
-  "RelationshipTypes": [
-    "sell, normal",
-    "Commodity_Region, normal"
-  ],
-  "assign": [
-    "Salesperson, sell, (0,N)",
-    "Region, sell, (1,1)",
-    "Commodity, Commodity_Region, (0,N)",
-    "Commodity_Region, Region, (0,N)"
-  ],
-  "has_attribute": [
-    "Commodity, CMNo, key",
-    "Commodity, Name, normal",
-    "Salesperson, SPNo, key",
-    "Salesperson, Name, normal",
-    "Region, RNo, key",
-    "Region, Name, normal",
-    "Commodity_Region, Price, normal"
-  ]
+```uml
+@startchen
+
+entity Commodity {
+  CMNo <<key>>
+  Name
 }
+entity Salesperson {
+  SPNo <<key>>
+  Name
+}
+entity Region {
+  RNo <<key>>
+  Name
+}
+
+relationship sell {
+}
+relationship commodity_region {
+  Price
+}
+
+Salesperson -(0,N)- sells
+sells -(1,1)- Region
+
+Commodity -(0,N)- commodity_region
+commodity_region  -(0,N)- Region
+
+@endchen
 ```
 
-# Catatan
+# Addendum
 
 > Wrong answer: Alternative 1: Using 1:M:N ternary relation between REGION, SALESPERSON, and COMMODITY. Alternative 2: Using three binary relations. Alternative 3: Using only two binary relations, one is a N:M relation linking the SALESPERSON to the COMMODITY containing the price attribute and the other is a 1:M relation between the SALESPERSON and REGION.
 

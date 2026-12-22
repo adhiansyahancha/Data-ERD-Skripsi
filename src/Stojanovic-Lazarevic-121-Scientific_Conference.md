@@ -4,45 +4,59 @@ A scientific conference publishes a program containing between five and fifty se
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Conference, normal",
-    "Session, normal",
-    "Room, normal",
-    "Venue, normal",
-    "Speaker, normal",
-    "Participant, normal",
-    "Sponsor, normal"
-  ],
-  "RelationshipTypes": [
-    "contain, normal",
-    "shown_in, normal",
-    "presented_by, normal",
-    "select, normal",
-    "support, normal",
-    "provide, normal"
-  ],
-  "assign": [
-    "Conference, contain, (5,50)",
-    "Session, contain, (1,1)",
-    "Room, shown_in, (0,8)",
-    "Session, shown_in, (1,1)",
-    "Session, presented_by, (1,3)",
-    "Speaker, presented_by, (0,4)",
-    "Participant, select, (0,10)",
-    "Session, select, (0,200)",
-    "Sponsor, support, (0,N)",
-    "Conference, support, (0,20)",
-    "Venue, provide, (1,N)",
-    "Room, provide, (1,1)"
-  ],
-  "has_attribute": [
-    "Session, Title, normal",
-    "Session, StartTime, normal",
-    "Room, Size, normal"
-  ]
+```uml
+@startchen
+
+entity Conference {
 }
+entity Session {
+  Title
+  StartTime
+}
+entity Room {
+  Size
+}
+entity Venue {
+}
+entity Speaker {
+}
+entity Participant {
+}
+entity Sponsor {
+}
+
+relationship contain {
+}
+relationship shown_in {
+}
+relationship presented_by {
+}
+relationship select {
+}
+relationship support {
+}
+relationship provide {
+}
+
+Conference -(5,50)- contain
+contain -(1,1)- Session
+
+Room -(0,8)- shown_in
+shown_in -(1,1)- Session
+
+Session -(1,3)- presented_by
+presented_by -(0,4)- Speaker
+
+Participant -(0,10)- select
+select -(0,200)- Session
+
+Sponsor -(0,N)- support
+support -(0,20)- Conference
+
+Venue -(1,N)- provide
+provide -(1,1)- Room
+
+@endchen
 ```
 
 # Usage terms

@@ -4,56 +4,65 @@ The current fleet of the car rental consists of cars, with a unique vehicle numb
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Car, normal",
-    "RentalLocation, normal",
-    "Employee, normal",
-    "Customer, normal",
-    "Rental, normal"
-  ],
-  "RelationshipTypes": [
-    "makes, normal",
-    "refers_to, normal",
-    "located_in, normal",
-    "assigned_to, normal",
-    "supervises, normal"
-  ],
-  "assign": [
-    "Customer, makes, (0,N)",
-    "Rental, makes, (1,1)",
-    "Rental, refers_to, (1,1)",
-    "Car, refers_to, (0,N)",
-    "Car, located_in, (1,1)",
-    "RentalLocation, located_in, (0,N)",
-    "Employee, assigned_to, (1,1)",
-    "RentalLocation, assigned_to, (1,N)",
-    "Employee, supervises, (0,N)",
-    "Employee, supervises, (0,1)"
-  ],
-  "has_attribute": [
-    "Car, VehicleNumber, normal",
-    "Car, AcquisitionDate, normal",
-    "Car, AcquisitionPrice, normal",
-    "Car, Color, normal",
-    "Car, TypeDesignation, normal",
-    "Car, Range, normal",
-    "RentalLocation, Name, normal",
-    "Employee, PersonnelNumber, normal",
-    "Employee, FirstName, normal",
-    "Employee, LastName, normal",
-    "Employee, DateOfBirth, normal",
-    "Employee, HireDate, normal",
-    "Customer, FirstName, normal",
-    "Customer, LastName, normal",
-    "Customer, DateOfBirth, normal",
-    "Customer, RegistrationDate, normal",
-    "Customer, CustomerName, normal",
-    "Rental, RentDate, normal",
-    "Rental, DueDate, normal"
-  ]
+```uml
+@startchen
+
+entity Car {
+  VehicleNumber
+  AcquisitionDate
+  AcquisitionPrice
+  Color
+  TypeDesignation
+  Range
 }
+entity RentalLocation {
+  Name
+}
+entity Employee {
+  PersonnelNumber
+  FirstName
+  LastName
+  DateOfBirth
+  HireDate
+}
+entity Customer {
+  FirstName
+  LastName
+  DateOfBirth
+  RegistrationDate
+  CustomerName
+}
+entity Rental {
+  RentDate
+  DueDate
+}
+
+relationship makes {
+}
+relationship refers_to {
+}
+relationship located_in {
+}
+relationship assigned_to {
+}
+relationship supervises {
+}
+
+Customer -(0,N)- makes
+makes -(1,1)- Rental
+
+Rental -(1,1)- refers_to
+refers_to -(0,N)- Car
+
+Car -(1,1)- located_in
+located_in -(0,N)- RentalLocation
+
+Employee -(1,1)- assigned_to
+assigned_to -(1,N)- RentalLocation
+
+Employee -(0,N)- supervises
+supervises -(0,1)- Employee
+@endchen
 ```
 
 # Editor's note

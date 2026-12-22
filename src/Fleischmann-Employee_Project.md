@@ -4,27 +4,26 @@ An employee has a name. A project has a name, a start, an end and a budget. An e
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Employee, normal",
-    "Project, normal"
-  ],
-  "RelationshipTypes": [
-    "leads, normal"
-  ],
-  "assign": [
-    "Employee, leads, (0,N)",
-    "Project, leads, (1,1)"
-  ],
-  "has_attribute": [
-    "Employee, Name, normal",
-    "Project, Name, normal",
-    "Project, Beginning, normal",
-    "Project, End, normal",
-    "Project, Budget, normal"
-  ]
+```uml
+@startchen
+
+entity Employee {
+  Name
 }
+entity Project {
+  Name
+  Beginning
+  End
+  Budget
+}
+
+relationship leads {
+}
+
+Employee -(0,N)- leads
+leads -(1,1)- Project
+
+@endchen
 ```
 
 # Editor's note

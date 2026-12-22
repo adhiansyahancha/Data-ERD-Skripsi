@@ -4,72 +4,86 @@ The company is organized into departments. Each department has a unique name, ph
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Employee, normal",
-    "Department, normal",
-    "Project, normal",
-    "Supplier, normal",
-    "Part, normal",
-    "Child, weak"
-  ],
-  "RelationshipTypes": [
-    "manage, normal",
-    "works_at, normal",
-    "execute, normal",
-    "supervise, normal",
-    "control, normal",
-    "supply, normal",
-    "has, identifying"
-  ],
-  "assign": [
-    "Employee, manage, (1,1)",
-    "Department, manage, (1,1)",
-    "Employee, works_at, (1,1)",
-    "Department, works_at, (0,N)",
-    "Employee, execute, (0,N)",
-    "Project, execute, (0,N)",
-    "Employee, supervise, (0,1)",
-    "Employee, supervise, (0,N)",
-    "Department, control, (0,N)",
-    "Project, control, (0,1)",
-    "Supplier, supply, (0,N)",
-    "Part, supply, (0,N)",
-    "Project, supply, (0,N)",
-    "Employee, has, (1,N)",
-    "Child, has, (1,1)"
-  ],
-  "has_attribute": [
-    "Employee, Name, normal",
-    "Employee, SSN, key",
-    "Employee, Salary, normal",
-    "Employee, Address, composite",
-    "Employee, Address->City, normal",
-    "Employee, Address->Street, normal",
-    "Employee, Address->Building, normal",
-    "Department, Name, normal",
-    "Department, Phone, multi",
-    "Department, NumberOfEmployee, derived",
-    "Project, Name, key",
-    "Project, Location, key",
-    "Project, DueTime, normal",
-    "Supplier, ID, key",
-    "Supplier, Name, normal",
-    "Supplier, Speciality, normal",
-    "Part, No, key",
-    "Part, Name, normal",
-    "Child, Name, normal",
-    "Child, Age, normal",
-    "Child, Sex, normal",
-    "manage, StartDate, normal",
-    "execute, Hours, normal",
-    "supply, Price, normal"
-  ]
+```uml
+@startchen
+
+entity Employee {
+  Name
+  SSN <<key>>
+  Salary
+  Address {
+  City
+  Street
+  Building
+  }
 }
+entity Department {
+  Name
+  Phone <<multi>>
+  NumberOfEmployee <<derived>>
+}
+entity Project {
+  Name <<key>>
+  Location <<key>>
+  DueTime
+}
+entity Supplier {
+  ID <<key>>
+  Name
+  Speciality
+}
+entity Part {
+  No <<key>>
+  Name
+}
+entity Child <<weak>> {
+  Name
+  Age
+  Sex
+}
+
+relationship manage {
+}
+relationship works_at {
+}
+relationship execute {
+}
+relationship supervise {
+}
+relationship control {
+}
+relationship supply {
+  Price
+}
+relationship has <<identifying>> {
+}
+
+Employee -(1,1)- manage
+manage -(1,1)- Department
+
+Employee -(1,1)- works_at
+works_at -(0,N)- Department
+
+Employee -(0,N)- execute
+execute -(0,N)- Project
+
+Employee -(0,1)- supervise
+supervise -(0,N)- Employee
+
+Department -(0,N)- control
+control -(0,1)- Project
+
+Supplier -(0,N)- supply
+supply -(0,N)- Part
+supply -(0,N)- Project
+
+Employee -(1,N)- has
+has -(1,1)- Child
+
+@endchen
 ```
 
-# Catatan
+# Editor's note
 
 How to Draw ER Diagrams? Follow the below points to know how to go about creating an ER.
 * Identify all the entities in the system.

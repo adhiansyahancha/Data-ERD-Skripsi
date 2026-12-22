@@ -4,50 +4,58 @@ You are asked to design a database for a network of libraries. Each library has 
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Library, normal",
-    "Copy, normal",
-    "Document, normal",
-    "Patron, normal"
-  ],
-  "RelationshipTypes": [
-    "possesses, normal",
-    "borrowed_by, normal",
-    "of, normal",
-    "hold_by, normal"
-  ],
-  "assign": [
-    "Library, possesses, (0,N)",
-    "possesses, Copy, (1,1)",
-    "Copy, of, (1,1)",
-    "of, Document, (0,N)",
-    "Copy, borrowed_by, (0,1)",
-    "borrowed_by, Patron, (0,N)",
-    "Copy, hold_by, (0,N)",
-    "hold_by, Patron, (0,N)"
-  ],
-  "has_attribute": [
-    "Library, Name, key",
-    "Library, Address, composite",
-    "Library, Address->Number, normal",
-    "Library, Address->Street, normal",
-    "Library, Address->Zip, normal",
-    "Copy, Code, key",
-    "Document, Kind, normal",
-    "Document, Title, normal",
-    "Document, CatalogNumber, key",
-    "Patron, Email, normal",
-    "Patron, Name, normal",
-    "Patron, CardNumber, key",
-    "borrowed_by, ReturnDate, normal",
-    "hold_by, ExpirationDate, normal"
-  ]
+```uml
+@startchen
+
+entity Library {
+  Name <<key>>
+  Address {
+    Number
+    Street
+    Zip
+  }
 }
+entity Copy {
+  Code <<key>>
+}
+entity Document {
+  Kind
+  Title
+  CatalogNumber <<key>>
+}
+entity Patron {
+  Email
+  Name
+  CardNumber <<key>>
+}
+
+relationship possesses {
+}
+relationship borrowed_by {
+  ReturnDate
+}
+relationship of {
+}
+relationship hold_by {
+  ExpirationDate
+}
+
+Library -(0, N)- possesses
+possesses  -(1,1)- Copy
+
+Copy -(1,1)- of
+of -(0,N)- Document
+
+Copy -(0,1)- borrowed_by
+borrowed_by -(0,N)- Patron
+
+Copy -(0,N)- hold_by
+hold_by -(0,N)- Patron
+
+@endchen
 ```
 
-# Catatan
+# Addendum
 
 * We want to represent the fact that a single document can have multiple copies, which suggests that DOCUMENT and COPY are two separate entities.
 * COPY could be made into a weak entity, OF being the identifying relation.

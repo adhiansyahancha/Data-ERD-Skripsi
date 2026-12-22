@@ -4,35 +4,41 @@ A discussion platform allows registered users to publish posts and leave comment
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "User, normal",
-    "Post, normal",
-    "Comment, normal"
-  ],
-  "RelationshipTypes": [
-    "write, normal",
-    "under, normal",
-    "reply_to, normal",
-    "publish, normal"
-  ],
-  "assign": [
-    "User, write, (0,N)",
-    "Comment, write, (1,1)",
-    "Comment, under, (1,1)",
-    "Post, under, (0,N)",
-    "Comment, reply_to, (0,1)",
-    "Comment, reply_to, (0,N)",
-    "User, publish, (0,N)",
-    "Post, publish, (1,1)"
-  ],
-  "has_attribute": [
-    "Comment, Identifier, key",
-    "Comment, Content, normal",
-    "Comment, PublicationTime, normal"
-  ]
+```uml
+@startchen
+
+entity User {
 }
+entity Post {
+}
+entity Comment {
+  Identifier <<key>>
+  Content
+  PublicationTime
+}
+
+relationship write {
+}
+relationship under {
+}
+relationship reply_to {
+}
+relationship publish {
+}
+
+User -(0,N)- write
+write -(1,1)- Comment
+
+Comment -(1,1)- under
+under -(0,N)- Post
+
+Comment -(0,1)- reply_to
+reply_to -(0,N)- Comment
+
+User -(0,N)- publish
+publish -(1,1)- Post
+
+@endchen
 ```
 
 # Usage terms

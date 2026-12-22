@@ -4,41 +4,46 @@ Manufacturers are responsible for creating instruments. Information about a manu
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Instrument, normal",
-    "Manufacturer, normal",
-    "Category, normal",
-    "Maintenance, normal"
-  ],
-  "RelationshipTypes": [
-    "produce, normal",
-    "belong, normal",
-    "undergo, normal"
-  ],
-  "assign": [
-    "Manufacturer, produce, (0,N)",
-    "Instrument, produce, (1,1)",
-    "Instrument, belong, (1,1)",
-    "Category, belong, (0,N)",
-    "Instrument, undergo, (0,N)",
-    "Maintenance, undergo, (1,1)"
-  ],
-  "has_attribute": [
-    "Instrument, SerialNumber, key",
-    "Instrument, ModelDesignation, normal",
-    "Instrument, YearOfProduction, normal",
-    "Manufacturer, Name, normal",
-    "Manufacturer, Location, normal",
-    "Manufacturer, History, normal",
-    "Category, Name, normal",
-    "Category, ShortExplanation, normal",
-    "Maintenance, Date, normal",
-    "Maintenance, Description, normal",
-    "Maintenance, Cost, normal"
-  ]
+```uml
+@startchen
+
+entity Instrument {
+  SerialNumber <<key>>
+  ModelDesignation
+  YearOfProduction
 }
+entity Manufacturer {
+  Name
+  Location
+  History
+}
+entity Category {
+  Name
+  ShortExplanation
+}
+entity Maintenance {
+  Date
+  Description
+  Cost
+}
+
+relationship produce {
+}
+relationship belong {
+}
+relationship undergo {
+}
+
+Manufacturer -(0,N)- produce
+produce -(1,1)- Instrument
+
+Instrument -(1,1)- belong
+belong -(0,N)- Category
+
+Instrument -(0,N)- undergo
+undergo -(1,1)- Maintenance
+
+@endchen
 ```
 
 # Editor's note

@@ -4,66 +4,79 @@ A sim card have a format (mini-SIM, micro-SIM, etc.) and unique ICCID and IMSI n
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Contact, normal",
-    "SIMCard, normal",
-    "Phone, normal",
-    "CellularNetwork, normal",
-    "OS, normal",
-    "Application, normal"
-  ],
-  "RelationshipTypes": [
-    "stored_in_simcard, normal",
-    "stored_in_phone, normal",
-    "held_by, normal",
-    "accessible_to, normal",
-    "uses, normal",
-    "is_compatible_with, normal"
-  ],
-  "assign": [
-    "Contact, stored_in_simcard, (0,1)",
-    "SIMCard, stored_in_simcard, (0,N)",
-    "Contact, stored_in_phone, (0,1)",
-    "Phone, stored_in_phone, (0,N)",
-    "SIMCard, held_by, (0,1)",
-    "Phone, held_by, (0,N)",
-    "CellularNetwork, accessible_to, (0,N)",
-    "Phone, accessible_to, (1,N)",
-    "Phone, uses, (1,N)",
-    "OS, uses, (0,N)",
-    "Phone, is_compatible_with, (0,N)",
-    "OS, is_compatible_with, (0,N)",
-    "Application, is_compatible_with, (0,N)"
-  ],
-  "has_attribute": [
-    "Contact, ID, key",
-    "Contact, Email, normal",
-    "Contact, PhoneNumber, normal",
-    "Contact, Name, normal",
-    "SIMCard, ICCID, key",
-    "SIMCard, Format, normal",
-    "SIMCard, IMSI, normal",
-    "Phone, ID, key",
-    "Phone, IMEI, multi",
-    "CellularNetwork, ID, key",
-    "CellularNetwork, Band, normal",
-    "CellularNetwork, ITURegion, normal",
-    "OS, ID, key",
-    "OS, Name, normal",
-    "OS, Licence, normal",
-    "OS, Version, normal",
-    "Application, ID, key",
-    "Application, Name, normal",
-    "Application, URL, normal",
-    "Application, Version, normal",
-    "stored_in_phone, Picture, normal"
-  ]
+```uml
+@startchen
+
+entity Contact {
+  ID <<key>>
+  Email
+  PhoneNumber
+  Name
 }
+entity SIMCard {
+  ICCID <<key>>
+  Format
+  IMSI
+}
+entity Phone {
+  ID <<key>>
+  IMEI <<multi>>
+}
+entity CellularNetwork {
+  ID <<key>>
+  Band
+  ITURegion
+}
+entity OS {
+  ID <<key>>
+  Name
+  Licence
+  Version
+}
+entity Application {
+  ID <<key>>
+  Name
+  URL
+  Version
+}
+
+relationship "stored_in" as stored_in_simcard {
+}
+relationship "stored_in" as stored_in_phone {
+  Picture
+}
+relationship held_by {
+}
+relationship accessible_to {
+}
+relationship uses {
+}
+relationship is_compatible_with {
+}
+
+Contact -(0,1)- stored_in_simcard
+stored_in_simcard -(0,N)- SIMCard
+
+Contact -(0,1)- stored_in_phone
+stored_in_phone -(0,N)- Phone
+
+SIMCard -(0,1)- held_by
+held_by -(0,N)- Phone
+
+CellularNetwork -(0,N)- accessible_to
+accessible_to -(1,N)- Phone
+
+Phone -(1,N)- uses
+uses -(0,N)- OS
+
+Phone -(0,N)- is_compatible_with
+is_compatible_with -(0,N)- OS
+is_compatible_with -(0,N)- Application
+
+@endchen
 ```
 
-# Catatan
+# Addendum
 
 > Note that we sometimes introduced ID attributes, but could have done without as well (typically, by taking the name and version attributes and gathering them in the same attribute that could be used as a key, for the OS and APPLICATION entities)
 

@@ -4,78 +4,95 @@ We want to design a database for a system similar to Twitter. In this system, we
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Hashtag, normal",
-    "URL, normal",
-    "Tweet, normal",
-    "Location, normal",
-    "User, normal"
-  ],
-  "RelationshipTypes": [
-    "tweet_hash, normal",
-    "tweet_URL, normal",
-    "parent, normal",
-    "tweet_loc, normal",
-    "likes, normal",
-    "mentions, normal",
-    "posts, normal",
-    "follow, normal",
-    "user_loc, normal"
-  ],
-  "assign": [
-    "Tweet, tweet_hash, (0,N)",
-    "Hashtag, tweet_hash, (0,N)",
-    "Tweet, tweet_URL, (0,N)",
-    "URL, tweet_URL, (0,1)",
-    "Tweet, parent, (0,1)",
-    "Tweet, parent, (0,N)",
-    "Tweet, tweet_loc, (1,1)",
-    "Location, tweet_loc, (0,N)",
-    "User, likes, (0,N)",
-    "Tweet, likes, (0,N)",
-    "Tweet, mentions, (0,N)",
-    "User, mentions, (0,N)",
-    "User, posts, (0,N)",
-    "Tweet, posts, (1,1)",
-    "User, user_loc, (1,1)",
-    "Location, user_loc, (0,N)",
-    "User, follow, (0,N)",
-    "User, follow, (0,N)"
-  ],
-  "has_attribute": [
-    "Hashtag, Text, normal",
-    "URL, ShortURL, normal",
-    "URL, LongURL, normal",
-    "Tweet, Language, normal",
-    "Tweet, Text, normal",
-    "Tweet, LikeCount, normal",
-    "Tweet, ID, normal",
-    "Tweet, RetweetCount, normal",
-    "Tweet, IsRetweeted, normal",
-    "Tweet, IsLiked, normal",
-    "Location, Country, normal",
-    "Location, Longitude, normal",
-    "Location, Latitude, normal",
-    "Location, City, normal",
-    "Location, ID, normal",
-    "User, ID, normal",
-    "User, Age, normal",
-    "User, Name, normal",
-    "User, PhotoURL, normal",
-    "User, Language, normal",
-    "User, ScreenName, normal",
-    "User, FollowerCount, derived",
-    "User, FriendCount, derived",
-    "follow, FollowDate, normal"
-  ]
+```uml
+@startchen
+entity Hashtag {
+  Text
 }
+entity URL {
+  ShortURL
+  LongURL
+}
+entity Tweet {
+  Language
+  Text
+  LikeCount
+  ID
+  RetweetCount
+  IsRetweeted
+  IsLiked
+}
+entity Location {
+  Country
+  Longitude
+  Latitude
+  City
+  ID
+}
+entity User {
+  ID
+  Age
+  Name
+  PhotoURL
+  Language
+  ScreenName
+  FollowerCount <<derived>>
+  FriendCount <<derived>>
+}
+
+relationship tweet_hash {
+}
+relationship tweet_URL {
+}
+relationship parent {
+}
+relationship tweet_loc {
+}
+relationship likes {
+}
+relationship mentions {
+}
+relationship posts {
+}
+relationship follow {
+  FollowDate
+}
+relationship user_loc {
+}
+
+Tweet -(0,N)- tweet_hash
+tweet_hash -(0,N)- Hashtag
+
+Tweet -(0,N)- tweet_URL
+tweet_URL -(0,1)- URL
+
+Tweet -(0,1)- parent
+parent -(0,N)- Tweet
+
+Tweet -(1,1)- tweet_loc
+tweet_loc -(0,N)- Location
+
+User -(0,N)- likes
+likes -(0,N)- Tweet
+
+Tweet -(0,N)- mentions
+mentions -(0,N)- User
+
+User -(0,N)- posts
+posts -(1,1)- Tweet
+
+User -(1,1)- user_loc
+user_loc -(0,N)- Location
+
+User -(0,N)- follow
+follow -(0,N)- User
+
+@endchen
 ```
 
 # Editor's note
 
-ERD acuan ini didasarkan pada `Solution.png`.
+ERD acuan ini didasarkan pada `Solution.png`, tersedia di [repositori Github penelitian terkait](https://github.com/MojdehRahmanian/MMLLMsForERDEvaluation).
 
 # Usage terms
 

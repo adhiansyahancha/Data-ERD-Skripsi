@@ -4,39 +4,41 @@ A keyboard model is described by a model name, internal code, and release year. 
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "KeyboardModel, normal",
-    "Size, normal",
-    "Switch, normal"
-  ],
-  "RelationshipTypes": [
-    "have, normal",
-    "use, normal"
-  ],
-  "assign": [
-    "KeyboardModel, have, (1,1)",
-    "Size, have, (0,N)",
-    "KeyboardModel, use, (1,1)",
-    "Switch, use, (0,N)"
-  ],
-  "has_attribute": [
-    "KeyboardModel, InternalCode, key",
-    "KeyboardModel, Name, normal",
-    "KeyboardModel, Year, normal",
-    "KeyboardModel, CaseMaterial, normal",
-    "KeyboardModel, MountingStyle, normal",
-    "KeyboardModel, SoundProfile, normal",
-    "Size, Label, normal",
-    "Size, Layout, normal",
-    "Size, KeyCountRange, normal",
-    "Size, IntendedUse, normal",
-    "Switch, Name, normal",
-    "Switch, ActuationForce, normal",
-    "Switch, TactileBehavior, normal"
-  ]
+```uml
+@startchen
+
+entity KeyboardModel {
+  InternalCode <<key>>
+  Name
+  Year
+  CaseMaterial
+  MountingStyle
+  SoundProfile
 }
+entity Size {
+  Label
+  Layout
+  KeyCountRange
+  IntendedUse
+}
+entity Switch {
+  Name
+  ActuationForce
+  TactileBehavior
+}
+
+relationship have {
+}
+relationship use {
+}
+
+KeyboardModel -(1,1)- have
+have -(0,N)- Size
+
+KeyboardModel -(1,1)- use
+use -(0,N)- Switch
+
+@endchen
 ```
 
 # Editor's note

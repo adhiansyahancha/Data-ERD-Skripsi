@@ -4,27 +4,29 @@ Hotels have at least one or several rooms and each room is in turn part of exact
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "Hotel, normal",
-    "Room, normal",
-    "Guest, normal"
-  ],
-  "RelationshipTypes": [
-    "has, normal",
-    "books, normal"
-  ],
-  "assign": [
-    "Hotel, has, (1,N)",
-    "Room, has, (1,1)",
-    "Guest, books, (0,N)",
-    "Room, books, (0,N)"
-  ],
-  "has_attribute": [
-    "Room, RoomNumber, normal"
-  ]
+```uml
+@startchen
+
+entity Hotel {
 }
+entity Room {
+  RoomNumber
+}
+entity Guest {
+}
+
+relationship has {
+}
+relationship books {
+}
+
+Hotel -(1,N)- has
+has -(1,1)- Room
+
+Guest -(0,N)- books
+books -(0,N)- Room
+
+@endchen
 ```
 
 # Usage terms

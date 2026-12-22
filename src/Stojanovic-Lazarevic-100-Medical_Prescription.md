@@ -4,49 +4,57 @@ Each patient has a first name, last name, address, and date of birth. Each docto
 
 # Reference solution
 
-```json
-{
-  "EntityTypes": [
-    "MedicineDrug, normal",
-    "Prescription, normal",
-    "Includes, normal",
-    "Patient, normal",
-    "Doctor, normal"
-  ],
-  "RelationshipTypes": [
-    "receive, normal",
-    "issue, normal",
-    "contain, identifying",
-    "reference, normal"
-  ],
-  "assign": [
-    "Patient, receive, (0,N)",
-    "Prescription, receive, (1,1)",
-    "Doctor, issue, (0,N)",
-    "Prescription, issue, (1,1)",
-    "Prescription, contain, (0,N)",
-    "Includes, contain, (1,1)",
-    "Includes, reference, (1,1)",
-    "MedicineDrug, reference, (0,N)"
-  ],
-  "has_attribute": [
-    "MedicineDrug, ID, key",
-    "MedicineDrug, Name, normal",
-    "MedicineDrug, AdverseEffect, normal",
-    "MedicineDrug, Description, normal",
-    "Prescription, Date, normal",
-    "Includes, Dose, normal",
-    "Includes, Frequency, normal",
-    "Includes, Duration, normal",
-    "Patient, FirstName, normal",
-    "Patient, LastName, normal",
-    "Patient, Address, normal",
-    "Patient, DateOfBirth, normal",
-    "Doctor, FirstName, normal",
-    "Doctor, LastName, normal",
-    "Doctor, Specialization, normal"
-  ]
+```uml
+@startchen
+
+entity MedicineDrug {
+  ID <<key>>
+  Name
+  AdverseEffect
+  Description
 }
+entity Prescription {
+  Date
+}
+entity Includes {
+  Dose
+  Frequency
+  Duration
+}
+entity Patient {
+  FirstName
+  LastName
+  Address
+  DateOfBirth
+}
+entity Doctor {
+  FirstName
+  LastName
+  Specialization
+}
+
+relationship receive {
+}
+relationship issue {
+}
+relationship contain <<identifying>> {
+}
+relationship reference {
+}
+
+Patient -(0,N)- receive
+receive -(1,1)- Prescription
+
+Doctor -(0,N)- issue
+issue -(1,1)- Prescription
+
+Prescription -(0,N)- contain
+contain -(1,1)- Includes
+
+Includes -(1,1)- reference
+reference -(0,N)- MedicineDrug
+
+@endchen
 ```
 
 # Editor's note
