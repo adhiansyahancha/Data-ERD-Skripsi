@@ -1,0 +1,153 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "```uml\n@startchen\n\nentity DrivingSchool {\n  Name <<key>>\n  City <<key>>\n  YearOfEstablishment\n  PhoneNumber\n  EmailAddress\n  Address\n  VATNumber\n  Website\n}\n\nentity Candidate {\n  EMBG <<key>>\n  Name\n  Surname\n  Gender\n  DateOfBirth\n  PlaceOfBirth\n  PhoneNumber\n  EmailAddress\n  DateOfEnrollment\n  TrainingCategory\n}\n\nentity DrivingInstructor {\n  Code <<key>>\n  EMBG <<key>>\n  FirstName\n  LastName\n  Gender\n  PhoneNumber\n  EmailAddress\n}\n\nrelationship works_for {\n  StartDate\n  EndDate\n}\n\nDrivingSchool -(0,N)- works_for\nworks_for -(1,N)- DrivingInstructor\n\nentity Training {\n  Code <<key>>\n  ScheduledHours\n  TrainingCategory\n  PricePerHour\n}\n\nrelationship conducts {\n  StartDate\n  EndDate\n}\n\nTraining -(1,N)- conducts\nconducts -(1,N)- DrivingInstructor\n\nTraining -(1,1)- applies_to\nCandidate -(1,1)- corresponds_to\n\nentity Vehicle {\n  Code <<key>>\n  Manufacturer\n  Model\n  VehicleType\n  ChassisNumber\n  YearOfProduction\n  RegistrationPlateNumber\n  EnginePower [kW]\n  EngineVolume [cm3]\n}\n\nrelationship realized_in {\n  SerialNumber\n  DateOfSession\n  StartTime\n  EndTime\n  Held\n  Reason\n}\n\nTraining -(1,N)- realized_in\nrealized_in -(1,1)- Term\n\nentity Exam {\n  Code <<key>>\n  Name\n  Price\n}\n\nrelationship takes {\n  DateOfExam\n  TimeOfExam\n  Outcome\n  NegativePoints\n  AttemptNumber\n}\n\nCandidate -(0,N)- takes\nExam -(0,N)- takes\n\nentity ExaminationCommittee {\n  IdentificationNumber <<key>>\n}\n\nrelationship administers {\n}\n\nExam -(0,N)- administered_by\nExaminationCommittee -(0,N)- administers\n\n@endchen\n```"
+            }
+        }
+    ],
+    "created": 1797939011,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 414,
+        "prompt_tokens": 1315,
+        "total_tokens": 1729,
+        "prompt_tokens_details": {
+            "cached_tokens": 1314
+        }
+    },
+    "id": "chatcmpl-SOFTa1zKUjMIdJhMSudC1u49l7jLjhni",
+    "timings": {
+        "cache_n": 1314,
+        "prompt_n": 1,
+        "prompt_ms": 34.967,
+        "prompt_per_token_ms": 34.967,
+        "prompt_per_second": 28.59839277032631,
+        "predicted_n": 414,
+        "predicted_ms": 23799.471,
+        "predicted_per_token_ms": 57.6258377723971,
+        "predicted_per_second": 17.353326886971562
+    }
+}
+
+```uml
+@startchen
+
+entity DrivingSchool {
+  Name <<key>>
+  City <<key>>
+  YearOfEstablishment
+  PhoneNumber
+  EmailAddress
+  Address
+  VATNumber
+  Website
+}
+
+entity Candidate {
+  EMBG <<key>>
+  Name
+  Surname
+  Gender
+  DateOfBirth
+  PlaceOfBirth
+  PhoneNumber
+  EmailAddress
+  DateOfEnrollment
+  TrainingCategory
+}
+
+entity DrivingInstructor {
+  Code <<key>>
+  EMBG <<key>>
+  FirstName
+  LastName
+  Gender
+  PhoneNumber
+  EmailAddress
+}
+
+relationship works_for {
+  StartDate
+  EndDate
+}
+
+DrivingSchool -(0,N)- works_for
+works_for -(1,N)- DrivingInstructor
+
+entity Training {
+  Code <<key>>
+  ScheduledHours
+  TrainingCategory
+  PricePerHour
+}
+
+relationship conducts {
+  StartDate
+  EndDate
+}
+
+Training -(1,N)- conducts
+conducts -(1,N)- DrivingInstructor
+
+Training -(1,1)- applies_to
+Candidate -(1,1)- corresponds_to
+
+entity Vehicle {
+  Code <<key>>
+  Manufacturer
+  Model
+  VehicleType
+  ChassisNumber
+  YearOfProduction
+  RegistrationPlateNumber
+  EnginePower [kW]
+  EngineVolume [cm3]
+}
+
+relationship realized_in {
+  SerialNumber
+  DateOfSession
+  StartTime
+  EndTime
+  Held
+  Reason
+}
+
+Training -(1,N)- realized_in
+realized_in -(1,1)- Term
+
+entity Exam {
+  Code <<key>>
+  Name
+  Price
+}
+
+relationship takes {
+  DateOfExam
+  TimeOfExam
+  Outcome
+  NegativePoints
+  AttemptNumber
+}
+
+Candidate -(0,N)- takes
+Exam -(0,N)- takes
+
+entity ExaminationCommittee {
+  IdentificationNumber <<key>>
+}
+
+relationship administers {
+}
+
+Exam -(0,N)- administered_by
+ExaminationCommittee -(0,N)- administers
+
+@endchen
+```

@@ -1,0 +1,36 @@
+{
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": " Here is the ER diagram for the given requirements:\n\n```uml\n@startchen\n\nentity DrivingSchool {\n  Name <<key>>\n  City <<key>>\n  YearOfEstablishment\n  TelephoneNumber\n  EmailAddress\n  Address\n  VATNumber\n  Website\n}\n\nentity Candidate {\n  EMBG <<key>>\n  Name\n  Surname\n  Gender\n  DateOfBirth\n  PlaceOfBirth\n  TelephoneNumber\n  EmailAddress\n  EnrollmentDate\n  CategoryOfVehicles\n}\n\nentity Instructor {\n  Code <<key>>\n  EMBG\n  FirstName\n  LastName\n  Gender\n  TelephoneNumber\n  EmailAddress\n}\n\nrelationship works_at {\n  StartDate\n  EndDate\n}\n\nentity DrivingSchool -(1,1)- works_at\nworks_at -(1,N)- Instructor\n\nentity Training {\n  Code <<key>>\n  ScheduledHours\n  CategoryOfVehicles\n  PricePerHour\n}\n\nrelationship conducts {\n}\n\nTraining -(1,N)- conducts\nconducts -(1,N)- Instructor\n\nentity Training -(1,N)- has_vehicle\nhas_vehicle -(0,N)- Vehicle\n\nentity Candidate -(0,N)- enrolled_in\nenrolled_in -(1,N)- Training\n\nentity Term {\n  SerialNumber\n  Date\n  StartTime\n  EndTime\n  Training\n}\n\nentity Exam {\n  Code\n  Name\n  Price\n}\n\nrelationship takes {\n  Date\n  Time\n  Outcome\n  NegativePoints\n  AttemptSerialNumber\n}\n\nCandidate -(0,N)- takes\ntakes -(1,N)- Exam\n\nentity ExaminationCommittee {\n  IdentificationNumber <<key>>\n}\n\nrelationship administers {\n}\n\nExam -(1,N)- administered_by\nadministers -(1,1)- ExaminationCommittee\n\n@endchen\n```\n\nThis ER diagram represents the entities, attributes, relationships, and cardinalities required for the given driving school system. Entities include DrivingSchool, Candidate, Instructor, Training, Vehicle, Term, Exam, and ExaminationCommittee. The relationships between these entities are also defined, along with their cardinalities."
+            }
+        }
+    ],
+    "created": 1797937671,
+    "model": "/content/drive/MyDrive/EksperimenERD/LLM/Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+    "system_fingerprint": "b12774-171527522",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 559,
+        "prompt_tokens": 1518,
+        "total_tokens": 2077,
+        "prompt_tokens_details": {
+            "cached_tokens": 1517
+        }
+    },
+    "id": "chatcmpl-ypOWnhN0bpdwRSwKwEFAzkIQzwh2zNZB",
+    "timings": {
+        "cache_n": 1517,
+        "prompt_n": 1,
+        "prompt_ms": 34.353,
+        "prompt_per_token_ms": 34.353,
+        "prompt_per_second": 29.109539195994525,
+        "predicted_n": 559,
+        "predicted_ms": 21928.81,
+        "predicted_per_token_ms": 39.29894265232975,
+        "predicted_per_second": 25.44597723269069
+    }
+}

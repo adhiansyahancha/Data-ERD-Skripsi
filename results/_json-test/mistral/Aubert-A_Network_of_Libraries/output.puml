@@ -1,0 +1,47 @@
+@startchen
+
+entity Library {
+  Name
+  Address {
+    Number
+    Street
+    Zip
+  }
+}
+
+entity Document {
+  Kind
+  Title
+  Catalog_Number
+}
+
+entity Copy {
+  Code <<key>>
+}
+
+entity Patron {
+  Library_Card_Number <<key>>
+  Name
+  Email
+}
+
+relationship has_address {
+}
+
+relationship has_copies {
+}
+
+relationship reserves {
+}
+
+relationship borrows {
+}
+
+Library -(1,1)- has_address
+Document -(0,N)- has_copies
+Copy -(1,N)- has_copies
+Patron -(0,N)- reserves
+Copy -(1,1)- borrows
+Patron -(0,N)- borrows
+
+@endchen

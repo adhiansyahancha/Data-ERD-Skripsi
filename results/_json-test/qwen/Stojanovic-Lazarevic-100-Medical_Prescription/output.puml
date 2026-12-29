@@ -1,0 +1,56 @@
+@startchen
+
+entity Patient {
+  FirstName
+  LastName
+  Address
+  DateOfBirth
+}
+
+entity Doctor {
+  FirstName
+  LastName
+  Specialization
+}
+
+entity MedicineDrug {
+  ID <<key>>
+  Name
+  AdverseEffects
+  Description
+}
+
+entity Prescription {
+  Date
+  PrescribedDose
+  PrescribedFrequency
+  PrescribedDuration
+}
+
+relationship receives <<identifying>> {
+}
+
+relationship includes <<identifying>> {
+}
+
+
+Patient -(1,1)- has_attribute
+Patient -(1,1)- has_attribute
+Patient -(1,1)- has_attribute
+Patient -(1,1)- has_attribute
+Doctor -(1,1)- has_attribute
+Doctor -(1,1)- has_attribute
+Doctor -(1,1)- has_attribute
+MedicineDrug -(1,1)- has_attribute
+MedicineDrug -(1,1)- has_attribute
+MedicineDrug -(1,1)- has_attribute
+MedicineDrug -(1,1)- has_attribute
+Prescription -(1,1)- has_attribute
+Patient -(1,N)- receives
+Prescription -(0,N)- includes
+MedicineDrug -(1,N)- includes
+Prescription -(1,N)- includes
+Prescription -(1,N)- includes
+Prescription -(1,N)- includes
+
+@endchen

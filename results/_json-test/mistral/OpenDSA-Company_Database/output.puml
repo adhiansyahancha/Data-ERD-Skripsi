@@ -1,0 +1,67 @@
+@startchen
+
+entity Department {
+  Name
+  Phone <<multi>>
+  ManagerID <<key>>
+  StartDate
+}
+
+entity Employee {
+  SSN <<key>>
+  Name
+  Address {
+    City
+    Street
+    Building
+  }
+  Salary
+  Birthdate
+}
+
+entity Project {
+  Name
+  Duedate
+  Location
+}
+
+entity Supplier {
+  ID <<key>>
+  Name
+  Specialty
+}
+
+entity Part {
+  Name <<key>>
+  No <<key>>
+  Price
+}
+
+entity Child <<weak>> {
+  Name
+  Sex
+  Age
+  Relationship
+}
+
+relationship controls {
+}
+
+relationship works_on {
+}
+
+relationship supplies {
+}
+
+Department -(1,1)- controls
+Employee -(1,1)- controls
+Project -(0,N)- controls
+Employee -(0,N)- works_on
+Project -(1,N)- works_on
+Supplier -(1,N)- supplies
+Part -(1,N)- supplies
+Project -(0,N)- supplies
+Employee -(0,N)- Child
+Child -(0,N)- Child
+
+@endchen

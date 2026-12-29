@@ -1,0 +1,99 @@
+@startchen
+
+entity DrivingSchool {
+  Name <<key>>
+  City <<key>>
+  YearOfEstablishment
+  TelephoneNumber
+  EmailAddress
+  Address
+  VATNumber
+  Website
+}
+
+entity Candidate {
+  EMBG <<key>>
+  Name
+  Surname
+  Gender
+  DateOfBirth
+  PlaceOfBirth
+  TelephoneNumber
+  EmailAddress
+  EnrollmentDate
+  CategoryOfVehicles
+}
+
+entity Instructor {
+  Code <<key>>
+  EMBG
+  FirstName
+  LastName
+  Gender
+  TelephoneNumber
+  EmailAddress
+}
+
+relationship works_at {
+  StartDate
+  EndDate
+}
+
+DrivingSchool -(1,1)- works_at
+works_at -(1,N)- Instructor
+
+entity Training {
+  Code <<key>>
+  ScheduledHours
+  CategoryOfVehicles
+  PricePerHour
+}
+
+relationship conducts {
+}
+
+Training -(1,N)- conducts
+conducts -(1,N)- Instructor
+
+Training -(1,N)- has_vehicle
+has_vehicle -(0,N)- Vehicle
+
+Candidate -(0,N)- enrolled_in
+enrolled_in -(1,N)- Training
+
+entity Term {
+  SerialNumber
+  Date
+  StartTime
+  EndTime
+  Training
+}
+
+entity Exam {
+  Code
+  Name
+  Price
+}
+
+relationship takes {
+  Date
+  Time
+  Outcome
+  NegativePoints
+  AttemptSerialNumber
+}
+
+Candidate -(0,N)- takes
+takes -(1,N)- Exam
+
+entity ExaminationCommittee {
+  IdentificationNumber <<key>>
+}
+
+relationship administers {
+}
+
+Exam -(1,N)- administered_by
+administers -(1,1)- ExaminationCommittee
+
+@endchen

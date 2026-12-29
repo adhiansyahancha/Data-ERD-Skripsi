@@ -1,5 +1,5 @@
-# Keterangan mengenai lisensi repositori
+# Notice about repository's license
 
-Dataset ini berisi pasangan data spesifikasi kebutuhan dengan ERD yang diturunkan dan disusun dari berbagai sumber, dan dengan demikian memiliki ketentuan lisensi yang berbeda. Berkas ini hanyalah berupa ringkasan dan tidak menggantikan lisensi lengkap setiap pasangan data.
+This dataset contains set of natural-language requirements description and its reference solution which derived from various sources, and so has its own copyright terms. This file serves as informing purpose only and does not indicate the copyright status of each data point.
 
-Informasi lisensi setiap pasangan data telah disertakan dalam dokumentasi masing-masing. Pastikan untuk memeriksa terlebih dahulu sebelum menggunakan.
+The copyright of each data point is documented at `src/README.md`. 
